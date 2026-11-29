@@ -1,104 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LoanWise Logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LoanWise App Logo">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F8FBFF"/>
-      <stop offset="55%" stop-color="#EEF4FF"/>
-      <stop offset="100%" stop-color="#DCE8FF"/>
-    </linearGradient>
-    <linearGradient id="ribbonTop" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06287C"/>
-      <stop offset="55%" stop-color="#0052CC"/>
+    <radialGradient id="lwBg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#F1F6FF"/>
+      <stop offset="100%" stop-color="#DBE8FF"/>
+    </radialGradient>
+    <linearGradient id="lwTopSweep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#031D6B"/>
+      <stop offset="55%" stop-color="#0047B3"/>
       <stop offset="100%" stop-color="#0EA5E9"/>
     </linearGradient>
-    <linearGradient id="ribbonBot" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0038A8"/>
+    <linearGradient id="lwBotSweep" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#031D6B"/>
+      <stop offset="60%" stop-color="#0047B3"/>
       <stop offset="100%" stop-color="#0284C7"/>
     </linearGradient>
-    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FDE047"/>
-      <stop offset="50%" stop-color="#F59E0B"/>
-      <stop offset="100%" stop-color="#D97706"/>
+    <linearGradient id="lwGoldFace" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="42%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#EA580C"/>
     </linearGradient>
-    <linearGradient id="swooshBlue" x1="0%" y1="50%" x2="100%" y2="50%">
-      <stop offset="0%" stop-color="#0052CC"/>
-      <stop offset="55%" stop-color="#0284C7"/>
+    <linearGradient id="lwGoldSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="lwSwoosh" x1="0%" y1="55%" x2="100%" y2="25%">
+      <stop offset="0%" stop-color="#0047B3"/>
+      <stop offset="48%" stop-color="#0284C7"/>
+      <stop offset="76%" stop-color="#059669"/>
       <stop offset="100%" stop-color="#16A34A"/>
     </linearGradient>
-    <linearGradient id="greenGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+    <linearGradient id="lwGoldSwoosh" x1="0%" y1="50%" x2="100%" y2="30%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="60%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="lwGreenBadge" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#15803D"/>
       <stop offset="100%" stop-color="#22C55E"/>
     </linearGradient>
-    <clipPath id="squircle">
-      <rect x="8" y="8" width="496" height="496" rx="110" ry="110"/>
+    <filter id="lwSoftShadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#06216B" flood-opacity="0.18"/>
+    </filter>
+    <clipPath id="lwSquircle">
+      <rect x="6" y="6" width="500" height="500" rx="112" ry="112"/>
     </clipPath>
   </defs>
-  <g clip-path="url(#squircle)">
-    <rect x="8" y="8" width="496" height="496" fill="url(#bgGrad)"/>
-    <!-- Top-left sweeping blue curve -->
-    <path d="M8,8 L315,8 C220,42 120,105 8,215 Z" fill="url(#ribbonTop)"/>
-    <path d="M8,8 L235,8 C145,45 75,105 8,175 Z" fill="#06216B" opacity="0.65"/>
-    <!-- Bottom-right sweeping blue curve -->
-    <path d="M504,504 L185,504 C295,480 410,415 504,315 Z" fill="url(#ribbonBot)"/>
+  <g clip-path="url(#lwSquircle)">
+    <rect x="6" y="6" width="500" height="500" fill="url(#lwBg)"/>
 
-    <!-- Navy House Roof & Window -->
-    <path d="M108,154 L244,54 L366,144" fill="none" stroke="#0039A6" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M140,140 L140,220" stroke="#0039A6" stroke-width="20" stroke-linecap="round"/>
-    <g fill="#0A2B7A">
-      <rect x="228" y="108" width="16" height="16" rx="2"/>
-      <rect x="249" y="108" width="16" height="16" rx="2"/>
-      <rect x="228" y="129" width="16" height="16" rx="2"/>
-      <rect x="249" y="129" width="16" height="16" rx="2"/>
+    <!-- Top-left sweeping blue ribbons -->
+    <path d="M6,6 L332,6 C225,44 126,112 6,228 Z" fill="url(#lwTopSweep)"/>
+    <path d="M6,6 L248,6 C152,48 78,112 6,184 Z" fill="#041E6A" opacity="0.72"/>
+
+    <!-- Bottom-right sweeping blue ribbon -->
+    <path d="M506,506 L176,506 C296,484 416,418 506,308 Z" fill="url(#lwBotSweep)"/>
+    <path d="M506,506 L278,506 C375,478 450,432 506,360 Z" fill="#041E6A" opacity="0.55"/>
+
+    <!-- Navy House Roof & 2x2 Window -->
+    <path d="M104,148 L244,44 L374,140" fill="none" stroke="#003DA5" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M138,132 L138,218" stroke="#003DA5" stroke-width="22" stroke-linecap="round"/>
+    <g fill="#052470">
+      <rect x="229" y="102" width="15" height="15" rx="2"/>
+      <rect x="249" y="102" width="15" height="15" rx="2"/>
+      <rect x="229" y="122" width="15" height="15" rx="2"/>
+      <rect x="249" y="122" width="15" height="15" rx="2"/>
     </g>
 
     <!-- Clipboard on right -->
-    <g transform="rotate(6 346 188)">
-      <rect x="280" y="112" width="128" height="154" rx="16" fill="#06318C"/>
-      <rect x="291" y="123" width="106" height="132" rx="10" fill="#F8FAFC"/>
-      <rect x="318" y="96" width="52" height="24" rx="10" fill="#082468"/>
-      <circle cx="344" cy="105" r="5" fill="#F8FAFC"/>
-      <rect x="307" y="142" width="74" height="10" rx="5" fill="#CBD5E1"/>
-      <rect x="307" y="164" width="60" height="10" rx="5" fill="#CBD5E1"/>
-      <rect x="307" y="186" width="52" height="10" rx="5" fill="#CBD5E1"/>
+    <g transform="rotate(6 346 186)" filter="url(#lwSoftShadow)">
+      <rect x="280" y="108" width="132" height="162" rx="18" fill="#052E8A"/>
+      <rect x="292" y="120" width="108" height="138" rx="10" fill="#F8FAFC"/>
+      <rect x="318" y="92" width="56" height="26" rx="11" fill="#041E6A"/>
+      <circle cx="346" cy="103" r="5" fill="#F8FAFC"/>
+      <rect x="308" y="140" width="76" height="10" rx="5" fill="#CBD5E1"/>
+      <rect x="308" y="160" width="62" height="10" rx="5" fill="#CBD5E1"/>
+      <rect x="308" y="180" width="56" height="10" rx="5" fill="#CBD5E1"/>
+      <rect x="308" y="200" width="44" height="10" rx="5" fill="#CBD5E1"/>
     </g>
 
     <!-- Gold coin stacks -->
-    <g>
-      <!-- Back stack -->
-      <rect x="184" y="168" width="62" height="72" rx="8" fill="#D97706"/>
-      <ellipse cx="215" cy="168" rx="31" ry="11" fill="#FDE047"/>
-      <ellipse cx="215" cy="184" rx="31" ry="9" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
-      <ellipse cx="215" cy="200" rx="31" ry="9" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
-      <ellipse cx="215" cy="216" rx="31" ry="9" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
-      <!-- Front left stack -->
-      <rect x="130" y="192" width="64" height="68" rx="8" fill="#D97706"/>
-      <ellipse cx="162" cy="192" rx="32" ry="11" fill="#FDE047"/>
-      <ellipse cx="162" cy="208" rx="32" ry="9" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
-      <ellipse cx="162" cy="224" rx="32" ry="9" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
-      <ellipse cx="162" cy="240" rx="32" ry="9" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
+    <g filter="url(#lwSoftShadow)">
+      <!-- Back coin stack -->
+      <rect x="184" y="162" width="64" height="76" rx="10" fill="url(#lwGoldSide)"/>
+      <ellipse cx="216" cy="162" rx="32" ry="11" fill="#FEF08A" stroke="#F59E0B" stroke-width="1.5"/>
+      <ellipse cx="216" cy="177" rx="32" ry="9" fill="#FACC15" stroke="#B45309" stroke-width="1.5"/>
+      <ellipse cx="216" cy="192" rx="32" ry="9" fill="#FACC15" stroke="#B45309" stroke-width="1.5"/>
+      <ellipse cx="216" cy="207" rx="32" ry="9" fill="#FACC15" stroke="#B45309" stroke-width="1.5"/>
+      <ellipse cx="216" cy="222" rx="32" ry="9" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
+      <!-- Front-left coin stack -->
+      <rect x="128" y="186" width="66" height="74" rx="10" fill="url(#lwGoldSide)"/>
+      <ellipse cx="161" cy="186" rx="33" ry="11" fill="#FEF08A" stroke="#F59E0B" stroke-width="1.5"/>
+      <ellipse cx="161" cy="202" rx="33" ry="9" fill="#FACC15" stroke="#B45309" stroke-width="1.5"/>
+      <ellipse cx="161" cy="218" rx="33" ry="9" fill="#FACC15" stroke="#B45309" stroke-width="1.5"/>
+      <ellipse cx="161" cy="234" rx="33" ry="9" fill="#FACC15" stroke="#B45309" stroke-width="1.5"/>
+      <ellipse cx="161" cy="249" rx="33" ry="9" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"/>
     </g>
 
     <!-- Front Rupee Gold Coin -->
-    <circle cx="250" cy="224" r="48" fill="#D97706"/>
-    <circle cx="248" cy="222" r="46" fill="url(#goldGrad)" stroke="#FEF08A" stroke-width="3"/>
-    <circle cx="248" cy="222" r="37" fill="none" stroke="#B45309" stroke-width="2" opacity="0.45"/>
-    <text x="248" y="239" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="800" fill="#B45309">₹</text>
+    <g filter="url(#lwSoftShadow)">
+      <circle cx="250" cy="224" r="50" fill="#D97706"/>
+      <circle cx="247" cy="221" r="48" fill="url(#lwGoldFace)" stroke="#FEF9C3" stroke-width="3.5"/>
+      <circle cx="247" cy="221" r="38" fill="none" stroke="#B45309" stroke-width="2" opacity="0.4"/>
+      <text x="247" y="241" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="56" font-weight="800" fill="#FFFBEB">₹</text>
+    </g>
 
     <!-- Green checkmark badge on clipboard -->
-    <circle cx="366" cy="226" r="28" fill="#FFFFFF"/>
-    <circle cx="366" cy="226" r="24" fill="url(#greenGrad)"/>
-    <path d="M355,226 L363,234 L378,218" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="368" cy="226" r="29" fill="#FFFFFF" filter="url(#lwSoftShadow)"/>
+    <circle cx="368" cy="226" r="25" fill="url(#lwGreenBadge)"/>
+    <path d="M356,226 L364,234 L381,217" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <!-- Sweeping upward arrow ribbon -->
-    <path d="M112,216 C75,260 112,306 232,302 C335,298 408,266 446,204 L466,214 L468,148 L412,178 L429,190 C388,246 312,276 218,278 C134,280 108,248 122,222 Z" fill="url(#swooshBlue)"/>
-    <path d="M236,302 C334,296 396,274 434,230 C395,268 332,290 245,295 Z" fill="#F59E0B"/>
+    <!-- Sweeping upward arrow ribbon + gold underline -->
+    <path d="M108,210 C68,256 106,306 232,302 C338,298 412,262 452,196 L474,206 L476,136 L416,170 L435,182 C392,242 314,274 216,276 C130,278 102,244 118,216 Z" fill="url(#lwSwoosh)"/>
+    <path d="M220,304 C332,298 408,272 454,216 C408,262 332,288 228,296 Z" fill="url(#lwGoldSwoosh)"/>
 
-    <!-- "Loan" bold wordmark -->
-    <text x="256" y="378" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="94" font-weight="900" letter-spacing="-2" fill="#06216B">Loan</text>
+    <!-- Bold "Loan" wordmark -->
+    <text x="256" y="380" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="98" font-weight="900" letter-spacing="-3" fill="#041B5B">Loan</text>
 
-    <!-- Dark navy pill with "— Wise —" -->
-    <rect x="64" y="396" width="384" height="72" rx="36" fill="#06216B"/>
-    <line x1="94" y1="432" x2="136" y2="432" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
-    <line x1="376" y1="432" x2="418" y2="432" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
-    <text x="256" y="451" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="60" font-weight="800" fill="#FFFFFF">Wise</text>
+    <!-- Dark navy pill with gold dashes and "Wise" -->
+    <rect x="60" y="396" width="392" height="74" rx="37" fill="#041B5B"/>
+    <line x1="88" y1="433" x2="136" y2="433" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="376" y1="433" x2="424" y2="433" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="256" y="453" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="62" font-weight="800" letter-spacing="-1" fill="#FFFFFF">Wise</text>
   </g>
 </svg>
