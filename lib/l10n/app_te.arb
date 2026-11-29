@@ -213,5 +213,85 @@
   "onboardingTitle2": "EMIలు & లెడ్జర్ ట్రాకింగ్",
   "onboardingSubtitle2": "నెలవారీ వాయిదాలు, గడువు తేదీలు మరియు వసూళ్లను సులభంగా గమనించండి.",
   "onboardingTitle3": "తక్షణ రుణ ఒప్పందాలు",
-  "onboardingSubtitle3": "పూర్తి చెల్లింపు తర్వాత 13 భాషల్లో A4 లోన్ అగ్రిమెంట్ PDFను స్వయంచాలకంగా రూపొందించండి."
+  "onboardingSubtitle3": "పూర్తి చెల్లింపు తర్వాత 13 భాషల్లో A4 లోన్ అగ్రిమెంట్ PDFను స్వయంచాలకంగా రూపొందించండి.",
+  "driveBackupExplanation": "మీ బ్యాకప్ ఈ ఫోన్‌లో ఎన్‌క్రిప్ట్ చేయబడి యాప్ దాచిన Google Drive ఫోల్డర్‌లో భద్రపరచబడుతుంది. ఫోటోలు ఇంకా చేర్చబడలేదు.",
+  "lastBackupLabel": "చివరి బ్యాకప్",
+  "lastBackupNever": "ఎప్పుడూ లేదు",
+  "backupNowButton": "ఇప్పుడే బ్యాకప్ చేయండి",
+  "showBackupsButton": "బ్యాకప్‌లను చూపు",
+  "refreshBackupsTooltip": "బ్యాకప్‌లను రిఫ్రెష్ చేయండి",
+  "driveBackupsHeading": "Google Drive బ్యాకప్‌లు",
+  "tapShowBackupsPrompt": "Google Drive నుండి సేవ్ చేసిన బ్యాకప్‌లను లోడ్ చేయడానికి \"బ్యాకప్‌లను చూపు\" పై నొక్కండి.",
+  "noDriveBackupsFound": "Google Drive లో ఇంకా బ్యాకప్‌లు ఏవీ కనుగొనబడలేదు.",
+  "driveSignOutButton": "సైన్ అవుట్",
+  "driveSignedOutMessage": "Google Drive నుండి సైన్ అవుట్ అయింది.",
+  "driveBackupSuccessMessage": "ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్ Google Drive లో సేవ్ చేయబడింది.",
+  "driveRestoreSuccessMessage": "బ్యాకప్ విజయవంతంగా పునరుద్ధరించబడింది.",
+  "backupPasswordDialogTitle": "బ్యాకప్ పాస్‌వర్డ్‌ను సృష్టించండి",
+  "backupPasswordWarning": "మీరు ఈ పాస్‌వర్డ్‌ను మర్చిపోతే, మీ బ్యాకప్‌ను తిరిగి పొందడం సాధ్యం కాదు.",
+  "passwordLabel": "పాస్‌వర్డ్",
+  "confirmPasswordLabel": "పాస్‌వర్డ్‌ను నిర్ధారించండి",
+  "passwordMinLengthError": "పాస్‌వర్డ్ కనీసం 8 అక్షరాలు ఉండాలి.",
+  "passwordMismatchError": "పాస్‌వర్డ్‌లు సరిపోలడం లేదు.",
+  "passwordRequiredError": "దయచేసి మీ బ్యాకప్ పాస్‌వర్డ్‌ను నమోదు చేయండి.",
+  "showPasswordTooltip": "పాస్‌వర్డ్ చూపు",
+  "hidePasswordTooltip": "పాస్‌వర్డ్ దాచు",
+  "startBackupAction": "బ్యాకప్",
+  "restoreConfirmTitle": "బ్యాకప్‌ను పునరుద్ధరించాలా?",
+  "restoreConfirmMessage": "ఈ ఫోన్‌లోని ప్రస్తుత డేటా ఈ బ్యాకప్‌తో భర్తీ చేయబడుతుంది. దీనిని రద్దు చేయడం సాధ్యం కాదు.",
+  "continueAction": "కొనసాగించు",
+  "restorePasswordDialogTitle": "బ్యాకప్ పాస్‌వర్డ్‌ను నమోదు చేయండి",
+  "restoreAction": "పునరుద్ధరించు",
+  "backupBusyBackingUp": "బ్యాకప్ ఎన్‌క్రిప్ట్ చేసి అప్‌లోడ్ చేస్తోంది...",
+  "backupBusyLoadingList": "Google Drive బ్యాకప్‌లు లోడ్ అవుతున్నాయి...",
+  "backupBusyRestoring": "బ్యాకప్ డౌన్‌లోడ్, డిక్రిప్ట్ మరియు పునరుద్ధరిస్తోంది...",
+  "backupBusySigningOut": "సైన్ అవుట్ అవుతోంది...",
+  "backupSizeBytes": "{bytes} B",
+  "@backupSizeBytes": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSizeKb": "{kb} KB",
+  "@backupSizeKb": {
+    "placeholders": {
+      "kb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSizeMb": "{mb} MB",
+  "@backupSizeMb": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepWrongPasswordError": "{step} విఫలమైంది: తప్పు పాస్‌వర్డ్ లేదా పాడైన బ్యాకప్ ఫైల్.",
+  "@backupStepWrongPasswordError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepNoInternetError": "{step} విఫలమైంది: ఇంటర్నెట్ కనెక్షన్ లేదు. దయచేసి మీ నెట్‌వర్క్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+  "@backupStepNoInternetError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepFailedError": "{step} విఫలమైంది. దయచేసి మళ్లీ ప్రయత్నించండి.",
+  "@backupStepFailedError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  }
 }

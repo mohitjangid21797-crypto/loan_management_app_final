@@ -344,5 +344,85 @@
   "onboardingTitle2": "EMI اور کھاتہ ٹریک کریں",
   "onboardingSubtitle2": "ماہانہ اقساط، مقررہ تاریخیں اور وصولیاں ایک نظر میں دیکھیں۔",
   "onboardingTitle3": "فوری قرض معاہدے",
-  "onboardingSubtitle3": "مکمل ادائیگی پر 13 زبانوں میں خودکار A4 قرض معاہدہ PDF تیار کریں۔"
+  "onboardingSubtitle3": "مکمل ادائیگی پر 13 زبانوں میں خودکار A4 قرض معاہدہ PDF تیار کریں۔",
+  "driveBackupExplanation": "آپ کا بیک اپ اس فون پر انکرپٹ ہو کر ایپ کے پوشیدہ Google Drive فولڈر میں محفوظ کیا جاتا ہے۔ تصاویر ابھی شامل نہیں ہیں۔",
+  "lastBackupLabel": "آخری بیک اپ",
+  "lastBackupNever": "کبھی نہیں",
+  "backupNowButton": "ابھی بیک اپ لیں",
+  "showBackupsButton": "بیک اپ دکھائیں",
+  "refreshBackupsTooltip": "بیک اپ ریفریش کریں",
+  "driveBackupsHeading": "Google Drive بیک اپس",
+  "tapShowBackupsPrompt": "Google Drive سے محفوظ شدہ بیک اپ لوڈ کرنے کے لیے \"بیک اپ دکھائیں\" پر ٹیپ کریں۔",
+  "noDriveBackupsFound": "Google Drive میں ابھی تک کوئی بیک اپ نہیں ملا۔",
+  "driveSignOutButton": "سائن آؤٹ",
+  "driveSignedOutMessage": "Google Drive سے سائن آؤٹ ہو گیا۔",
+  "driveBackupSuccessMessage": "انکرپٹڈ بیک اپ Google Drive میں محفوظ ہو گیا۔",
+  "driveRestoreSuccessMessage": "بیک اپ کامیابی سے بحال ہو گیا۔",
+  "backupPasswordDialogTitle": "بیک اپ پاس ورڈ بنائیں",
+  "backupPasswordWarning": "اگر آپ یہ پاس ورڈ بھول جاتے ہیں تو آپ کا بیک اپ بحال نہیں کیا جا سکے گا۔",
+  "passwordLabel": "پاس ورڈ",
+  "confirmPasswordLabel": "پاس ورڈ کی تصدیق کریں",
+  "passwordMinLengthError": "پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے۔",
+  "passwordMismatchError": "پاس ورڈ میل نہیں کھاتے۔",
+  "passwordRequiredError": "براہ کرم اپنا بیک اپ پاس ورڈ درج کریں۔",
+  "showPasswordTooltip": "پاس ورڈ دکھائیں",
+  "hidePasswordTooltip": "پاس ورڈ چھپائیں",
+  "startBackupAction": "بیک اپ لیں",
+  "restoreConfirmTitle": "بیک اپ بحال کریں؟",
+  "restoreConfirmMessage": "اس فون کا موجودہ ڈیٹا اس بیک اپ سے تبدیل ہو جائے گا۔ اسے واپس نہیں کیا جا سکتا۔",
+  "continueAction": "جاری رکھیں",
+  "restorePasswordDialogTitle": "بیک اپ پاس ورڈ درج کریں",
+  "restoreAction": "بحال کریں",
+  "backupBusyBackingUp": "بیک اپ انکرپٹ اور اپ لوڈ ہو رہا ہے...",
+  "backupBusyLoadingList": "Google Drive بیک اپ لوڈ ہو رہے ہیں...",
+  "backupBusyRestoring": "بیک اپ ڈاؤن لوڈ، ڈیکرپٹ اور بحال ہو رہا ہے...",
+  "backupBusySigningOut": "سائن آؤٹ ہو رہا ہے...",
+  "backupSizeBytes": "{bytes} B",
+  "@backupSizeBytes": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSizeKb": "{kb} KB",
+  "@backupSizeKb": {
+    "placeholders": {
+      "kb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSizeMb": "{mb} MB",
+  "@backupSizeMb": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepWrongPasswordError": "{step} ناکام: غلط پاس ورڈ یا خراب بیک اپ فائل۔",
+  "@backupStepWrongPasswordError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepNoInternetError": "{step} ناکام: انٹرنیٹ کنکشن نہیں ہے۔ براہ کرم اپنا نیٹ ورک چیک کریں اور دوبارہ کوشش کریں۔",
+  "@backupStepNoInternetError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepFailedError": "{step} ناکام رہا۔ براہ کرم دوبارہ کوشش کریں۔",
+  "@backupStepFailedError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  }
 }

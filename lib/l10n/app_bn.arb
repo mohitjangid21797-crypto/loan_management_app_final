@@ -213,5 +213,85 @@
   "onboardingTitle2": "EMI ও খতিয়ান ট্র্যাক করুন",
   "onboardingSubtitle2": "মাসিক কিস্তি, নির্ধারিত তারিখ এবং আদায়ের হিসাব এক নজরে দেখুন।",
   "onboardingTitle3": "তাৎক্ষণিক ঋণ চুক্তিপত্র",
-  "onboardingSubtitle3": "সম্পূর্ণ পরিশোধের পর ১৩টি ভাষায় স্বয়ংক্রিয়ভাবে A4 ঋণ চুক্তি PDF তৈরি করুন।"
+  "onboardingSubtitle3": "সম্পূর্ণ পরিশোধের পর ১৩টি ভাষায় স্বয়ংক্রিয়ভাবে A4 ঋণ চুক্তি PDF তৈরি করুন।",
+  "driveBackupExplanation": "আপনার ব্যাকআপ এই ফোনে এনক্রিপ্ট করে অ্যাপের লুকানো Google Drive ফোল্ডারে সংরক্ষণ করা হয়। ছবিগুলো এখনও অন্তর্ভুক্ত নয়।",
+  "lastBackupLabel": "সর্বশেষ ব্যাকআপ",
+  "lastBackupNever": "কখনো নয়",
+  "backupNowButton": "এখনই ব্যাকআপ নিন",
+  "showBackupsButton": "ব্যাকআপ দেখুন",
+  "refreshBackupsTooltip": "ব্যাকআপ রিফ্রেশ করুন",
+  "driveBackupsHeading": "Google Drive ব্যাকআপসমূহ",
+  "tapShowBackupsPrompt": "Google Drive থেকে সংরক্ষিত ব্যাকআপ লোড করতে \"ব্যাকআপ দেখুন\" ট্যাপ করুন।",
+  "noDriveBackupsFound": "Google Drive-এ এখনও কোনো ব্যাকআপ পাওয়া যায়নি।",
+  "driveSignOutButton": "সাইন আউট",
+  "driveSignedOutMessage": "Google Drive থেকে সাইন আউট করা হয়েছে।",
+  "driveBackupSuccessMessage": "এনক্রিপ্টেড ব্যাকআপ Google Drive-এ সংরক্ষণ করা হয়েছে।",
+  "driveRestoreSuccessMessage": "ব্যাকআপ সফলভাবে পুনরুদ্ধার করা হয়েছে।",
+  "backupPasswordDialogTitle": "ব্যাকআপ পাসওয়ার্ড তৈরি করুন",
+  "backupPasswordWarning": "আপনি এই পাসওয়ার্ড ভুলে গেলে, আপনার ব্যাকআপ পুনরুদ্ধার করা যাবে না।",
+  "passwordLabel": "পাসওয়ার্ড",
+  "confirmPasswordLabel": "পাসওয়ার্ড নিশ্চিত করুন",
+  "passwordMinLengthError": "পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।",
+  "passwordMismatchError": "পাসওয়ার্ড দুটি মিলছে না।",
+  "passwordRequiredError": "অনুগ্রহ করে আপনার ব্যাকআপ পাসওয়ার্ড লিখুন।",
+  "showPasswordTooltip": "পাসওয়ার্ড দেখান",
+  "hidePasswordTooltip": "পাসওয়ার্ড লুকান",
+  "startBackupAction": "ব্যাকআপ নিন",
+  "restoreConfirmTitle": "ব্যাকআপ পুনরুদ্ধার করবেন?",
+  "restoreConfirmMessage": "এই ফোনের বর্তমান ডেটা এই ব্যাকআপ দিয়ে প্রতিস্থাপিত হবে। এটি পূর্বাবস্থায় ফেরানো যাবে না।",
+  "continueAction": "চালিয়ে যান",
+  "restorePasswordDialogTitle": "ব্যাকআপ পাসওয়ার্ড লিখুন",
+  "restoreAction": "পুনরুদ্ধার করুন",
+  "backupBusyBackingUp": "ব্যাকআপ এনক্রিপ্ট ও আপলোড করা হচ্ছে...",
+  "backupBusyLoadingList": "Google Drive ব্যাকআপ লোড হচ্ছে...",
+  "backupBusyRestoring": "ব্যাকআপ ডাউনলোড, ডিক্রিপ্ট ও পুনরুদ্ধার করা হচ্ছে...",
+  "backupBusySigningOut": "সাইন আউট হচ্ছে...",
+  "backupSizeBytes": "{bytes} B",
+  "@backupSizeBytes": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSizeKb": "{kb} KB",
+  "@backupSizeKb": {
+    "placeholders": {
+      "kb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSizeMb": "{mb} MB",
+  "@backupSizeMb": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepWrongPasswordError": "{step} ব্যর্থ হয়েছে: ভুল পাসওয়ার্ড বা ক্ষতিগ্রস্ত ব্যাকআপ ফাইল।",
+  "@backupStepWrongPasswordError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepNoInternetError": "{step} ব্যর্থ হয়েছে: ইন্টারনেট সংযোগ নেই। অনুগ্রহ করে নেটওয়ার্ক পরীক্ষা করে আবার চেষ্টা করুন।",
+  "@backupStepNoInternetError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepFailedError": "{step} ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "@backupStepFailedError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -213,5 +213,85 @@
   "onboardingTitle2": "EMI आणि खातेवही ट्रॅक करा",
   "onboardingSubtitle2": "मासिक हप्ते, देय तारखा आणि वसुली एका दृष्टीक्षेपात पहा.",
   "onboardingTitle3": "त्वरित कर्ज करारपत्र",
-  "onboardingSubtitle3": "पूर्ण परतफेडीनंतर १३ भाषांमध्ये स्वयंचलित A4 कर्ज करार PDF तयार करा."
+  "onboardingSubtitle3": "पूर्ण परतफेडीनंतर १३ भाषांमध्ये स्वयंचलित A4 कर्ज करार PDF तयार करा.",
+  "driveBackupExplanation": "तुमचा बॅकअप या फोनवर एनक्रिप्ट केला जातो आणि अ‍ॅपच्या लपलेल्या Google Drive फोल्डरमध्ये जतन केला जातो. फोटो अद्याप समाविष्ट नाहीत.",
+  "lastBackupLabel": "शेवटचा बॅकअप",
+  "lastBackupNever": "कधीही नाही",
+  "backupNowButton": "आत्ताच बॅकअप घ्या",
+  "showBackupsButton": "बॅकअप दाखवा",
+  "refreshBackupsTooltip": "बॅकअप रिफ्रेश करा",
+  "driveBackupsHeading": "Google Drive बॅकअप्स",
+  "tapShowBackupsPrompt": "Google Drive वरून जतन केलेले बॅकअप लोड करण्यासाठी \"बॅकअप दाखवा\" वर टॅप करा.",
+  "noDriveBackupsFound": "Google Drive मध्ये अद्याप कोणताही बॅकअप सापडला नाही.",
+  "driveSignOutButton": "साइन आउट",
+  "driveSignedOutMessage": "Google Drive मधून साइन आउट केले.",
+  "driveBackupSuccessMessage": "एनक्रिप्ट केलेला बॅकअप Google Drive मध्ये जतन केला.",
+  "driveRestoreSuccessMessage": "बॅकअप यशस्वीरित्या पुनर्संचयित केला.",
+  "backupPasswordDialogTitle": "बॅकअप पासवर्ड तयार करा",
+  "backupPasswordWarning": "जर तुम्ही हा पासवर्ड विसरलात, तर तुमचा बॅकअप परत मिळवता येणार नाही.",
+  "passwordLabel": "पासवर्ड",
+  "confirmPasswordLabel": "पासवर्डची पुष्टी करा",
+  "passwordMinLengthError": "पासवर्ड किमान 8 वर्णांचा असावा.",
+  "passwordMismatchError": "पासवर्ड जुळत नाहीत.",
+  "passwordRequiredError": "कृपया तुमचा बॅकअप पासवर्ड टाका.",
+  "showPasswordTooltip": "पासवर्ड दाखवा",
+  "hidePasswordTooltip": "पासवर्ड लपवा",
+  "startBackupAction": "बॅकअप घ्या",
+  "restoreConfirmTitle": "बॅकअप पुनर्संचयित करायचा का?",
+  "restoreConfirmMessage": "या फोनवरील सध्याचा डेटा या बॅकअपद्वारे बदलला जाईल. ही कृती पूर्ववत करता येणार नाही.",
+  "continueAction": "सुरू ठेवा",
+  "restorePasswordDialogTitle": "बॅकअप पासवर्ड टाका",
+  "restoreAction": "पुनर्संचयित करा",
+  "backupBusyBackingUp": "बॅकअप एनक्रिप्ट आणि अपलोड होत आहे...",
+  "backupBusyLoadingList": "Google Drive बॅकअप्स लोड होत आहेत...",
+  "backupBusyRestoring": "बॅकअप डाउनलोड, डिक्रिप्ट आणि पुनर्संचयित होत आहे...",
+  "backupBusySigningOut": "साइन आउट होत आहे...",
+  "backupSizeBytes": "{bytes} B",
+  "@backupSizeBytes": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSizeKb": "{kb} KB",
+  "@backupSizeKb": {
+    "placeholders": {
+      "kb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSizeMb": "{mb} MB",
+  "@backupSizeMb": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepWrongPasswordError": "{step} अयशस्वी: चुकीचा पासवर्ड किंवा खराब बॅकअप फाइल.",
+  "@backupStepWrongPasswordError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepNoInternetError": "{step} अयशस्वी: इंटरनेट कनेक्शन नाही. कृपया नेटवर्क तपासा आणि पुन्हा प्रयत्न करा.",
+  "@backupStepNoInternetError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepFailedError": "{step} अयशस्वी झाले. कृपया पुन्हा प्रयत्न करा.",
+  "@backupStepFailedError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  }
 }

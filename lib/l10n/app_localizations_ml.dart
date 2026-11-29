@@ -721,107 +721,100 @@ class AppLocalizationsMl extends AppLocalizations {
       'മുഴുവൻ തുകയും അടച്ചുകഴിയുമ്പോൾ 13 ഭാഷകളിൽ സ്വയമേവ A4 വായ്പാ കരാർ PDF തയ്യാറാക്കുക.';
 
   @override
-  String get driveBackupExplanation =>
-      'Your backup is encrypted on this phone and saved in the app\'s hidden Google Drive folder. Photos are not included yet.';
+  String get driveBackupExplanation => 'നിങ്ങളുടെ ബാക്കപ്പ് ഈ ഫോണിൽ എൻക്രിപ്റ്റ് ചെയ്ത് ആപ്പിന്റെ മറച്ചുവെച്ച Google Drive ഫോൾഡറിൽ സൂക്ഷിക്കുന്നു. ഫോട്ടോകൾ ഇതുവരെ ഉൾപ്പെടുത്തിയിട്ടില്ല.';
 
   @override
-  String get lastBackupLabel => 'Last backup';
+  String get lastBackupLabel => 'അവസാന ബാക്കപ്പ്';
 
   @override
-  String get lastBackupNever => 'Never';
+  String get lastBackupNever => 'ഒരിക്കലുമില്ല';
 
   @override
-  String get backupNowButton => 'Back up now';
+  String get backupNowButton => 'ഇപ്പോൾ ബാക്കപ്പ് ചെയ്യുക';
 
   @override
-  String get showBackupsButton => 'Show backups';
+  String get showBackupsButton => 'ബാക്കപ്പുകൾ കാണിക്കുക';
 
   @override
-  String get refreshBackupsTooltip => 'Refresh backups';
+  String get refreshBackupsTooltip => 'ബാക്കപ്പുകൾ പുതുക്കുക';
 
   @override
-  String get driveBackupsHeading => 'Google Drive backups';
+  String get driveBackupsHeading => 'Google Drive ബാക്കപ്പുകൾ';
 
   @override
-  String get tapShowBackupsPrompt =>
-      'Tap \"Show backups\" to load your saved backups from Google Drive.';
+  String get tapShowBackupsPrompt => 'Google Drive-ൽ നിന്ന് സംരക്ഷിച്ച ബാക്കപ്പുകൾ ലോഡ് ചെയ്യാൻ \"ബാക്കപ്പുകൾ കാണിക്കുക\" ടാപ്പ് ചെയ്യുക.';
 
   @override
-  String get noDriveBackupsFound => 'No backups found in Google Drive yet.';
+  String get noDriveBackupsFound => 'Google Drive-ൽ ഇതുവരെ ബാക്കപ്പുകളൊന്നും കണ്ടെത്തിയില്ല.';
 
   @override
-  String get driveSignOutButton => 'Sign out';
+  String get driveSignOutButton => 'സൈൻ ഔട്ട്';
 
   @override
-  String get driveSignedOutMessage => 'Signed out of Google Drive.';
+  String get driveSignedOutMessage => 'Google Drive-ൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്തു.';
 
   @override
-  String get driveBackupSuccessMessage =>
-      'Encrypted backup saved to Google Drive.';
+  String get driveBackupSuccessMessage => 'എൻക്രിപ്റ്റ് ചെയ്ത ബാക്കപ്പ് Google Drive-ൽ സംരക്ഷിച്ചു.';
 
   @override
-  String get driveRestoreSuccessMessage => 'Backup restored successfully.';
+  String get driveRestoreSuccessMessage => 'ബാക്കപ്പ് വിജയകരമായി റീസ്റ്റോർ ചെയ്തു.';
 
   @override
-  String get backupPasswordDialogTitle => 'Create backup password';
+  String get backupPasswordDialogTitle => 'ബാക്കപ്പ് പാസ്‌വേഡ് സൃഷ്ടിക്കുക';
 
   @override
-  String get backupPasswordWarning =>
-      'If you forget this password, your backup cannot be recovered.';
+  String get backupPasswordWarning => 'നിങ്ങൾ ഈ പാസ്‌വേഡ് മറന്നുപോയാൽ, ബാക്കപ്പ് വീണ്ടെടുക്കാൻ കഴിയില്ല.';
 
   @override
-  String get passwordLabel => 'Password';
+  String get passwordLabel => 'പാസ്‌വേഡ്';
 
   @override
-  String get confirmPasswordLabel => 'Confirm password';
+  String get confirmPasswordLabel => 'പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക';
 
   @override
-  String get passwordMinLengthError =>
-      'Password must be at least 8 characters.';
+  String get passwordMinLengthError => 'പാസ്‌വേഡിൽ കുറഞ്ഞത് 8 അക്ഷരങ്ങൾ ഉണ്ടായിരിക്കണം.';
 
   @override
-  String get passwordMismatchError => 'Passwords do not match.';
+  String get passwordMismatchError => 'പാസ്‌വേഡുകൾ പൊരുത്തപ്പെടുന്നില്ല.';
 
   @override
-  String get passwordRequiredError => 'Please enter your backup password.';
+  String get passwordRequiredError => 'ദയവായി നിങ്ങളുടെ ബാക്കപ്പ് പാസ്‌വേഡ് നൽകുക.';
 
   @override
-  String get showPasswordTooltip => 'Show password';
+  String get showPasswordTooltip => 'പാസ്‌വേഡ് കാണിക്കുക';
 
   @override
-  String get hidePasswordTooltip => 'Hide password';
+  String get hidePasswordTooltip => 'പാസ്‌വേഡ് മറയ്ക്കുക';
 
   @override
-  String get startBackupAction => 'Back up';
+  String get startBackupAction => 'ബാക്കപ്പ് ചെയ്യുക';
 
   @override
-  String get restoreConfirmTitle => 'Restore backup?';
+  String get restoreConfirmTitle => 'ബാക്കപ്പ് റീസ്റ്റോർ ചെയ്യണോ?';
 
   @override
-  String get restoreConfirmMessage =>
-      'Current data on this phone will be replaced by this backup. This cannot be undone.';
+  String get restoreConfirmMessage => 'ഈ ഫോണിലെ നിലവിലെ ഡാറ്റ ഈ ബാക്കപ്പ് ഉപയോഗിച്ച് മാറ്റപ്പെടും. ഇത് പഴയപടിയാക്കാനാവില്ല.';
 
   @override
-  String get continueAction => 'Continue';
+  String get continueAction => 'തുടരുക';
 
   @override
-  String get restorePasswordDialogTitle => 'Enter backup password';
+  String get restorePasswordDialogTitle => 'ബാക്കപ്പ് പാസ്‌വേഡ് നൽകുക';
 
   @override
-  String get restoreAction => 'Restore';
+  String get restoreAction => 'റീസ്റ്റോർ ചെയ്യുക';
 
   @override
-  String get backupBusyBackingUp => 'Encrypting and uploading backup...';
+  String get backupBusyBackingUp => 'ബാക്കപ്പ് എൻക്രിപ്റ്റ് ചെയ്ത് അപ്‌ലോഡ് ചെയ്യുന്നു...';
 
   @override
-  String get backupBusyLoadingList => 'Loading Google Drive backups...';
+  String get backupBusyLoadingList => 'Google Drive ബാക്കപ്പുകൾ ലോഡ് ചെയ്യുന്നു...';
 
   @override
-  String get backupBusyRestoring =>
-      'Downloading, decrypting, and restoring backup...';
+  String get backupBusyRestoring => 'ബാക്കപ്പ് ഡൗൺലോഡ്, ഡീക്രിപ്റ്റ്, റീസ്റ്റോർ ചെയ്യുന്നു...';
 
   @override
-  String get backupBusySigningOut => 'Signing out...';
+  String get backupBusySigningOut => 'സൈൻ ഔട്ട് ചെയ്യുന്നു...';
 
   @override
   String backupSizeBytes(int bytes) {
@@ -840,16 +833,16 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String backupStepWrongPasswordError(String step) {
-    return '$step failed: Wrong password or damaged backup file.';
+    return '$step പരാജയപ്പെട്ടു: തെറ്റായ പാസ്‌വേഡ് അല്ലെങ്കിൽ കേടായ ബാക്കപ്പ് ഫയൽ.';
   }
 
   @override
   String backupStepNoInternetError(String step) {
-    return '$step failed: No internet connection. Please check your network and try again.';
+    return '$step പരാജയപ്പെട്ടു: ഇന്റർനെറ്റ് കണക്ഷനില്ല. ദയവായി നെറ്റ്‌വർക്ക് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';
   }
 
   @override
   String backupStepFailedError(String step) {
-    return '$step failed. Please try again.';
+    return '$step പരാജയപ്പെട്ടു. ദയവായി വീണ്ടും ശ്രമിക്കുക.';
   }
 }

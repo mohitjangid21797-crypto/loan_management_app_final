@@ -344,5 +344,85 @@
   "onboardingTitle2": "EMI আৰু খতিয়ান ট্ৰেক কৰক",
   "onboardingSubtitle2": "মাহিলী কিস্তি, নিৰ্ধাৰিত তাৰিখ আৰু আদায় একে দৃষ্টিতে চাওক।",
   "onboardingTitle3": "তাৎক্ষণিক ঋণ চুক্তি",
-  "onboardingSubtitle3": "সম্পূৰ্ণ পৰিশোধৰ পাছত ১৩টা ভাষাত স্বয়ংক্ৰিয়ভাৱে A4 ঋণ চুক্তি PDF প্ৰস্তুত কৰক।"
+  "onboardingSubtitle3": "সম্পূৰ্ণ পৰিশোধৰ পাছত ১৩টা ভাষাত স্বয়ংক্ৰিয়ভাৱে A4 ঋণ চুক্তি PDF প্ৰস্তুত কৰক।",
+  "driveBackupExplanation": "আপোনাৰ বেকআপ এই ফোনত এনক্ৰিপ্ট কৰি এপ্পৰ লুকুৱা Google Drive ফ’ল্ডাৰত সংৰক্ষণ কৰা হয়। ফটোসমূহ এতিয়াও অন্তৰ্ভুক্ত কৰা হোৱা নাই।",
+  "lastBackupLabel": "শেষ বেকআপ",
+  "lastBackupNever": "কেতিয়াও নহয়",
+  "backupNowButton": "এতিয়াই বেকআপ লওক",
+  "showBackupsButton": "বেকআপসমূহ চাওক",
+  "refreshBackupsTooltip": "বেকআপ সতেজ কৰক",
+  "driveBackupsHeading": "Google Drive বেকআপসমূহ",
+  "tapShowBackupsPrompt": "Google Drive ৰ পৰা সংৰক্ষিত বেকআপ লোড কৰিবলৈ \"বেকআপসমূহ চাওক\" টিপক।",
+  "noDriveBackupsFound": "Google Drive ত এতিয়ালৈকে কোনো বেকআপ পোৱা নগ’ল।",
+  "driveSignOutButton": "ছাইন আউট",
+  "driveSignedOutMessage": "Google Drive ৰ পৰা ছাইন আউট হ’ল।",
+  "driveBackupSuccessMessage": "এনক্ৰিপ্টেড বেকআপ Google Drive ত সংৰক্ষিত হ’ল।",
+  "driveRestoreSuccessMessage": "বেকআপ সফলভাৱে পুনৰুদ্ধাৰ হ’ল।",
+  "backupPasswordDialogTitle": "বেকআপ পাছৱৰ্ড বনাওক",
+  "backupPasswordWarning": "যদি আপুনি এই পাছৱৰ্ড পাহৰি যায়, তেন্তে আপোনাৰ বেকআপ পুনৰুদ্ধাৰ কৰিব নোৱাৰিব।",
+  "passwordLabel": "পাছৱৰ্ড",
+  "confirmPasswordLabel": "পাছৱৰ্ড নিশ্চিত কৰক",
+  "passwordMinLengthError": "পাছৱৰ্ড কমেও ৮টা আখৰৰ হ’ব লাগিব।",
+  "passwordMismatchError": "পাছৱৰ্ড দুটা মিল খোৱা নাই।",
+  "passwordRequiredError": "অনুগ্ৰহ কৰি আপোনাৰ বেকআপ পাছৱৰ্ড লিখক।",
+  "showPasswordTooltip": "পাছৱৰ্ড দেখুৱাওক",
+  "hidePasswordTooltip": "পাছৱৰ্ড লুকুৱাওক",
+  "startBackupAction": "বেকআপ লওক",
+  "restoreConfirmTitle": "বেকআপ পুনৰুদ্ধাৰ কৰিবনে?",
+  "restoreConfirmMessage": "এই ফোনৰ বৰ্তমানৰ ডাটা এই বেকআপৰ দ্বাৰা সলনি কৰা হ’ব। ইয়াক পূৰ্বৰ অৱস্থালৈ নিব নোৱাৰি।",
+  "continueAction": "আগবাঢ়ক",
+  "restorePasswordDialogTitle": "বেকআপ পাছৱৰ্ড লিখক",
+  "restoreAction": "পুনৰুদ্ধাৰ কৰক",
+  "backupBusyBackingUp": "বেকআপ এনক্ৰিপ্ট আৰু আপল’ড হৈ আছে...",
+  "backupBusyLoadingList": "Google Drive বেকআপসমূহ লোড হৈ আছে...",
+  "backupBusyRestoring": "বেকআপ ডাউনল’ড, ডিক্ৰিপ্ট আৰু পুনৰুদ্ধাৰ হৈ আছে...",
+  "backupBusySigningOut": "ছাইন আউট হৈ আছে...",
+  "backupSizeBytes": "{bytes} B",
+  "@backupSizeBytes": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSizeKb": "{kb} KB",
+  "@backupSizeKb": {
+    "placeholders": {
+      "kb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSizeMb": "{mb} MB",
+  "@backupSizeMb": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepWrongPasswordError": "{step} বিফল হ’ল: ভুল পাছৱৰ্ড বা ক্ষতিগ্ৰস্ত বেকআপ ফাইল।",
+  "@backupStepWrongPasswordError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepNoInternetError": "{step} বিফল হ’ল: ইণ্টাৰনেট সংযোগ নাই। অনুগ্ৰহ কৰি নেটৱৰ্ক পৰীক্ষা কৰি পুনৰ চেষ্টা কৰক।",
+  "@backupStepNoInternetError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepFailedError": "{step} বিফল হ’ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।",
+  "@backupStepFailedError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  }
 }

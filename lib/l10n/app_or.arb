@@ -344,5 +344,85 @@
   "onboardingTitle2": "EMI ଓ ଖାତା ଟ୍ରାକ୍",
   "onboardingSubtitle2": "ମାସିକ କିସ୍ତି, ଦେୟ ତାରିଖ ଏବଂ ଆଦାୟକୁ ଗୋଟିଏ ନଜରରେ ଦେଖନ୍ତୁ।",
   "onboardingTitle3": "ତୁରନ୍ତ ଋଣ ଚୁକ୍ତିନାମା",
-  "onboardingSubtitle3": "ସମ୍ପୂର୍ଣ୍ଣ ପଇଠ ପରେ 13ଟି ଭାଷାରେ ସ୍ୱୟଂଚାଳିତ A4 ଋଣ ଚୁକ୍ତି PDF ପ୍ରସ୍ତୁତ କରନ୍ତୁ।"
+  "onboardingSubtitle3": "ସମ୍ପୂର୍ଣ୍ଣ ପଇଠ ପରେ 13ଟି ଭାଷାରେ ସ୍ୱୟଂଚାଳିତ A4 ଋଣ ଚୁକ୍ତି PDF ପ୍ରସ୍ତୁତ କରନ୍ତୁ।",
+  "driveBackupExplanation": "ଆପଣଙ୍କ ବ୍ୟାକଅପ୍ ଏହି ଫୋନ୍‌ରେ ଏନକ୍ରିପ୍ଟ ହୋଇ ଆପ୍‌ର ଲୁଚିଥିବା Google Drive ଫୋଲ୍ଡରରେ ସଞ୍ଚିତ ହୁଏ। ଫଟୋଗୁଡ଼ିକ ଏପର୍ଯ୍ୟନ୍ତ ସାମିଲ ନୁହେଁ।",
+  "lastBackupLabel": "ଶେଷ ବ୍ୟାକଅପ୍",
+  "lastBackupNever": "କଦାପି ନୁହେଁ",
+  "backupNowButton": "ଏବେ ବ୍ୟାକଅପ୍ ନିଅନ୍ତୁ",
+  "showBackupsButton": "ବ୍ୟାକଅପ୍ ଦେଖାନ୍ତୁ",
+  "refreshBackupsTooltip": "ବ୍ୟାକଅପ୍ ରିଫ୍ରେସ୍ କରନ୍ତୁ",
+  "driveBackupsHeading": "Google Drive ବ୍ୟାକଅପ୍‌ଗୁଡ଼ିକ",
+  "tapShowBackupsPrompt": "Google Drive ରୁ ସଞ୍ଚିତ ବ୍ୟାକଅପ୍ ଲୋଡ୍ କରିବାକୁ \"ବ୍ୟାକଅପ୍ ଦେଖାନ୍ତୁ\" ଟ୍ୟାପ୍ କରନ୍ତୁ।",
+  "noDriveBackupsFound": "Google Drive ରେ ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବ୍ୟାକଅପ୍ ମିଳିନାହିଁ।",
+  "driveSignOutButton": "ସାଇନ୍ ଆଉଟ୍",
+  "driveSignedOutMessage": "Google Drive ରୁ ସାଇନ୍ ଆଉଟ୍ ହୋଇଛି।",
+  "driveBackupSuccessMessage": "ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା ବ୍ୟାକଅପ୍ Google Drive ରେ ସଞ୍ଚିତ ହେଲା।",
+  "driveRestoreSuccessMessage": "ବ୍ୟାକଅପ୍ ସଫଳତାର ସହ ପୁନରୁଦ୍ଧାର ହେଲା।",
+  "backupPasswordDialogTitle": "ବ୍ୟାକଅପ୍ ପାସୱାର୍ଡ ତିଆରି କରନ୍ତୁ",
+  "backupPasswordWarning": "ଯଦି ଆପଣ ଏହି ପାସୱାର୍ଡ ଭୁଲିଯାଆନ୍ତି, ତେବେ ଆପଣଙ୍କ ବ୍ୟାକଅପ୍ ପୁନରୁଦ୍ଧାର ହୋଇପାରିବ ନାହିଁ।",
+  "passwordLabel": "ପାସୱାର୍ଡ",
+  "confirmPasswordLabel": "ପାସୱାର୍ଡ ନିଶ୍ଚିତ କରନ୍ତୁ",
+  "passwordMinLengthError": "ପାସୱାର୍ଡ ଅତି କମ୍‌ରେ 8 ଅକ୍ଷରର ହେବା ଆବଶ୍ୟକ।",
+  "passwordMismatchError": "ପାସୱାର୍ଡଗୁଡ଼ିକ ମେଳ ଖାଉନାହିଁ।",
+  "passwordRequiredError": "ଦୟାକରି ଆପଣଙ୍କ ବ୍ୟାକଅପ୍ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ।",
+  "showPasswordTooltip": "ପାସୱାର୍ଡ ଦେଖାନ୍ତୁ",
+  "hidePasswordTooltip": "ପାସୱାର୍ଡ ଲୁଚାନ୍ତୁ",
+  "startBackupAction": "ବ୍ୟାକଅପ୍",
+  "restoreConfirmTitle": "ବ୍ୟାକଅପ୍ ପୁନରୁଦ୍ଧାର କରିବେ କି?",
+  "restoreConfirmMessage": "ଏହି ଫୋନ୍‌ର ବର୍ତ୍ତମାନର ଡାଟା ଏହି ବ୍ୟାକଅପ୍ ଦ୍ୱାରା ବଦଳିଯିବ। ଏହାକୁ ପୂର୍ବାବସ୍ଥାକୁ ଫେରାଇ ହେବ ନାହିଁ।",
+  "continueAction": "ଜାରି ରଖନ୍ତୁ",
+  "restorePasswordDialogTitle": "ବ୍ୟାକଅପ୍ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ",
+  "restoreAction": "ପୁନରୁଦ୍ଧାର କରନ୍ତୁ",
+  "backupBusyBackingUp": "ବ୍ୟାକଅପ୍ ଏନକ୍ରିପ୍ଟ ଏବଂ ଅପଲୋଡ୍ ହେଉଛି...",
+  "backupBusyLoadingList": "Google Drive ବ୍ୟାକଅପ୍ ଲୋଡ୍ ହେଉଛି...",
+  "backupBusyRestoring": "ବ୍ୟାକଅପ୍ ଡାଉନଲୋଡ୍, ଡିକ୍ରିପ୍ଟ ଏବଂ ପୁନରୁଦ୍ଧାର ହେଉଛି...",
+  "backupBusySigningOut": "ସାଇନ୍ ଆଉଟ୍ ହେଉଛି...",
+  "backupSizeBytes": "{bytes} B",
+  "@backupSizeBytes": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSizeKb": "{kb} KB",
+  "@backupSizeKb": {
+    "placeholders": {
+      "kb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSizeMb": "{mb} MB",
+  "@backupSizeMb": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepWrongPasswordError": "{step} ବିଫଳ ହେଲା: ଭୁଲ୍ ପାସୱାର୍ଡ କିମ୍ବା କ୍ଷତିଗ୍ରସ୍ତ ବ୍ୟାକଅପ୍ ଫାଇଲ୍।",
+  "@backupStepWrongPasswordError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepNoInternetError": "{step} ବିଫଳ ହେଲା: ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ନାହିଁ। ଦୟାକରି ନେଟୱାର୍କ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@backupStepNoInternetError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepFailedError": "{step} ବିଫଳ ହେଲା। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "@backupStepFailedError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  }
 }

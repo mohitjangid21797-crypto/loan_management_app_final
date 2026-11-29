@@ -344,5 +344,85 @@
   "onboardingTitle2": "EMI & ലെഡ്ജർ ട്രാക്ക്",
   "onboardingSubtitle2": "പ്രതിമാസ തവണകളും തീയതികളും പിരിവുകളും ഒറ്റനോട്ടത്തിൽ നിരീക്ഷിക്കുക.",
   "onboardingTitle3": "ഉടനടി വായ്പാ കരാറുകൾ",
-  "onboardingSubtitle3": "മുഴുവൻ തുകയും അടച്ചുകഴിയുമ്പോൾ 13 ഭാഷകളിൽ സ്വയമേവ A4 വായ്പാ കരാർ PDF തയ്യാറാക്കുക."
+  "onboardingSubtitle3": "മുഴുവൻ തുകയും അടച്ചുകഴിയുമ്പോൾ 13 ഭാഷകളിൽ സ്വയമേവ A4 വായ്പാ കരാർ PDF തയ്യാറാക്കുക.",
+  "driveBackupExplanation": "നിങ്ങളുടെ ബാക്കപ്പ് ഈ ഫോണിൽ എൻക്രിപ്റ്റ് ചെയ്ത് ആപ്പിന്റെ മറച്ചുവെച്ച Google Drive ഫോൾഡറിൽ സൂക്ഷിക്കുന്നു. ഫോട്ടോകൾ ഇതുവരെ ഉൾപ്പെടുത്തിയിട്ടില്ല.",
+  "lastBackupLabel": "അവസാന ബാക്കപ്പ്",
+  "lastBackupNever": "ഒരിക്കലുമില്ല",
+  "backupNowButton": "ഇപ്പോൾ ബാക്കപ്പ് ചെയ്യുക",
+  "showBackupsButton": "ബാക്കപ്പുകൾ കാണിക്കുക",
+  "refreshBackupsTooltip": "ബാക്കപ്പുകൾ പുതുക്കുക",
+  "driveBackupsHeading": "Google Drive ബാക്കപ്പുകൾ",
+  "tapShowBackupsPrompt": "Google Drive-ൽ നിന്ന് സംരക്ഷിച്ച ബാക്കപ്പുകൾ ലോഡ് ചെയ്യാൻ \"ബാക്കപ്പുകൾ കാണിക്കുക\" ടാപ്പ് ചെയ്യുക.",
+  "noDriveBackupsFound": "Google Drive-ൽ ഇതുവരെ ബാക്കപ്പുകളൊന്നും കണ്ടെത്തിയില്ല.",
+  "driveSignOutButton": "സൈൻ ഔട്ട്",
+  "driveSignedOutMessage": "Google Drive-ൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്തു.",
+  "driveBackupSuccessMessage": "എൻക്രിപ്റ്റ് ചെയ്ത ബാക്കപ്പ് Google Drive-ൽ സംരക്ഷിച്ചു.",
+  "driveRestoreSuccessMessage": "ബാക്കപ്പ് വിജയകരമായി റീസ്റ്റോർ ചെയ്തു.",
+  "backupPasswordDialogTitle": "ബാക്കപ്പ് പാസ്‌വേഡ് സൃഷ്ടിക്കുക",
+  "backupPasswordWarning": "നിങ്ങൾ ഈ പാസ്‌വേഡ് മറന്നുപോയാൽ, ബാക്കപ്പ് വീണ്ടെടുക്കാൻ കഴിയില്ല.",
+  "passwordLabel": "പാസ്‌വേഡ്",
+  "confirmPasswordLabel": "പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക",
+  "passwordMinLengthError": "പാസ്‌വേഡിൽ കുറഞ്ഞത് 8 അക്ഷരങ്ങൾ ഉണ്ടായിരിക്കണം.",
+  "passwordMismatchError": "പാസ്‌വേഡുകൾ പൊരുത്തപ്പെടുന്നില്ല.",
+  "passwordRequiredError": "ദയവായി നിങ്ങളുടെ ബാക്കപ്പ് പാസ്‌വേഡ് നൽകുക.",
+  "showPasswordTooltip": "പാസ്‌വേഡ് കാണിക്കുക",
+  "hidePasswordTooltip": "പാസ്‌വേഡ് മറയ്ക്കുക",
+  "startBackupAction": "ബാക്കപ്പ് ചെയ്യുക",
+  "restoreConfirmTitle": "ബാക്കപ്പ് റീസ്റ്റോർ ചെയ്യണോ?",
+  "restoreConfirmMessage": "ഈ ഫോണിലെ നിലവിലെ ഡാറ്റ ഈ ബാക്കപ്പ് ഉപയോഗിച്ച് മാറ്റപ്പെടും. ഇത് പഴയപടിയാക്കാനാവില്ല.",
+  "continueAction": "തുടരുക",
+  "restorePasswordDialogTitle": "ബാക്കപ്പ് പാസ്‌വേഡ് നൽകുക",
+  "restoreAction": "റീസ്റ്റോർ ചെയ്യുക",
+  "backupBusyBackingUp": "ബാക്കപ്പ് എൻക്രിപ്റ്റ് ചെയ്ത് അപ്‌ലോഡ് ചെയ്യുന്നു...",
+  "backupBusyLoadingList": "Google Drive ബാക്കപ്പുകൾ ലോഡ് ചെയ്യുന്നു...",
+  "backupBusyRestoring": "ബാക്കപ്പ് ഡൗൺലോഡ്, ഡീക്രിപ്റ്റ്, റീസ്റ്റോർ ചെയ്യുന്നു...",
+  "backupBusySigningOut": "സൈൻ ഔട്ട് ചെയ്യുന്നു...",
+  "backupSizeBytes": "{bytes} B",
+  "@backupSizeBytes": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSizeKb": "{kb} KB",
+  "@backupSizeKb": {
+    "placeholders": {
+      "kb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSizeMb": "{mb} MB",
+  "@backupSizeMb": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepWrongPasswordError": "{step} പരാജയപ്പെട്ടു: തെറ്റായ പാസ്‌വേഡ് അല്ലെങ്കിൽ കേടായ ബാക്കപ്പ് ഫയൽ.",
+  "@backupStepWrongPasswordError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepNoInternetError": "{step} പരാജയപ്പെട്ടു: ഇന്റർനെറ്റ് കണക്ഷനില്ല. ദയവായി നെറ്റ്‌വർക്ക് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+  "@backupStepNoInternetError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepFailedError": "{step} പരാജയപ്പെട്ടു. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
+  "@backupStepFailedError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  }
 }

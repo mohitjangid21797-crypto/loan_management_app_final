@@ -720,107 +720,100 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಪೂರ್ಣ ಪಾವತಿಯ ನಂತರ 13 ಭಾಷೆಗಳಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ A4 ಸಾಲ ಒಪ್ಪಂದ PDF ರಚಿಸಿ.';
 
   @override
-  String get driveBackupExplanation =>
-      'Your backup is encrypted on this phone and saved in the app\'s hidden Google Drive folder. Photos are not included yet.';
+  String get driveBackupExplanation => 'ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಅನ್ನು ಈ ಫೋನ್‌ನಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಆ್ಯಪ್‌ನ ಗುಪ್ತ Google Drive ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ. ಫೋಟೋಗಳನ್ನು ಇನ್ನೂ ಸೇರಿಸಲಾಗಿಲ್ಲ.';
 
   @override
-  String get lastBackupLabel => 'Last backup';
+  String get lastBackupLabel => 'ಕೊನೆಯ ಬ್ಯಾಕಪ್';
 
   @override
-  String get lastBackupNever => 'Never';
+  String get lastBackupNever => 'ಎಂದಿಗೂ ಇಲ್ಲ';
 
   @override
-  String get backupNowButton => 'Back up now';
+  String get backupNowButton => 'ಈಗಲೇ ಬ್ಯಾಕಪ್ ಮಾಡಿ';
 
   @override
-  String get showBackupsButton => 'Show backups';
+  String get showBackupsButton => 'ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ತೋರಿಸಿ';
 
   @override
-  String get refreshBackupsTooltip => 'Refresh backups';
+  String get refreshBackupsTooltip => 'ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ';
 
   @override
-  String get driveBackupsHeading => 'Google Drive backups';
+  String get driveBackupsHeading => 'Google Drive ಬ್ಯಾಕಪ್‌ಗಳು';
 
   @override
-  String get tapShowBackupsPrompt =>
-      'Tap \"Show backups\" to load your saved backups from Google Drive.';
+  String get tapShowBackupsPrompt => 'Google Drive ನಿಂದ ಉಳಿಸಿದ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು \"ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ತೋರಿಸಿ\" ಟ್ಯಾಪ್ ಮಾಡಿ.';
 
   @override
-  String get noDriveBackupsFound => 'No backups found in Google Drive yet.';
+  String get noDriveBackupsFound => 'Google Drive ನಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ಬ್ಯಾಕಪ್ ಕಂಡುಬಂದಿಲ್ಲ.';
 
   @override
-  String get driveSignOutButton => 'Sign out';
+  String get driveSignOutButton => 'ಸೈನ್ ಔಟ್';
 
   @override
-  String get driveSignedOutMessage => 'Signed out of Google Drive.';
+  String get driveSignedOutMessage => 'Google Drive ನಿಂದ ಸೈನ್ ಔಟ್ ಆಗಿದೆ.';
 
   @override
-  String get driveBackupSuccessMessage =>
-      'Encrypted backup saved to Google Drive.';
+  String get driveBackupSuccessMessage => 'ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಬ್ಯಾಕಪ್ Google Drive ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.';
 
   @override
-  String get driveRestoreSuccessMessage => 'Backup restored successfully.';
+  String get driveRestoreSuccessMessage => 'ಬ್ಯಾಕಪ್ ಯಶಸ್ವಿಯಾಗಿ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ.';
 
   @override
-  String get backupPasswordDialogTitle => 'Create backup password';
+  String get backupPasswordDialogTitle => 'ಬ್ಯಾಕಪ್ ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ';
 
   @override
-  String get backupPasswordWarning =>
-      'If you forget this password, your backup cannot be recovered.';
+  String get backupPasswordWarning => 'ನೀವು ಈ ಪಾಸ್‌ವರ್ಡ್ ಮರೆತರೆ, ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಅನ್ನು ಮರುಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.';
 
   @override
-  String get passwordLabel => 'Password';
+  String get passwordLabel => 'ಪಾಸ್‌ವರ್ಡ್';
 
   @override
-  String get confirmPasswordLabel => 'Confirm password';
+  String get confirmPasswordLabel => 'ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ';
 
   @override
-  String get passwordMinLengthError =>
-      'Password must be at least 8 characters.';
+  String get passwordMinLengthError => 'ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳನ್ನು ಹೊಂದಿರಬೇಕು.';
 
   @override
-  String get passwordMismatchError => 'Passwords do not match.';
+  String get passwordMismatchError => 'ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.';
 
   @override
-  String get passwordRequiredError => 'Please enter your backup password.';
+  String get passwordRequiredError => 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.';
 
   @override
-  String get showPasswordTooltip => 'Show password';
+  String get showPasswordTooltip => 'ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ';
 
   @override
-  String get hidePasswordTooltip => 'Hide password';
+  String get hidePasswordTooltip => 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆಮಾಡಿ';
 
   @override
-  String get startBackupAction => 'Back up';
+  String get startBackupAction => 'ಬ್ಯಾಕಪ್ ಮಾಡಿ';
 
   @override
-  String get restoreConfirmTitle => 'Restore backup?';
+  String get restoreConfirmTitle => 'ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಬೇಕೇ?';
 
   @override
-  String get restoreConfirmMessage =>
-      'Current data on this phone will be replaced by this backup. This cannot be undone.';
+  String get restoreConfirmMessage => 'ಈ ಫೋನ್‌ನಲ್ಲಿರುವ ಪ್ರಸ್ತುತ ಡೇಟಾವನ್ನು ಈ ಬ್ಯಾಕಪ್‌ನಿಂದ ಬದಲಾಯಿಸಲಾಗುತ್ತದೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.';
 
   @override
-  String get continueAction => 'Continue';
+  String get continueAction => 'ಮುಂದುವರಿಸಿ';
 
   @override
-  String get restorePasswordDialogTitle => 'Enter backup password';
+  String get restorePasswordDialogTitle => 'ಬ್ಯಾಕಪ್ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ';
 
   @override
-  String get restoreAction => 'Restore';
+  String get restoreAction => 'ಮರುಸ್ಥಾಪಿಸಿ';
 
   @override
-  String get backupBusyBackingUp => 'Encrypting and uploading backup...';
+  String get backupBusyBackingUp => 'ಬ್ಯಾಕಪ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...';
 
   @override
-  String get backupBusyLoadingList => 'Loading Google Drive backups...';
+  String get backupBusyLoadingList => 'Google Drive ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...';
 
   @override
-  String get backupBusyRestoring =>
-      'Downloading, decrypting, and restoring backup...';
+  String get backupBusyRestoring => 'ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್, ಡಿಕ್ರಿಪ್ಟ್ ಮತ್ತು ಮರುಸ್ಥಾಪಿಸಲಾಗುತ್ತಿದೆ...';
 
   @override
-  String get backupBusySigningOut => 'Signing out...';
+  String get backupBusySigningOut => 'ಸೈನ್ ಔಟ್ ಆಗುತ್ತಿದೆ...';
 
   @override
   String backupSizeBytes(int bytes) {
@@ -839,16 +832,16 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String backupStepWrongPasswordError(String step) {
-    return '$step failed: Wrong password or damaged backup file.';
+    return '$step ವಿಫಲವಾಗಿದೆ: ತಪ್ಪಾದ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ ಹಾನಿಗೊಳಗಾದ ಬ್ಯಾಕಪ್ ಫೈಲ್.';
   }
 
   @override
   String backupStepNoInternetError(String step) {
-    return '$step failed: No internet connection. Please check your network and try again.';
+    return '$step ವಿಫಲವಾಗಿದೆ: ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
   }
 
   @override
   String backupStepFailedError(String step) {
-    return '$step failed. Please try again.';
+    return '$step ವಿಫಲವಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
   }
 }

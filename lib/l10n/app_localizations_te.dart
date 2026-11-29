@@ -720,107 +720,100 @@ class AppLocalizationsTe extends AppLocalizations {
       'పూర్తి చెల్లింపు తర్వాత 13 భాషల్లో A4 లోన్ అగ్రిమెంట్ PDFను స్వయంచాలకంగా రూపొందించండి.';
 
   @override
-  String get driveBackupExplanation =>
-      'Your backup is encrypted on this phone and saved in the app\'s hidden Google Drive folder. Photos are not included yet.';
+  String get driveBackupExplanation => 'మీ బ్యాకప్ ఈ ఫోన్‌లో ఎన్‌క్రిప్ట్ చేయబడి యాప్ దాచిన Google Drive ఫోల్డర్‌లో భద్రపరచబడుతుంది. ఫోటోలు ఇంకా చేర్చబడలేదు.';
 
   @override
-  String get lastBackupLabel => 'Last backup';
+  String get lastBackupLabel => 'చివరి బ్యాకప్';
 
   @override
-  String get lastBackupNever => 'Never';
+  String get lastBackupNever => 'ఎప్పుడూ లేదు';
 
   @override
-  String get backupNowButton => 'Back up now';
+  String get backupNowButton => 'ఇప్పుడే బ్యాకప్ చేయండి';
 
   @override
-  String get showBackupsButton => 'Show backups';
+  String get showBackupsButton => 'బ్యాకప్‌లను చూపు';
 
   @override
-  String get refreshBackupsTooltip => 'Refresh backups';
+  String get refreshBackupsTooltip => 'బ్యాకప్‌లను రిఫ్రెష్ చేయండి';
 
   @override
-  String get driveBackupsHeading => 'Google Drive backups';
+  String get driveBackupsHeading => 'Google Drive బ్యాకప్‌లు';
 
   @override
-  String get tapShowBackupsPrompt =>
-      'Tap \"Show backups\" to load your saved backups from Google Drive.';
+  String get tapShowBackupsPrompt => 'Google Drive నుండి సేవ్ చేసిన బ్యాకప్‌లను లోడ్ చేయడానికి \"బ్యాకప్‌లను చూపు\" పై నొక్కండి.';
 
   @override
-  String get noDriveBackupsFound => 'No backups found in Google Drive yet.';
+  String get noDriveBackupsFound => 'Google Drive లో ఇంకా బ్యాకప్‌లు ఏవీ కనుగొనబడలేదు.';
 
   @override
-  String get driveSignOutButton => 'Sign out';
+  String get driveSignOutButton => 'సైన్ అవుట్';
 
   @override
-  String get driveSignedOutMessage => 'Signed out of Google Drive.';
+  String get driveSignedOutMessage => 'Google Drive నుండి సైన్ అవుట్ అయింది.';
 
   @override
-  String get driveBackupSuccessMessage =>
-      'Encrypted backup saved to Google Drive.';
+  String get driveBackupSuccessMessage => 'ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్ Google Drive లో సేవ్ చేయబడింది.';
 
   @override
-  String get driveRestoreSuccessMessage => 'Backup restored successfully.';
+  String get driveRestoreSuccessMessage => 'బ్యాకప్ విజయవంతంగా పునరుద్ధరించబడింది.';
 
   @override
-  String get backupPasswordDialogTitle => 'Create backup password';
+  String get backupPasswordDialogTitle => 'బ్యాకప్ పాస్‌వర్డ్‌ను సృష్టించండి';
 
   @override
-  String get backupPasswordWarning =>
-      'If you forget this password, your backup cannot be recovered.';
+  String get backupPasswordWarning => 'మీరు ఈ పాస్‌వర్డ్‌ను మర్చిపోతే, మీ బ్యాకప్‌ను తిరిగి పొందడం సాధ్యం కాదు.';
 
   @override
-  String get passwordLabel => 'Password';
+  String get passwordLabel => 'పాస్‌వర్డ్';
 
   @override
-  String get confirmPasswordLabel => 'Confirm password';
+  String get confirmPasswordLabel => 'పాస్‌వర్డ్‌ను నిర్ధారించండి';
 
   @override
-  String get passwordMinLengthError =>
-      'Password must be at least 8 characters.';
+  String get passwordMinLengthError => 'పాస్‌వర్డ్ కనీసం 8 అక్షరాలు ఉండాలి.';
 
   @override
-  String get passwordMismatchError => 'Passwords do not match.';
+  String get passwordMismatchError => 'పాస్‌వర్డ్‌లు సరిపోలడం లేదు.';
 
   @override
-  String get passwordRequiredError => 'Please enter your backup password.';
+  String get passwordRequiredError => 'దయచేసి మీ బ్యాకప్ పాస్‌వర్డ్‌ను నమోదు చేయండి.';
 
   @override
-  String get showPasswordTooltip => 'Show password';
+  String get showPasswordTooltip => 'పాస్‌వర్డ్ చూపు';
 
   @override
-  String get hidePasswordTooltip => 'Hide password';
+  String get hidePasswordTooltip => 'పాస్‌వర్డ్ దాచు';
 
   @override
-  String get startBackupAction => 'Back up';
+  String get startBackupAction => 'బ్యాకప్';
 
   @override
-  String get restoreConfirmTitle => 'Restore backup?';
+  String get restoreConfirmTitle => 'బ్యాకప్‌ను పునరుద్ధరించాలా?';
 
   @override
-  String get restoreConfirmMessage =>
-      'Current data on this phone will be replaced by this backup. This cannot be undone.';
+  String get restoreConfirmMessage => 'ఈ ఫోన్‌లోని ప్రస్తుత డేటా ఈ బ్యాకప్‌తో భర్తీ చేయబడుతుంది. దీనిని రద్దు చేయడం సాధ్యం కాదు.';
 
   @override
-  String get continueAction => 'Continue';
+  String get continueAction => 'కొనసాగించు';
 
   @override
-  String get restorePasswordDialogTitle => 'Enter backup password';
+  String get restorePasswordDialogTitle => 'బ్యాకప్ పాస్‌వర్డ్‌ను నమోదు చేయండి';
 
   @override
-  String get restoreAction => 'Restore';
+  String get restoreAction => 'పునరుద్ధరించు';
 
   @override
-  String get backupBusyBackingUp => 'Encrypting and uploading backup...';
+  String get backupBusyBackingUp => 'బ్యాకప్ ఎన్‌క్రిప్ట్ చేసి అప్‌లోడ్ చేస్తోంది...';
 
   @override
-  String get backupBusyLoadingList => 'Loading Google Drive backups...';
+  String get backupBusyLoadingList => 'Google Drive బ్యాకప్‌లు లోడ్ అవుతున్నాయి...';
 
   @override
-  String get backupBusyRestoring =>
-      'Downloading, decrypting, and restoring backup...';
+  String get backupBusyRestoring => 'బ్యాకప్ డౌన్‌లోడ్, డిక్రిప్ట్ మరియు పునరుద్ధరిస్తోంది...';
 
   @override
-  String get backupBusySigningOut => 'Signing out...';
+  String get backupBusySigningOut => 'సైన్ అవుట్ అవుతోంది...';
 
   @override
   String backupSizeBytes(int bytes) {
@@ -839,16 +832,16 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String backupStepWrongPasswordError(String step) {
-    return '$step failed: Wrong password or damaged backup file.';
+    return '$step విఫలమైంది: తప్పు పాస్‌వర్డ్ లేదా పాడైన బ్యాకప్ ఫైల్.';
   }
 
   @override
   String backupStepNoInternetError(String step) {
-    return '$step failed: No internet connection. Please check your network and try again.';
+    return '$step విఫలమైంది: ఇంటర్నెట్ కనెక్షన్ లేదు. దయచేసి మీ నెట్‌వర్క్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.';
   }
 
   @override
   String backupStepFailedError(String step) {
-    return '$step failed. Please try again.';
+    return '$step విఫలమైంది. దయచేసి మళ్లీ ప్రయత్నించండి.';
   }
 }

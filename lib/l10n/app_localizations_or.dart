@@ -714,107 +714,100 @@ class AppLocalizationsOr extends AppLocalizations {
       'ସମ୍ପୂର୍ଣ୍ଣ ପଇଠ ପରେ 13ଟି ଭାଷାରେ ସ୍ୱୟଂଚାଳିତ A4 ଋଣ ଚୁକ୍ତି PDF ପ୍ରସ୍ତୁତ କରନ୍ତୁ।';
 
   @override
-  String get driveBackupExplanation =>
-      'Your backup is encrypted on this phone and saved in the app\'s hidden Google Drive folder. Photos are not included yet.';
+  String get driveBackupExplanation => 'ଆପଣଙ୍କ ବ୍ୟାକଅପ୍ ଏହି ଫୋନ୍‌ରେ ଏନକ୍ରିପ୍ଟ ହୋଇ ଆପ୍‌ର ଲୁଚିଥିବା Google Drive ଫୋଲ୍ଡରରେ ସଞ୍ଚିତ ହୁଏ। ଫଟୋଗୁଡ଼ିକ ଏପର୍ଯ୍ୟନ୍ତ ସାମିଲ ନୁହେଁ।';
 
   @override
-  String get lastBackupLabel => 'Last backup';
+  String get lastBackupLabel => 'ଶେଷ ବ୍ୟାକଅପ୍';
 
   @override
-  String get lastBackupNever => 'Never';
+  String get lastBackupNever => 'କଦାପି ନୁହେଁ';
 
   @override
-  String get backupNowButton => 'Back up now';
+  String get backupNowButton => 'ଏବେ ବ୍ୟାକଅପ୍ ନିଅନ୍ତୁ';
 
   @override
-  String get showBackupsButton => 'Show backups';
+  String get showBackupsButton => 'ବ୍ୟାକଅପ୍ ଦେଖାନ୍ତୁ';
 
   @override
-  String get refreshBackupsTooltip => 'Refresh backups';
+  String get refreshBackupsTooltip => 'ବ୍ୟାକଅପ୍ ରିଫ୍ରେସ୍ କରନ୍ତୁ';
 
   @override
-  String get driveBackupsHeading => 'Google Drive backups';
+  String get driveBackupsHeading => 'Google Drive ବ୍ୟାକଅପ୍‌ଗୁଡ଼ିକ';
 
   @override
-  String get tapShowBackupsPrompt =>
-      'Tap \"Show backups\" to load your saved backups from Google Drive.';
+  String get tapShowBackupsPrompt => 'Google Drive ରୁ ସଞ୍ଚିତ ବ୍ୟାକଅପ୍ ଲୋଡ୍ କରିବାକୁ \"ବ୍ୟାକଅପ୍ ଦେଖାନ୍ତୁ\" ଟ୍ୟାପ୍ କରନ୍ତୁ।';
 
   @override
-  String get noDriveBackupsFound => 'No backups found in Google Drive yet.';
+  String get noDriveBackupsFound => 'Google Drive ରେ ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବ୍ୟାକଅପ୍ ମିଳିନାହିଁ।';
 
   @override
-  String get driveSignOutButton => 'Sign out';
+  String get driveSignOutButton => 'ସାଇନ୍ ଆଉଟ୍';
 
   @override
-  String get driveSignedOutMessage => 'Signed out of Google Drive.';
+  String get driveSignedOutMessage => 'Google Drive ରୁ ସାଇନ୍ ଆଉଟ୍ ହୋଇଛି।';
 
   @override
-  String get driveBackupSuccessMessage =>
-      'Encrypted backup saved to Google Drive.';
+  String get driveBackupSuccessMessage => 'ଏନକ୍ରିପ୍ଟ ହୋଇଥିବା ବ୍ୟାକଅପ୍ Google Drive ରେ ସଞ୍ଚିତ ହେଲା।';
 
   @override
-  String get driveRestoreSuccessMessage => 'Backup restored successfully.';
+  String get driveRestoreSuccessMessage => 'ବ୍ୟାକଅପ୍ ସଫଳତାର ସହ ପୁନରୁଦ୍ଧାର ହେଲା।';
 
   @override
-  String get backupPasswordDialogTitle => 'Create backup password';
+  String get backupPasswordDialogTitle => 'ବ୍ୟାକଅପ୍ ପାସୱାର୍ଡ ତିଆରି କରନ୍ତୁ';
 
   @override
-  String get backupPasswordWarning =>
-      'If you forget this password, your backup cannot be recovered.';
+  String get backupPasswordWarning => 'ଯଦି ଆପଣ ଏହି ପାସୱାର୍ଡ ଭୁଲିଯାଆନ୍ତି, ତେବେ ଆପଣଙ୍କ ବ୍ୟାକଅପ୍ ପୁନରୁଦ୍ଧାର ହୋଇପାରିବ ନାହିଁ।';
 
   @override
-  String get passwordLabel => 'Password';
+  String get passwordLabel => 'ପାସୱାର୍ଡ';
 
   @override
-  String get confirmPasswordLabel => 'Confirm password';
+  String get confirmPasswordLabel => 'ପାସୱାର୍ଡ ନିଶ୍ଚିତ କରନ୍ତୁ';
 
   @override
-  String get passwordMinLengthError =>
-      'Password must be at least 8 characters.';
+  String get passwordMinLengthError => 'ପାସୱାର୍ଡ ଅତି କମ୍‌ରେ 8 ଅକ୍ଷରର ହେବା ଆବଶ୍ୟକ।';
 
   @override
-  String get passwordMismatchError => 'Passwords do not match.';
+  String get passwordMismatchError => 'ପାସୱାର୍ଡଗୁଡ଼ିକ ମେଳ ଖାଉନାହିଁ।';
 
   @override
-  String get passwordRequiredError => 'Please enter your backup password.';
+  String get passwordRequiredError => 'ଦୟାକରି ଆପଣଙ୍କ ବ୍ୟାକଅପ୍ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ।';
 
   @override
-  String get showPasswordTooltip => 'Show password';
+  String get showPasswordTooltip => 'ପାସୱାର୍ଡ ଦେଖାନ୍ତୁ';
 
   @override
-  String get hidePasswordTooltip => 'Hide password';
+  String get hidePasswordTooltip => 'ପାସୱାର୍ଡ ଲୁଚାନ୍ତୁ';
 
   @override
-  String get startBackupAction => 'Back up';
+  String get startBackupAction => 'ବ୍ୟାକଅପ୍';
 
   @override
-  String get restoreConfirmTitle => 'Restore backup?';
+  String get restoreConfirmTitle => 'ବ୍ୟାକଅପ୍ ପୁନରୁଦ୍ଧାର କରିବେ କି?';
 
   @override
-  String get restoreConfirmMessage =>
-      'Current data on this phone will be replaced by this backup. This cannot be undone.';
+  String get restoreConfirmMessage => 'ଏହି ଫୋନ୍‌ର ବର୍ତ୍ତମାନର ଡାଟା ଏହି ବ୍ୟାକଅପ୍ ଦ୍ୱାରା ବଦଳିଯିବ। ଏହାକୁ ପୂର୍ବାବସ୍ଥାକୁ ଫେରାଇ ହେବ ନାହିଁ।';
 
   @override
-  String get continueAction => 'Continue';
+  String get continueAction => 'ଜାରି ରଖନ୍ତୁ';
 
   @override
-  String get restorePasswordDialogTitle => 'Enter backup password';
+  String get restorePasswordDialogTitle => 'ବ୍ୟାକଅପ୍ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ';
 
   @override
-  String get restoreAction => 'Restore';
+  String get restoreAction => 'ପୁନରୁଦ୍ଧାର କରନ୍ତୁ';
 
   @override
-  String get backupBusyBackingUp => 'Encrypting and uploading backup...';
+  String get backupBusyBackingUp => 'ବ୍ୟାକଅପ୍ ଏନକ୍ରିପ୍ଟ ଏବଂ ଅପଲୋଡ୍ ହେଉଛି...';
 
   @override
-  String get backupBusyLoadingList => 'Loading Google Drive backups...';
+  String get backupBusyLoadingList => 'Google Drive ବ୍ୟାକଅପ୍ ଲୋଡ୍ ହେଉଛି...';
 
   @override
-  String get backupBusyRestoring =>
-      'Downloading, decrypting, and restoring backup...';
+  String get backupBusyRestoring => 'ବ୍ୟାକଅପ୍ ଡାଉନଲୋଡ୍, ଡିକ୍ରିପ୍ଟ ଏବଂ ପୁନରୁଦ୍ଧାର ହେଉଛି...';
 
   @override
-  String get backupBusySigningOut => 'Signing out...';
+  String get backupBusySigningOut => 'ସାଇନ୍ ଆଉଟ୍ ହେଉଛି...';
 
   @override
   String backupSizeBytes(int bytes) {
@@ -833,16 +826,16 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String backupStepWrongPasswordError(String step) {
-    return '$step failed: Wrong password or damaged backup file.';
+    return '$step ବିଫଳ ହେଲା: ଭୁଲ୍ ପାସୱାର୍ଡ କିମ୍ବା କ୍ଷତିଗ୍ରସ୍ତ ବ୍ୟାକଅପ୍ ଫାଇଲ୍।';
   }
 
   @override
   String backupStepNoInternetError(String step) {
-    return '$step failed: No internet connection. Please check your network and try again.';
+    return '$step ବିଫଳ ହେଲା: ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ନାହିଁ। ଦୟାକରି ନେଟୱାର୍କ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
   }
 
   @override
   String backupStepFailedError(String step) {
-    return '$step failed. Please try again.';
+    return '$step ବିଫଳ ହେଲା। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।';
   }
 }

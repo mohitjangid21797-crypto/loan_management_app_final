@@ -213,5 +213,85 @@
   "onboardingTitle2": "EMI ಮತ್ತು ಲೆಡ್ಜರ್ ಟ್ರ್ಯಾಕ್",
   "onboardingSubtitle2": "ತಿಂಗಳ ಕಂತುಗಳು, ಅಂತಿಮ ದಿನಾಂಕಗಳು ಮತ್ತು ವಸೂಲಾತಿಯನ್ನು ಒಂದೇ ನೋಟದಲ್ಲಿ ಗಮನಿಸಿ.",
   "onboardingTitle3": "ತ್ವರಿತ ಸಾಲ ಒಪ್ಪಂದಗಳು",
-  "onboardingSubtitle3": "ಪೂರ್ಣ ಪಾವತಿಯ ನಂತರ 13 ಭಾಷೆಗಳಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ A4 ಸಾಲ ಒಪ್ಪಂದ PDF ರಚಿಸಿ."
+  "onboardingSubtitle3": "ಪೂರ್ಣ ಪಾವತಿಯ ನಂತರ 13 ಭಾಷೆಗಳಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ A4 ಸಾಲ ಒಪ್ಪಂದ PDF ರಚಿಸಿ.",
+  "driveBackupExplanation": "ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಅನ್ನು ಈ ಫೋನ್‌ನಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಆ್ಯಪ್‌ನ ಗುಪ್ತ Google Drive ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ. ಫೋಟೋಗಳನ್ನು ಇನ್ನೂ ಸೇರಿಸಲಾಗಿಲ್ಲ.",
+  "lastBackupLabel": "ಕೊನೆಯ ಬ್ಯಾಕಪ್",
+  "lastBackupNever": "ಎಂದಿಗೂ ಇಲ್ಲ",
+  "backupNowButton": "ಈಗಲೇ ಬ್ಯಾಕಪ್ ಮಾಡಿ",
+  "showBackupsButton": "ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ತೋರಿಸಿ",
+  "refreshBackupsTooltip": "ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ",
+  "driveBackupsHeading": "Google Drive ಬ್ಯಾಕಪ್‌ಗಳು",
+  "tapShowBackupsPrompt": "Google Drive ನಿಂದ ಉಳಿಸಿದ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು \"ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ತೋರಿಸಿ\" ಟ್ಯಾಪ್ ಮಾಡಿ.",
+  "noDriveBackupsFound": "Google Drive ನಲ್ಲಿ ಇನ್ನೂ ಯಾವುದೇ ಬ್ಯಾಕಪ್ ಕಂಡುಬಂದಿಲ್ಲ.",
+  "driveSignOutButton": "ಸೈನ್ ಔಟ್",
+  "driveSignedOutMessage": "Google Drive ನಿಂದ ಸೈನ್ ಔಟ್ ಆಗಿದೆ.",
+  "driveBackupSuccessMessage": "ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಬ್ಯಾಕಪ್ Google Drive ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.",
+  "driveRestoreSuccessMessage": "ಬ್ಯಾಕಪ್ ಯಶಸ್ವಿಯಾಗಿ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ.",
+  "backupPasswordDialogTitle": "ಬ್ಯಾಕಪ್ ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ",
+  "backupPasswordWarning": "ನೀವು ಈ ಪಾಸ್‌ವರ್ಡ್ ಮರೆತರೆ, ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಅನ್ನು ಮರುಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+  "passwordLabel": "ಪಾಸ್‌ವರ್ಡ್",
+  "confirmPasswordLabel": "ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+  "passwordMinLengthError": "ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳನ್ನು ಹೊಂದಿರಬೇಕು.",
+  "passwordMismatchError": "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.",
+  "passwordRequiredError": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.",
+  "showPasswordTooltip": "ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ",
+  "hidePasswordTooltip": "ಪಾಸ್‌ವರ್ಡ್ ಮರೆಮಾಡಿ",
+  "startBackupAction": "ಬ್ಯಾಕಪ್ ಮಾಡಿ",
+  "restoreConfirmTitle": "ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಬೇಕೇ?",
+  "restoreConfirmMessage": "ಈ ಫೋನ್‌ನಲ್ಲಿರುವ ಪ್ರಸ್ತುತ ಡೇಟಾವನ್ನು ಈ ಬ್ಯಾಕಪ್‌ನಿಂದ ಬದಲಾಯಿಸಲಾಗುತ್ತದೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+  "continueAction": "ಮುಂದುವರಿಸಿ",
+  "restorePasswordDialogTitle": "ಬ್ಯಾಕಪ್ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",
+  "restoreAction": "ಮರುಸ್ಥಾಪಿಸಿ",
+  "backupBusyBackingUp": "ಬ್ಯಾಕಪ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+  "backupBusyLoadingList": "Google Drive ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+  "backupBusyRestoring": "ಬ್ಯಾಕಪ್ ಡೌನ್‌ಲೋಡ್, ಡಿಕ್ರಿಪ್ಟ್ ಮತ್ತು ಮರುಸ್ಥಾಪಿಸಲಾಗುತ್ತಿದೆ...",
+  "backupBusySigningOut": "ಸೈನ್ ಔಟ್ ಆಗುತ್ತಿದೆ...",
+  "backupSizeBytes": "{bytes} B",
+  "@backupSizeBytes": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSizeKb": "{kb} KB",
+  "@backupSizeKb": {
+    "placeholders": {
+      "kb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSizeMb": "{mb} MB",
+  "@backupSizeMb": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepWrongPasswordError": "{step} ವಿಫಲವಾಗಿದೆ: ತಪ್ಪಾದ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ ಹಾನಿಗೊಳಗಾದ ಬ್ಯಾಕಪ್ ಫೈಲ್.",
+  "@backupStepWrongPasswordError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepNoInternetError": "{step} ವಿಫಲವಾಗಿದೆ: ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "@backupStepNoInternetError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepFailedError": "{step} ವಿಫಲವಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "@backupStepFailedError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  }
 }

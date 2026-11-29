@@ -344,5 +344,85 @@
   "onboardingTitle2": "EMI ਅਤੇ ਖਾਤਾ ਟ੍ਰੈਕ ਕਰੋ",
   "onboardingSubtitle2": "ਮਹੀਨਾਵਾਰ ਕਿਸ਼ਤਾਂ, ਨਿਯਤ ਮਿਤੀਆਂ ਅਤੇ ਵਸੂਲੀ ਨੂੰ ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ ਦੇਖੋ।",
   "onboardingTitle3": "ਤੁਰੰਤ ਕਰਜ਼ਾ ਇਕਰਾਰਨਾਮਾ",
-  "onboardingSubtitle3": "ਪੂਰਾ ਭੁਗਤਾਨ ਹੋਣ 'ਤੇ 13 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਆਪਣੇ ਆਪ A4 ਕਰਜ਼ਾ ਇਕਰਾਰਨਾਮਾ PDF ਬਣਾਓ।"
+  "onboardingSubtitle3": "ਪੂਰਾ ਭੁਗਤਾਨ ਹੋਣ 'ਤੇ 13 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਆਪਣੇ ਆਪ A4 ਕਰਜ਼ਾ ਇਕਰਾਰਨਾਮਾ PDF ਬਣਾਓ।",
+  "driveBackupExplanation": "ਤੁਹਾਡਾ ਬੈਕਅੱਪ ਇਸ ਫ਼ੋਨ 'ਤੇ ਏਨਕ੍ਰਿਪਟ ਕਰਕੇ ਐਪ ਦੇ ਲੁਕੇ ਹੋਏ Google Drive ਫੋਲਡਰ ਵਿੱਚ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ। ਫ਼ੋਟੋਆਂ ਅਜੇ ਸ਼ਾਮਲ ਨਹੀਂ ਹਨ।",
+  "lastBackupLabel": "ਆਖ਼ਰੀ ਬੈਕਅੱਪ",
+  "lastBackupNever": "ਕਦੇ ਨਹੀਂ",
+  "backupNowButton": "ਹੁਣੇ ਬੈਕਅੱਪ ਲਓ",
+  "showBackupsButton": "ਬੈਕਅੱਪ ਦਿਖਾਓ",
+  "refreshBackupsTooltip": "ਬੈਕਅੱਪ ਤਾਜ਼ਾ ਕਰੋ",
+  "driveBackupsHeading": "Google Drive ਬੈਕਅੱਪ",
+  "tapShowBackupsPrompt": "Google Drive ਤੋਂ ਰੱਖੇ ਬੈਕਅੱਪ ਲੋਡ ਕਰਨ ਲਈ \"ਬੈਕਅੱਪ ਦਿਖਾਓ\" 'ਤੇ ਟੈਪ ਕਰੋ।",
+  "noDriveBackupsFound": "Google Drive ਵਿੱਚ ਅਜੇ ਕੋਈ ਬੈਕਅੱਪ ਨਹੀਂ ਮਿਲਿਆ।",
+  "driveSignOutButton": "ਸਾਈਨ ਆਊਟ",
+  "driveSignedOutMessage": "Google Drive ਤੋਂ ਸਾਈਨ ਆਊਟ ਹੋ ਗਿਆ।",
+  "driveBackupSuccessMessage": "ਏਨਕ੍ਰਿਪਟ ਕੀਤਾ ਬੈਕਅੱਪ Google Drive ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੋ ਗਿਆ।",
+  "driveRestoreSuccessMessage": "ਬੈਕਅੱਪ ਸਫਲਤਾਪੂਰਵਕ ਰੀਸਟੋਰ ਹੋ ਗਿਆ।",
+  "backupPasswordDialogTitle": "ਬੈਕਅੱਪ ਪਾਸਵਰਡ ਬਣਾਓ",
+  "backupPasswordWarning": "ਜੇ ਤੁਸੀਂ ਇਹ ਪਾਸਵਰਡ ਭੁੱਲ ਜਾਂਦੇ ਹੋ, ਤਾਂ ਤੁਹਾਡਾ ਬੈਕਅੱਪ ਮੁੜ ਪ੍ਰਾਪਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।",
+  "passwordLabel": "ਪਾਸਵਰਡ",
+  "confirmPasswordLabel": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
+  "passwordMinLengthError": "ਪਾਸਵਰਡ ਘੱਟੋ-ਘੱਟ 8 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+  "passwordMismatchError": "ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।",
+  "passwordRequiredError": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਬੈਕਅੱਪ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ।",
+  "showPasswordTooltip": "ਪਾਸਵਰਡ ਦਿਖਾਓ",
+  "hidePasswordTooltip": "ਪਾਸਵਰਡ ਲੁਕਾਓ",
+  "startBackupAction": "ਬੈਕਅੱਪ ਲਓ",
+  "restoreConfirmTitle": "ਬੈਕਅੱਪ ਰੀਸਟੋਰ ਕਰਨਾ ਹੈ?",
+  "restoreConfirmMessage": "ਇਸ ਫ਼ੋਨ ਦਾ ਮੌਜੂਦਾ ਡੇਟਾ ਇਸ ਬੈਕਅੱਪ ਨਾਲ ਬਦਲ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਜਾ ਸਕਦਾ।",
+  "continueAction": "ਜਾਰੀ ਰੱਖੋ",
+  "restorePasswordDialogTitle": "ਬੈਕਅੱਪ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ",
+  "restoreAction": "ਰੀਸਟੋਰ ਕਰੋ",
+  "backupBusyBackingUp": "ਬੈਕਅੱਪ ਏਨਕ੍ਰਿਪਟ ਅਤੇ ਅਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...",
+  "backupBusyLoadingList": "Google Drive ਬੈਕਅੱਪ ਲੋਡ ਹੋ ਰਹੇ ਹਨ...",
+  "backupBusyRestoring": "ਬੈਕਅੱਪ ਡਾਊਨਲੋਡ, ਡੀਕ੍ਰਿਪਟ ਅਤੇ ਰੀਸਟੋਰ ਹੋ ਰਿਹਾ ਹੈ...",
+  "backupBusySigningOut": "ਸਾਈਨ ਆਊਟ ਹੋ ਰਿਹਾ ਹੈ...",
+  "backupSizeBytes": "{bytes} B",
+  "@backupSizeBytes": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSizeKb": "{kb} KB",
+  "@backupSizeKb": {
+    "placeholders": {
+      "kb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSizeMb": "{mb} MB",
+  "@backupSizeMb": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepWrongPasswordError": "{step} ਅਸਫਲ: ਗਲਤ ਪਾਸਵਰਡ ਜਾਂ ਖਰਾਬ ਬੈਕਅੱਪ ਫ਼ਾਈਲ।",
+  "@backupStepWrongPasswordError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepNoInternetError": "{step} ਅਸਫਲ: ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਨੈੱਟਵਰਕ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "@backupStepNoInternetError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepFailedError": "{step} ਅਸਫਲ ਰਿਹਾ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "@backupStepFailedError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  }
 }

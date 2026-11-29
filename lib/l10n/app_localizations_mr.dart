@@ -716,107 +716,100 @@ class AppLocalizationsMr extends AppLocalizations {
       'पूर्ण परतफेडीनंतर १३ भाषांमध्ये स्वयंचलित A4 कर्ज करार PDF तयार करा.';
 
   @override
-  String get driveBackupExplanation =>
-      'Your backup is encrypted on this phone and saved in the app\'s hidden Google Drive folder. Photos are not included yet.';
+  String get driveBackupExplanation => 'तुमचा बॅकअप या फोनवर एनक्रिप्ट केला जातो आणि अ‍ॅपच्या लपलेल्या Google Drive फोल्डरमध्ये जतन केला जातो. फोटो अद्याप समाविष्ट नाहीत.';
 
   @override
-  String get lastBackupLabel => 'Last backup';
+  String get lastBackupLabel => 'शेवटचा बॅकअप';
 
   @override
-  String get lastBackupNever => 'Never';
+  String get lastBackupNever => 'कधीही नाही';
 
   @override
-  String get backupNowButton => 'Back up now';
+  String get backupNowButton => 'आत्ताच बॅकअप घ्या';
 
   @override
-  String get showBackupsButton => 'Show backups';
+  String get showBackupsButton => 'बॅकअप दाखवा';
 
   @override
-  String get refreshBackupsTooltip => 'Refresh backups';
+  String get refreshBackupsTooltip => 'बॅकअप रिफ्रेश करा';
 
   @override
-  String get driveBackupsHeading => 'Google Drive backups';
+  String get driveBackupsHeading => 'Google Drive बॅकअप्स';
 
   @override
-  String get tapShowBackupsPrompt =>
-      'Tap \"Show backups\" to load your saved backups from Google Drive.';
+  String get tapShowBackupsPrompt => 'Google Drive वरून जतन केलेले बॅकअप लोड करण्यासाठी \"बॅकअप दाखवा\" वर टॅप करा.';
 
   @override
-  String get noDriveBackupsFound => 'No backups found in Google Drive yet.';
+  String get noDriveBackupsFound => 'Google Drive मध्ये अद्याप कोणताही बॅकअप सापडला नाही.';
 
   @override
-  String get driveSignOutButton => 'Sign out';
+  String get driveSignOutButton => 'साइन आउट';
 
   @override
-  String get driveSignedOutMessage => 'Signed out of Google Drive.';
+  String get driveSignedOutMessage => 'Google Drive मधून साइन आउट केले.';
 
   @override
-  String get driveBackupSuccessMessage =>
-      'Encrypted backup saved to Google Drive.';
+  String get driveBackupSuccessMessage => 'एनक्रिप्ट केलेला बॅकअप Google Drive मध्ये जतन केला.';
 
   @override
-  String get driveRestoreSuccessMessage => 'Backup restored successfully.';
+  String get driveRestoreSuccessMessage => 'बॅकअप यशस्वीरित्या पुनर्संचयित केला.';
 
   @override
-  String get backupPasswordDialogTitle => 'Create backup password';
+  String get backupPasswordDialogTitle => 'बॅकअप पासवर्ड तयार करा';
 
   @override
-  String get backupPasswordWarning =>
-      'If you forget this password, your backup cannot be recovered.';
+  String get backupPasswordWarning => 'जर तुम्ही हा पासवर्ड विसरलात, तर तुमचा बॅकअप परत मिळवता येणार नाही.';
 
   @override
-  String get passwordLabel => 'Password';
+  String get passwordLabel => 'पासवर्ड';
 
   @override
-  String get confirmPasswordLabel => 'Confirm password';
+  String get confirmPasswordLabel => 'पासवर्डची पुष्टी करा';
 
   @override
-  String get passwordMinLengthError =>
-      'Password must be at least 8 characters.';
+  String get passwordMinLengthError => 'पासवर्ड किमान 8 वर्णांचा असावा.';
 
   @override
-  String get passwordMismatchError => 'Passwords do not match.';
+  String get passwordMismatchError => 'पासवर्ड जुळत नाहीत.';
 
   @override
-  String get passwordRequiredError => 'Please enter your backup password.';
+  String get passwordRequiredError => 'कृपया तुमचा बॅकअप पासवर्ड टाका.';
 
   @override
-  String get showPasswordTooltip => 'Show password';
+  String get showPasswordTooltip => 'पासवर्ड दाखवा';
 
   @override
-  String get hidePasswordTooltip => 'Hide password';
+  String get hidePasswordTooltip => 'पासवर्ड लपवा';
 
   @override
-  String get startBackupAction => 'Back up';
+  String get startBackupAction => 'बॅकअप घ्या';
 
   @override
-  String get restoreConfirmTitle => 'Restore backup?';
+  String get restoreConfirmTitle => 'बॅकअप पुनर्संचयित करायचा का?';
 
   @override
-  String get restoreConfirmMessage =>
-      'Current data on this phone will be replaced by this backup. This cannot be undone.';
+  String get restoreConfirmMessage => 'या फोनवरील सध्याचा डेटा या बॅकअपद्वारे बदलला जाईल. ही कृती पूर्ववत करता येणार नाही.';
 
   @override
-  String get continueAction => 'Continue';
+  String get continueAction => 'सुरू ठेवा';
 
   @override
-  String get restorePasswordDialogTitle => 'Enter backup password';
+  String get restorePasswordDialogTitle => 'बॅकअप पासवर्ड टाका';
 
   @override
-  String get restoreAction => 'Restore';
+  String get restoreAction => 'पुनर्संचयित करा';
 
   @override
-  String get backupBusyBackingUp => 'Encrypting and uploading backup...';
+  String get backupBusyBackingUp => 'बॅकअप एनक्रिप्ट आणि अपलोड होत आहे...';
 
   @override
-  String get backupBusyLoadingList => 'Loading Google Drive backups...';
+  String get backupBusyLoadingList => 'Google Drive बॅकअप्स लोड होत आहेत...';
 
   @override
-  String get backupBusyRestoring =>
-      'Downloading, decrypting, and restoring backup...';
+  String get backupBusyRestoring => 'बॅकअप डाउनलोड, डिक्रिप्ट आणि पुनर्संचयित होत आहे...';
 
   @override
-  String get backupBusySigningOut => 'Signing out...';
+  String get backupBusySigningOut => 'साइन आउट होत आहे...';
 
   @override
   String backupSizeBytes(int bytes) {
@@ -835,16 +828,16 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String backupStepWrongPasswordError(String step) {
-    return '$step failed: Wrong password or damaged backup file.';
+    return '$step अयशस्वी: चुकीचा पासवर्ड किंवा खराब बॅकअप फाइल.';
   }
 
   @override
   String backupStepNoInternetError(String step) {
-    return '$step failed: No internet connection. Please check your network and try again.';
+    return '$step अयशस्वी: इंटरनेट कनेक्शन नाही. कृपया नेटवर्क तपासा आणि पुन्हा प्रयत्न करा.';
   }
 
   @override
   String backupStepFailedError(String step) {
-    return '$step failed. Please try again.';
+    return '$step अयशस्वी झाले. कृपया पुन्हा प्रयत्न करा.';
   }
 }
