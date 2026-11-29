@@ -131,7 +131,7 @@ class _SplashScreenState extends State<SplashScreen>
           builder: (context, constraints) {
             final compact = constraints.maxHeight < 520;
             final haloSize = compact ? 220.0 : 272.0;
-            final emblemSize = compact ? 116.0 : 142.0;
+            final emblemSize = compact ? 132.0 : 164.0;
 
             return Center(
               child: SingleChildScrollView(
@@ -192,38 +192,9 @@ class _SplashScreenState extends State<SplashScreen>
                               );
                             },
                           ),
-                          Container(
-                            width: emblemSize + 14,
-                            height: emblemSize + 14,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: const LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors: [
-                                  Color(0xFF34D399),
-                                  Color(0xFF10B981),
-                                  Color(0xFF0E7490),
-                                ],
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: _emerald.withValues(alpha: 0.34),
-                                  blurRadius: 28,
-                                  offset: const Offset(0, 12),
-                                ),
-                              ],
-                            ),
-                            padding: const EdgeInsets.all(6),
-                            child: ClipOval(
-                              child: FittedBox(
-                                fit: BoxFit.cover,
-                                child: LoanWiseLogoAnimation(
-                                  size: 184,
-                                  onSequenceComplete: _onAnimationFinished,
-                                ),
-                              ),
-                            ),
+                          LoanWiseLogoAnimation(
+                            size: emblemSize,
+                            onSequenceComplete: _onAnimationFinished,
                           ),
                         ],
                       ),

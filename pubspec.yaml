@@ -74,6 +74,7 @@ flutter:
   generate: true
 
   assets:
+    - assets/images/app_logo.png
     - assets/images/onboarding_hub.jpg
     - assets/images/onboarding_track.jpg
     - assets/images/onboarding_agreements.jpg
