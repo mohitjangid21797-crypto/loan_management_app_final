@@ -358,5 +358,85 @@
   "onboardingTitle2": "TRACK EMIS & LEDGER",
   "onboardingSubtitle2": "Monitor monthly installments, due dates, and collections at a glance.",
   "onboardingTitle3": "INSTANT LOAN AGREEMENTS",
-  "onboardingSubtitle3": "Generate A4 Loan Agreements automatically in 13 languages once paid."
+  "onboardingSubtitle3": "Generate A4 Loan Agreements automatically in 13 languages once paid.",
+  "driveBackupExplanation": "Your backup is encrypted on this phone and saved in the app's hidden Google Drive folder. Photos are not included yet.",
+  "lastBackupLabel": "Last backup",
+  "lastBackupNever": "Never",
+  "backupNowButton": "Back up now",
+  "showBackupsButton": "Show backups",
+  "refreshBackupsTooltip": "Refresh backups",
+  "driveBackupsHeading": "Google Drive backups",
+  "tapShowBackupsPrompt": "Tap \"Show backups\" to load your saved backups from Google Drive.",
+  "noDriveBackupsFound": "No backups found in Google Drive yet.",
+  "driveSignOutButton": "Sign out",
+  "driveSignedOutMessage": "Signed out of Google Drive.",
+  "driveBackupSuccessMessage": "Encrypted backup saved to Google Drive.",
+  "driveRestoreSuccessMessage": "Backup restored successfully.",
+  "backupPasswordDialogTitle": "Create backup password",
+  "backupPasswordWarning": "If you forget this password, your backup cannot be recovered.",
+  "passwordLabel": "Password",
+  "confirmPasswordLabel": "Confirm password",
+  "passwordMinLengthError": "Password must be at least 8 characters.",
+  "passwordMismatchError": "Passwords do not match.",
+  "passwordRequiredError": "Please enter your backup password.",
+  "showPasswordTooltip": "Show password",
+  "hidePasswordTooltip": "Hide password",
+  "startBackupAction": "Back up",
+  "restoreConfirmTitle": "Restore backup?",
+  "restoreConfirmMessage": "Current data on this phone will be replaced by this backup. This cannot be undone.",
+  "continueAction": "Continue",
+  "restorePasswordDialogTitle": "Enter backup password",
+  "restoreAction": "Restore",
+  "backupBusyBackingUp": "Encrypting and uploading backup...",
+  "backupBusyLoadingList": "Loading Google Drive backups...",
+  "backupBusyRestoring": "Downloading, decrypting, and restoring backup...",
+  "backupBusySigningOut": "Signing out...",
+  "backupSizeBytes": "{bytes} B",
+  "@backupSizeBytes": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "backupSizeKb": "{kb} KB",
+  "@backupSizeKb": {
+    "placeholders": {
+      "kb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSizeMb": "{mb} MB",
+  "@backupSizeMb": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepWrongPasswordError": "{step} failed: Wrong password or damaged backup file.",
+  "@backupStepWrongPasswordError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepNoInternetError": "{step} failed: No internet connection. Please check your network and try again.",
+  "@backupStepNoInternetError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "backupStepFailedError": "{step} failed. Please try again.",
+  "@backupStepFailedError": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  }
 }

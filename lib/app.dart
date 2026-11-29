@@ -65,8 +65,10 @@ class LoanWiseApp extends StatelessWidget {
 
     return ProviderScope(
       overrides: [
-        if (appDatabase != null)
+        if (appDatabase != null) ...[
           appDatabaseProvider.overrideWithValue(appDatabase!),
+          optionalAppDatabaseProvider.overrideWithValue(appDatabase!),
+        ],
         userRepositoryProvider.overrideWithValue(resolvedUserRepo),
         settingsRepositoryProvider.overrideWithValue(resolvedSettingsRepo),
         appStateProvider.overrideWith((ref) {

@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:loan_management_app/core/error/failures.dart';
@@ -33,23 +34,25 @@ Widget _wrapScreen({
   double textScale = 1.0,
   bool disableAnimations = true,
 }) {
-  return MaterialApp(
-    theme: AppTheme.light(),
-    darkTheme: AppTheme.dark(),
-    themeMode: themeMode,
-    locale: locale,
-    localizationsDelegates: loanWiseLocalizationsDelegates,
-    supportedLocales: AppLocalizations.supportedLocales,
-    builder: (context, widget) {
-      return MediaQuery(
-        data: MediaQuery.of(context).copyWith(
-          textScaler: TextScaler.linear(textScale),
-          disableAnimations: disableAnimations,
-        ),
-        child: widget!,
-      );
-    },
-    home: child,
+  return ProviderScope(
+    child: MaterialApp(
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: themeMode,
+      locale: locale,
+      localizationsDelegates: loanWiseLocalizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      builder: (context, widget) {
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(textScale),
+            disableAnimations: disableAnimations,
+          ),
+          child: widget!,
+        );
+      },
+      home: child,
+    ),
   );
 }
 

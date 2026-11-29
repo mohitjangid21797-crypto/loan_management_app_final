@@ -714,4 +714,137 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboardingSubtitle3 =>
       'Generate A4 Loan Agreements automatically in 13 languages once paid.';
+
+  @override
+  String get driveBackupExplanation =>
+      'Your backup is encrypted on this phone and saved in the app\'s hidden Google Drive folder. Photos are not included yet.';
+
+  @override
+  String get lastBackupLabel => 'Last backup';
+
+  @override
+  String get lastBackupNever => 'Never';
+
+  @override
+  String get backupNowButton => 'Back up now';
+
+  @override
+  String get showBackupsButton => 'Show backups';
+
+  @override
+  String get refreshBackupsTooltip => 'Refresh backups';
+
+  @override
+  String get driveBackupsHeading => 'Google Drive backups';
+
+  @override
+  String get tapShowBackupsPrompt =>
+      'Tap \"Show backups\" to load your saved backups from Google Drive.';
+
+  @override
+  String get noDriveBackupsFound => 'No backups found in Google Drive yet.';
+
+  @override
+  String get driveSignOutButton => 'Sign out';
+
+  @override
+  String get driveSignedOutMessage => 'Signed out of Google Drive.';
+
+  @override
+  String get driveBackupSuccessMessage =>
+      'Encrypted backup saved to Google Drive.';
+
+  @override
+  String get driveRestoreSuccessMessage => 'Backup restored successfully.';
+
+  @override
+  String get backupPasswordDialogTitle => 'Create backup password';
+
+  @override
+  String get backupPasswordWarning =>
+      'If you forget this password, your backup cannot be recovered.';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get passwordMinLengthError =>
+      'Password must be at least 8 characters.';
+
+  @override
+  String get passwordMismatchError => 'Passwords do not match.';
+
+  @override
+  String get passwordRequiredError => 'Please enter your backup password.';
+
+  @override
+  String get showPasswordTooltip => 'Show password';
+
+  @override
+  String get hidePasswordTooltip => 'Hide password';
+
+  @override
+  String get startBackupAction => 'Back up';
+
+  @override
+  String get restoreConfirmTitle => 'Restore backup?';
+
+  @override
+  String get restoreConfirmMessage =>
+      'Current data on this phone will be replaced by this backup. This cannot be undone.';
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String get restorePasswordDialogTitle => 'Enter backup password';
+
+  @override
+  String get restoreAction => 'Restore';
+
+  @override
+  String get backupBusyBackingUp => 'Encrypting and uploading backup...';
+
+  @override
+  String get backupBusyLoadingList => 'Loading Google Drive backups...';
+
+  @override
+  String get backupBusyRestoring =>
+      'Downloading, decrypting, and restoring backup...';
+
+  @override
+  String get backupBusySigningOut => 'Signing out...';
+
+  @override
+  String backupSizeBytes(int bytes) {
+    return '$bytes B';
+  }
+
+  @override
+  String backupSizeKb(String kb) {
+    return '$kb KB';
+  }
+
+  @override
+  String backupSizeMb(String mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String backupStepWrongPasswordError(String step) {
+    return '$step failed: Wrong password or damaged backup file.';
+  }
+
+  @override
+  String backupStepNoInternetError(String step) {
+    return '$step failed: No internet connection. Please check your network and try again.';
+  }
+
+  @override
+  String backupStepFailedError(String step) {
+    return '$step failed. Please try again.';
+  }
 }

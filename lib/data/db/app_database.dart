@@ -7,12 +7,31 @@ import 'package:path_provider/path_provider.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 class AppDatabase {
-  AppDatabase._(this._db);
+  AppDatabase._(
+    this._db, {
+    this._dbPath,
+    this._noIsolate = false,
+    this._isDefault = false,
+  });
 
-  final Database _db;
+  Database? _db;
+  final String? _dbPath;
+  final bool _noIsolate;
+  final bool _isDefault;
   static bool _ffiInitialized = false;
+  static AppDatabase? _cachedDefault;
 
-  Database get database => _db;
+  static AppDatabase? get cachedInstance => _cachedDefault;
+
+  bool get isOpen => _db != null && _db!.isOpen;
+
+  Database get database {
+    final db = _db;
+    if (db == null || !db.isOpen) {
+      throw StateError('AppDatabase is closed. Call reopen() before querying.');
+    }
+    return db;
+  }
 
   static void initializeFfiIfNeeded() {
     if (_ffiInitialized || kIsWeb) return;
@@ -23,26 +42,54 @@ class AppDatabase {
     _ffiInitialized = true;
   }
 
-  static Future<AppDatabase> openDefault() async {
+  static Future<String> defaultDatabasePath() async {
     if (kIsWeb) {
-      throw UnsupportedError('SQLite openDefault is not supported on web.');
+      throw UnsupportedError(
+        'SQLite defaultDatabasePath is not supported on web.',
+      );
     }
-    initializeFfiIfNeeded();
     final supportDir = await getApplicationSupportDirectory();
     if (!supportDir.existsSync()) {
       await supportDir.create(recursive: true);
     }
-    final dbPath = p.join(supportDir.path, AppConstants.databaseFileName);
-    return openAtPath(dbPath);
+    return p.join(supportDir.path, AppConstants.databaseFileName);
   }
 
-  static Future<AppDatabase> openAtPath(
+  static Future<AppDatabase> openDefault() async {
+    if (kIsWeb) {
+      throw UnsupportedError('SQLite openDefault is not supported on web.');
+    }
+    final existing = _cachedDefault;
+    if (existing != null && existing.isOpen) {
+      return existing;
+    }
+    initializeFfiIfNeeded();
+    final dbPath = await defaultDatabasePath();
+    final opened = await _openDatabaseHandle(dbPath);
+    final instance = AppDatabase._(
+      opened,
+      dbPath: dbPath,
+      isDefault: true,
+    );
+    _cachedDefault = instance;
+    return instance;
+  }
+
+  static Future<void> closeDefault() async {
+    final existing = _cachedDefault;
+    _cachedDefault = null;
+    if (existing != null) {
+      await existing.close();
+    }
+  }
+
+  static Future<Database> _openDatabaseHandle(
     String dbPath, {
     bool noIsolate = false,
   }) async {
     initializeFfiIfNeeded();
     final factory = noIsolate ? databaseFactoryFfiNoIsolate : databaseFactory;
-    final db = await factory.openDatabase(
+    return factory.openDatabase(
       dbPath,
       options: OpenDatabaseOptions(
         version: AppConstants.databaseVersion,
@@ -51,7 +98,18 @@ class AppDatabase {
         onUpgrade: _onUpgrade,
       ),
     );
-    return AppDatabase._(db);
+  }
+
+  static Future<AppDatabase> openAtPath(
+    String dbPath, {
+    bool noIsolate = false,
+  }) async {
+    final db = await _openDatabaseHandle(dbPath, noIsolate: noIsolate);
+    return AppDatabase._(
+      db,
+      dbPath: dbPath,
+      noIsolate: noIsolate,
+    );
   }
 
   static Future<AppDatabase> openInMemory() async {
@@ -65,7 +123,7 @@ class AppDatabase {
         onUpgrade: _onUpgrade,
       ),
     );
-    return AppDatabase._(db);
+    return AppDatabase._(db, noIsolate: true);
   }
 
   static Future<void> _onConfigure(Database db) async {
@@ -207,6 +265,31 @@ class AppDatabase {
   }
 
   Future<void> close() async {
-    await _db.close();
+    final db = _db;
+    _db = null;
+    if (identical(_cachedDefault, this)) {
+      _cachedDefault = null;
+    }
+    if (db != null && db.isOpen) {
+      await db.close();
+    }
+  }
+
+  Future<void> reopen() async {
+    if (_db != null && _db!.isOpen) {
+      if (_isDefault) {
+        _cachedDefault = this;
+      }
+      return;
+    }
+    if (_isDefault || _dbPath != null) {
+      final path = _dbPath ?? await defaultDatabasePath();
+      _db = await _openDatabaseHandle(path, noIsolate: _noIsolate);
+      if (_isDefault) {
+        _cachedDefault = this;
+      }
+      return;
+    }
+    throw StateError('Cannot reopen an in-memory AppDatabase without a path.');
   }
 }

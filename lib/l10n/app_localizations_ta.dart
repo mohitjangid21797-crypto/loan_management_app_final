@@ -719,5 +719,141 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get onboardingSubtitle3 =>
-      'கடன் முடிந்தவுடன் 13 மொழிகளில் A4 கடன் ஒப்பந்த PDF-ஐ தானாக உருவாக்கவும்.';
+      'கடன் முடிந்தவுடன் 13 மொழிகளில் A4 கடன் ஒப்பந்தம் தானாக உருவாக்கவும்.';
+
+  @override
+  String get driveBackupExplanation =>
+      'உங்கள் காப்பு இந்தத் தொலைபேசியில் மறைகுறியாக்கப்பட்டு செயலியின் மறைந்த Google Drive கோப்புறையில் சேமிக்கப்படும். புகைப்படங்கள் இன்னும் சேர்க்கப்படவில்லை.';
+
+  @override
+  String get lastBackupLabel => 'கடைசி காப்பு';
+
+  @override
+  String get lastBackupNever => 'எப்போதும் இல்லை';
+
+  @override
+  String get backupNowButton => 'இப்போது காப்பு எடு';
+
+  @override
+  String get showBackupsButton => 'காப்புகளைக் காட்டு';
+
+  @override
+  String get refreshBackupsTooltip => 'காப்புகளைப் புதுப்பி';
+
+  @override
+  String get driveBackupsHeading => 'Google Drive காப்புகள்';
+
+  @override
+  String get tapShowBackupsPrompt =>
+      'Google Drive-இல் சேமிக்கப்பட்ட காப்புகளை ஏற்ற \"காப்புகளைக் காட்டு\" என்பதைத் தட்டவும்.';
+
+  @override
+  String get noDriveBackupsFound => 'Google Drive-இல் இன்னும் காப்புகள் இல்லை.';
+
+  @override
+  String get driveSignOutButton => 'வெளியேறு';
+
+  @override
+  String get driveSignedOutMessage => 'Google Drive-இலிருந்து வெளியேறப்பட்டது.';
+
+  @override
+  String get driveBackupSuccessMessage =>
+      'மறைகுறியாக்கப்பட்ட காப்பு Google Drive-இல் சேமிக்கப்பட்டது.';
+
+  @override
+  String get driveRestoreSuccessMessage =>
+      'காப்பு வெற்றிகரமாக மீட்டெடுக்கப்பட்டது.';
+
+  @override
+  String get backupPasswordDialogTitle => 'காப்பு கடவுச்சொல் உருவாக்கு';
+
+  @override
+  String get backupPasswordWarning =>
+      'இந்தக் கடவுச்சொல்லை மறந்துவிட்டால், உங்கள் காப்பை மீட்டெடுக்க முடியாது.';
+
+  @override
+  String get passwordLabel => 'கடவுச்சொல்';
+
+  @override
+  String get confirmPasswordLabel => 'கடவுச்சொல்லை உறுதிப்படுத்து';
+
+  @override
+  String get passwordMinLengthError =>
+      'கடவுச்சொல் குறைந்தது 8 எழுத்துகள் இருக்க வேண்டும்.';
+
+  @override
+  String get passwordMismatchError => 'கடவுச்சொற்கள் பொருந்தவில்லை.';
+
+  @override
+  String get passwordRequiredError => 'உங்கள் காப்பு கடவுச்சொல்லை உள்ளிடவும்.';
+
+  @override
+  String get showPasswordTooltip => 'கடவுச்சொல்லைக் காட்டு';
+
+  @override
+  String get hidePasswordTooltip => 'கடவுச்சொல்லை மறை';
+
+  @override
+  String get startBackupAction => 'காப்பு எடு';
+
+  @override
+  String get restoreConfirmTitle => 'காப்பை மீட்டெடுக்கவா?';
+
+  @override
+  String get restoreConfirmMessage =>
+      'இந்தத் தொலைபேசியில் உள்ள தற்போதைய தரவு இந்தக் காப்பால் மாற்றப்படும். இதைத் திரும்பப் பெற முடியாது.';
+
+  @override
+  String get continueAction => 'தொடர்';
+
+  @override
+  String get restorePasswordDialogTitle => 'காப்பு கடவுச்சொல்லை உள்ளிடவும்';
+
+  @override
+  String get restoreAction => 'மீட்டெடு';
+
+  @override
+  String get backupBusyBackingUp =>
+      'காப்பு மறைகுறியாக்கப்பட்டு பதிவேற்றப்படுகிறது...';
+
+  @override
+  String get backupBusyLoadingList =>
+      'Google Drive காப்புகள் ஏற்றப்படுகின்றன...';
+
+  @override
+  String get backupBusyRestoring =>
+      'காப்பு பதிவிறக்கப்பட்டு, திறக்கப்பட்டு மீட்டெடுக்கப்படுகிறது...';
+
+  @override
+  String get backupBusySigningOut => 'வெளியேறுகிறது...';
+
+  @override
+  String backupSizeBytes(int bytes) {
+    return '$bytes B';
+  }
+
+  @override
+  String backupSizeKb(String kb) {
+    return '$kb KB';
+  }
+
+  @override
+  String backupSizeMb(String mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String backupStepWrongPasswordError(String step) {
+    return '$step தோல்வி: தவறான கடவுச்சொல் அல்லது சேதமடைந்த காப்பு கோப்பு.';
+  }
+
+  @override
+  String backupStepNoInternetError(String step) {
+    return '$step தோல்வி: இணைய இணைப்பு இல்லை. உங்கள் பிணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+  }
+
+  @override
+  String backupStepFailedError(String step) {
+    return '$step தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்.';
+  }
 }

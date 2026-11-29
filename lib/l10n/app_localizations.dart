@@ -1403,6 +1403,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Generate A4 Loan Agreements automatically in 13 languages once paid.'**
   String get onboardingSubtitle3;
+
+  /// No description provided for @driveBackupExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your backup is encrypted on this phone and saved in the app\'s hidden Google Drive folder. Photos are not included yet.'**
+  String get driveBackupExplanation;
+
+  /// No description provided for @lastBackupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup'**
+  String get lastBackupLabel;
+
+  /// No description provided for @lastBackupNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get lastBackupNever;
+
+  /// No description provided for @backupNowButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get backupNowButton;
+
+  /// No description provided for @showBackupsButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Show backups'**
+  String get showBackupsButton;
+
+  /// No description provided for @refreshBackupsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh backups'**
+  String get refreshBackupsTooltip;
+
+  /// No description provided for @driveBackupsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive backups'**
+  String get driveBackupsHeading;
+
+  /// No description provided for @tapShowBackupsPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"Show backups\" to load your saved backups from Google Drive.'**
+  String get tapShowBackupsPrompt;
+
+  /// No description provided for @noDriveBackupsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No backups found in Google Drive yet.'**
+  String get noDriveBackupsFound;
+
+  /// No description provided for @driveSignOutButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get driveSignOutButton;
+
+  /// No description provided for @driveSignedOutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out of Google Drive.'**
+  String get driveSignedOutMessage;
+
+  /// No description provided for @driveBackupSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted backup saved to Google Drive.'**
+  String get driveBackupSuccessMessage;
+
+  /// No description provided for @driveRestoreSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored successfully.'**
+  String get driveRestoreSuccessMessage;
+
+  /// No description provided for @backupPasswordDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create backup password'**
+  String get backupPasswordDialogTitle;
+
+  /// No description provided for @backupPasswordWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'If you forget this password, your backup cannot be recovered.'**
+  String get backupPasswordWarning;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @confirmPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPasswordLabel;
+
+  /// No description provided for @passwordMinLengthError.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters.'**
+  String get passwordMinLengthError;
+
+  /// No description provided for @passwordMismatchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get passwordMismatchError;
+
+  /// No description provided for @passwordRequiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your backup password.'**
+  String get passwordRequiredError;
+
+  /// No description provided for @showPasswordTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPasswordTooltip;
+
+  /// No description provided for @hidePasswordTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePasswordTooltip;
+
+  /// No description provided for @startBackupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up'**
+  String get startBackupAction;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore backup?'**
+  String get restoreConfirmTitle;
+
+  /// No description provided for @restoreConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Current data on this phone will be replaced by this backup. This cannot be undone.'**
+  String get restoreConfirmMessage;
+
+  /// No description provided for @continueAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAction;
+
+  /// No description provided for @restorePasswordDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter backup password'**
+  String get restorePasswordDialogTitle;
+
+  /// No description provided for @restoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreAction;
+
+  /// No description provided for @backupBusyBackingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypting and uploading backup...'**
+  String get backupBusyBackingUp;
+
+  /// No description provided for @backupBusyLoadingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading Google Drive backups...'**
+  String get backupBusyLoadingList;
+
+  /// No description provided for @backupBusyRestoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading, decrypting, and restoring backup...'**
+  String get backupBusyRestoring;
+
+  /// No description provided for @backupBusySigningOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing out...'**
+  String get backupBusySigningOut;
+
+  /// No description provided for @backupSizeBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{bytes} B'**
+  String backupSizeBytes(int bytes);
+
+  /// No description provided for @backupSizeKb.
+  ///
+  /// In en, this message translates to:
+  /// **'{kb} KB'**
+  String backupSizeKb(String kb);
+
+  /// No description provided for @backupSizeMb.
+  ///
+  /// In en, this message translates to:
+  /// **'{mb} MB'**
+  String backupSizeMb(String mb);
+
+  /// No description provided for @backupStepWrongPasswordError.
+  ///
+  /// In en, this message translates to:
+  /// **'{step} failed: Wrong password or damaged backup file.'**
+  String backupStepWrongPasswordError(String step);
+
+  /// No description provided for @backupStepNoInternetError.
+  ///
+  /// In en, this message translates to:
+  /// **'{step} failed: No internet connection. Please check your network and try again.'**
+  String backupStepNoInternetError(String step);
+
+  /// No description provided for @backupStepFailedError.
+  ///
+  /// In en, this message translates to:
+  /// **'{step} failed. Please try again.'**
+  String backupStepFailedError(String step);
 }
 
 class _AppLocalizationsDelegate

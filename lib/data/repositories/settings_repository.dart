@@ -12,6 +12,9 @@ abstract class SettingsRepository {
 
   bool hasSeenOnboarding();
   Future<void> saveOnboardingSeen(bool seen);
+
+  DateTime? loadLastBackupAt();
+  Future<void> saveLastBackupAt(DateTime timestamp);
 }
 
 class SharedPreferencesSettingsRepository implements SettingsRepository {
@@ -64,6 +67,23 @@ class SharedPreferencesSettingsRepository implements SettingsRepository {
   Future<void> saveOnboardingSeen(bool seen) async {
     await _prefs.setBool(AppConstants.prefsOnboardingSeenKey, seen);
   }
+
+  @override
+  DateTime? loadLastBackupAt() {
+    final raw = _prefs.getString(AppConstants.prefsLastBackupAtKey);
+    if (raw == null || raw.trim().isEmpty) {
+      return null;
+    }
+    return DateTime.tryParse(raw)?.toLocal();
+  }
+
+  @override
+  Future<void> saveLastBackupAt(DateTime timestamp) async {
+    await _prefs.setString(
+      AppConstants.prefsLastBackupAtKey,
+      timestamp.toUtc().toIso8601String(),
+    );
+  }
 }
 
 class InMemorySettingsRepository implements SettingsRepository {
@@ -71,13 +91,16 @@ class InMemorySettingsRepository implements SettingsRepository {
     ThemeMode initialThemeMode = ThemeMode.light,
     Locale? initialLocale,
     bool initialOnboardingSeen = false,
+    DateTime? initialLastBackupAt,
   })  : _themeMode = initialThemeMode,
         _locale = initialLocale,
-        _onboardingSeen = initialOnboardingSeen;
+        _onboardingSeen = initialOnboardingSeen,
+        _lastBackupAt = initialLastBackupAt;
 
   ThemeMode _themeMode;
   Locale? _locale;
   bool _onboardingSeen;
+  DateTime? _lastBackupAt;
 
   @override
   ThemeMode loadThemeMode() => _themeMode;
@@ -101,5 +124,13 @@ class InMemorySettingsRepository implements SettingsRepository {
   @override
   Future<void> saveOnboardingSeen(bool seen) async {
     _onboardingSeen = seen;
+  }
+
+  @override
+  DateTime? loadLastBackupAt() => _lastBackupAt?.toLocal();
+
+  @override
+  Future<void> saveLastBackupAt(DateTime timestamp) async {
+    _lastBackupAt = timestamp.toUtc();
   }
 }

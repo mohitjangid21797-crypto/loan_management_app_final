@@ -3,13 +3,20 @@ import 'dart:typed_data';
 import 'package:extension_google_sign_in_as_googleapis_auth/extension_google_sign_in_as_googleapis_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:googleapis/drive/v3.dart' as drive;
-import 'package:path/path.dart' as p;
+import 'package:loan_management_app/data/backup/backup_crypto.dart';
+import 'package:loan_management_app/data/db/app_database.dart';
 import 'package:sqflite/sqflite.dart';
-import 'backup_crypto.dart';
 
-const _webClientId = 'CHANGE.apps.googleusercontent.com';
-const _dbName = 'CHANGE.db';
-const _requiredTables = ['customers', 'loans']; // CHANGE to your tables
+const _webClientId =
+    '781715972528-25h3rdgnv86n8bg8f4p9t1scne72scjg.apps.googleusercontent.com';
+const _requiredTables = [
+  'users',
+  'customers',
+  'loans',
+  'emis',
+  'ledger',
+  'documents',
+];
 const _scopes = [drive.DriveApi.driveAppdataScope];
 
 class BackupException implements Exception {
@@ -35,10 +42,23 @@ class DriveBackupService {
   final Future<void> Function() reopenDb;
   static Future<void>? _init;
 
+  Future<void> _ensureInitialized() async {
+    final future = _init ??= GoogleSignIn.instance.initialize(
+      serverClientId: _webClientId,
+    );
+    try {
+      await future;
+    } catch (_) {
+      if (identical(_init, future)) {
+        _init = null;
+      }
+      rethrow;
+    }
+  }
+
   Future<drive.DriveApi> _api() => _step('Sign-in', () async {
         final google = GoogleSignIn.instance;
-        _init ??= google.initialize(serverClientId: _webClientId);
-        await _init;
+        await _ensureInitialized();
         final user = await google.attemptLightweightAuthentication() ??
             await google.authenticate();
         final auth =
@@ -47,7 +67,7 @@ class DriveBackupService {
         return drive.DriveApi(auth.authClient(scopes: _scopes));
       });
 
-  Future<String> _dbPath() async => p.join(await getDatabasesPath(), _dbName);
+  Future<String> _dbPath() => AppDatabase.defaultDatabasePath();
 
   Future<List<drive.File>> _list(drive.DriveApi api) async {
     final result = await api.files.list(
@@ -135,7 +155,9 @@ class DriveBackupService {
         } catch (_) {
           if (moved) {
             await closeDb();
-            await old.rename(path);
+            if (await old.exists()) {
+              await old.rename(path);
+            }
           }
           await reopenDb();
           rethrow;
@@ -165,8 +187,9 @@ class DriveBackupService {
   }
 
   Future<void> signOut() async {
-    _init ??= GoogleSignIn.instance.initialize(serverClientId: _webClientId);
-    await _init;
-    await GoogleSignIn.instance.signOut();
+    await _step('Sign-out', () async {
+      await _ensureInitialized();
+      await GoogleSignIn.instance.signOut();
+    });
   }
 }

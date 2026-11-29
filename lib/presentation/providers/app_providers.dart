@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:loan_management_app/core/error/failures.dart';
+import 'package:loan_management_app/data/backup/drive_backup_service.dart';
 import 'package:loan_management_app/data/dao/loanwise_dao.dart';
 import 'package:loan_management_app/data/dao/user_dao.dart';
 import 'package:loan_management_app/data/db/app_database.dart';
@@ -12,6 +14,10 @@ import 'package:material_ui/material_ui.dart';
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   throw UnimplementedError('appDatabaseProvider must be overridden');
+});
+
+final optionalAppDatabaseProvider = Provider<AppDatabase?>((ref) {
+  return AppDatabase.cachedInstance;
 });
 
 final userDaoProvider = Provider<UserDao>((ref) {
@@ -134,4 +140,47 @@ final appStateProvider = ChangeNotifierProvider<AppState>((ref) {
   };
 
   return appState;
+});
+
+final driveBackupServiceProvider = Provider<DriveBackupService>((ref) {
+  return DriveBackupService(
+    closeDb: () async {
+      final appState = ref.read(appStateProvider);
+      await appState.flushPersistence();
+      final db =
+          ref.read(optionalAppDatabaseProvider) ?? AppDatabase.cachedInstance;
+      if (db != null) {
+        await db.close();
+      }
+      await AppDatabase.closeDefault();
+    },
+    reopenDb: () async {
+      if (kIsWeb) return;
+      var db =
+          ref.read(optionalAppDatabaseProvider) ?? AppDatabase.cachedInstance;
+      if (db != null) {
+        await db.reopen();
+      } else {
+        db = await AppDatabase.openDefault();
+      }
+
+      final userRepo = SqliteUserRepository(UserDao(db));
+      final dao = LoanWiseDao(db);
+      final profileRes = await userRepo.getProfile();
+      final snapshot = await dao.loadAll();
+      final profile = profileRes.dataOrNull ?? snapshot.profile;
+
+      final appState = ref.read(appStateProvider);
+      appState.hydrateFromRepositories(
+        profile: profile,
+        customers: snapshot.customers,
+        loans: snapshot.loans,
+        emisByLoan: snapshot.emisByLoan,
+        ledger: snapshot.ledger,
+        documents: snapshot.documents,
+        maxIdSeq: snapshot.maxNumericId,
+      );
+      ref.invalidate(lenderProfileProvider);
+    },
+  );
 });
