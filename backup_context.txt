@@ -1,0 +1,3545 @@
+﻿===== ALL DART FILES =====
+.\lib\app.dart
+.\lib\main.dart
+.\lib\core\constants\app_constants.dart
+.\lib\core\error\exception_handler.dart
+.\lib\core\error\failures.dart
+.\lib\core\router\app_router.dart
+.\lib\core\theme\app_theme.dart
+.\lib\core\utils\date_utils.dart
+.\lib\core\utils\emi_calculator.dart
+.\lib\core\utils\indian_currency_formatter.dart
+.\lib\core\utils\validators.dart
+.\lib\data\dao\loanwise_dao.dart
+.\lib\data\dao\user_dao.dart
+.\lib\data\db\app_database.dart
+.\lib\data\models\user_db_model.dart
+.\lib\data\repositories\loanwise_store.dart
+.\lib\data\repositories\settings_repository.dart
+.\lib\data\repositories\user_repository.dart
+.\lib\domain\entities\lender_profile.dart
+.\lib\domain\enums\loan_enums.dart
+.\lib\domain\models\loan_models.dart
+.\lib\domain\usecases\user_usecases.dart
+.\lib\l10n\app_localizations.dart
+.\lib\l10n\app_localizations_as.dart
+.\lib\l10n\app_localizations_bn.dart
+.\lib\l10n\app_localizations_en.dart
+.\lib\l10n\app_localizations_gu.dart
+.\lib\l10n\app_localizations_hi.dart
+.\lib\l10n\app_localizations_kn.dart
+.\lib\l10n\app_localizations_ml.dart
+.\lib\l10n\app_localizations_mr.dart
+.\lib\l10n\app_localizations_or.dart
+.\lib\l10n\app_localizations_pa.dart
+.\lib\l10n\app_localizations_ta.dart
+.\lib\l10n\app_localizations_te.dart
+.\lib\l10n\app_localizations_ur.dart
+.\lib\l10n\l10n_delegates.dart
+.\lib\l10n\l10n_failure_resolver.dart
+.\lib\l10n\supported_languages.dart
+.\lib\presentation\providers\app_providers.dart
+.\lib\presentation\screens\backup\backup_restore_screen.dart
+.\lib\presentation\screens\customers\add_edit_customer_screen.dart
+.\lib\presentation\screens\customers\customers_tab.dart
+.\lib\presentation\screens\customers\customer_detail_screen.dart
+.\lib\presentation\screens\dashboard\dashboard_screen.dart
+.\lib\presentation\screens\dashboard\home_tab.dart
+.\lib\presentation\screens\dashboard\profile_tab.dart
+.\lib\presentation\screens\documents\documents_screen.dart
+.\lib\presentation\screens\documents\document_viewer_screen.dart
+.\lib\presentation\screens\documents\edit_pdf_screen.dart
+.\lib\presentation\screens\loans\create_loan_screen.dart
+.\lib\presentation\screens\loans\emi_calculator_screen.dart
+.\lib\presentation\screens\loans\loans_tab.dart
+.\lib\presentation\screens\loans\loan_overview_screen.dart
+.\lib\presentation\screens\login\login_screen.dart
+.\lib\presentation\screens\onboarding\onboarding_screen.dart
+.\lib\presentation\screens\splash\splash_screen.dart
+.\lib\presentation\widgets\common\fintech_ui.dart
+.\lib\presentation\widgets\common\loan_status_chip.dart
+.\lib\presentation\widgets\dashboard\app_drawer.dart
+.\lib\presentation\widgets\dashboard\floating_nav_bar.dart
+.\lib\presentation\widgets\dashboard\hero_balance_card.dart
+.\lib\presentation\widgets\dashboard\quick_action_tile.dart
+.\lib\presentation\widgets\dashboard\recent_loan_tile.dart
+.\lib\presentation\widgets\dashboard\summary_card.dart
+.\lib\presentation\widgets\login\animated_login_header.dart
+.\lib\presentation\widgets\login\lamp_painter.dart
+.\lib\presentation\widgets\login\plant_painter.dart
+.\lib\presentation\widgets\login\wave_clipper.dart
+.\lib\presentation\widgets\splash\loanwise_logo_animation.dart
+.\lib\services\loan_agreement_pdf_service.dart
+.\lib\services\profile_photo_service.dart
+.\lib\state\app_state.dart
+===== .\lib\app.dart =====
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:loan_management_app/core/error/failures.dart';
+import 'package:loan_management_app/core/router/app_router.dart';
+import 'package:loan_management_app/core/theme/app_theme.dart';
+import 'package:loan_management_app/data/dao/loanwise_dao.dart';
+import 'package:loan_management_app/data/dao/user_dao.dart';
+import 'package:loan_management_app/data/db/app_database.dart';
+import 'package:loan_management_app/data/repositories/settings_repository.dart';
+import 'package:loan_management_app/data/repositories/user_repository.dart';
+import 'package:loan_management_app/domain/entities/lender_profile.dart';
+import 'package:loan_management_app/l10n/app_localizations.dart';
+import 'package:loan_management_app/l10n/l10n_delegates.dart';
+import 'package:loan_management_app/presentation/providers/app_providers.dart';
+import 'package:loan_management_app/state/app_state.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class LoanWiseApp extends StatelessWidget {
+  const LoanWiseApp({
+    super.key,
+    this.appState,
+    this.showSplash = true,
+    this.appDatabase,
+    this.sharedPreferences,
+    this.userRepository,
+    this.settingsRepository,
+  });
+
+  final AppState? appState;
+  final bool showSplash;
+  final AppDatabase? appDatabase;
+  final SharedPreferences? sharedPreferences;
+  final UserRepository? userRepository;
+  final SettingsRepository? settingsRepository;
+
+  @override
+  Widget build(BuildContext context) {
+    final resolvedSettingsRepo = settingsRepository ??
+        (sharedPreferences != null
+            ? SharedPreferencesSettingsRepository(sharedPreferences!)
+            : InMemorySettingsRepository(
+                initialThemeMode: appState?.themeMode ?? ThemeMode.light,
+                initialLocale: appState?.localeOverride,
+              ));
+
+    final resolvedUserRepo = userRepository ??
+        (appDatabase != null
+            ? SqliteUserRepository(UserDao(appDatabase!))
+            : InMemoryUserRepository(
+                initialProfile:
+                    (appState != null && appState!.isSignedIn)
+                        ? appState!.profile
+                        : null,
+              ));
+
+    final resolvedDao = appDatabase != null ? LoanWiseDao(appDatabase!) : null;
+
+    final resolvedAppState = appState ??
+        AppState(
+          initialThemeMode: resolvedSettingsRepo.loadThemeMode(),
+          initialLocale: resolvedSettingsRepo.loadLocale(),
+          initialHasSeenOnboarding: resolvedSettingsRepo.hasSeenOnboarding(),
+        );
+
+    return ProviderScope(
+      overrides: [
+        if (appDatabase != null)
+          appDatabaseProvider.overrideWithValue(appDatabase!),
+        userRepositoryProvider.overrideWithValue(resolvedUserRepo),
+        settingsRepositoryProvider.overrideWithValue(resolvedSettingsRepo),
+        appStateProvider.overrideWith((ref) {
+          resolvedAppState.onPersistProfile = (profile) async {
+            final res = await resolvedUserRepo.saveProfile(profile);
+            if (res is Success<LenderProfile>) {
+              ref.invalidate(lenderProfileProvider);
+            }
+          };
+          resolvedAppState.onClearProfile = () async {
+            await resolvedUserRepo.clearProfile();
+            ref.invalidate(lenderProfileProvider);
+          };
+          resolvedAppState.onPersistThemeMode = (mode) async {
+            await ref.read(themeModeProvider.notifier).setThemeMode(mode);
+          };
+          resolvedAppState.onPersistLocale = (locale) async {
+            await ref.read(localeProvider.notifier).setLocale(locale);
+          };
+          resolvedAppState.onPersistOnboardingSeen =
+              resolvedSettingsRepo.saveOnboardingSeen;
+          if (resolvedDao != null) {
+            resolvedAppState.onPersistCustomerUpsert =
+                resolvedDao.upsertCustomer;
+            resolvedAppState.onPersistCustomerDeleted =
+                resolvedDao.softDeleteCustomer;
+            resolvedAppState.onPersistLoanCreated =
+                (loan, emis, disbursement) => resolvedDao.createLoanAtomic(
+                      loan: loan,
+                      emis: emis,
+                      disbursement: disbursement,
+                    );
+            resolvedAppState.onPersistPaymentOutcome =
+                (updatedLoan, paidEmis, ledgerEntries) =>
+                    resolvedDao.recordEmiPaymentAtomic(
+                      updatedLoan: updatedLoan,
+                      paidEmis: paidEmis,
+                      ledgerEntries: ledgerEntries,
+                    );
+            resolvedAppState.onPersistDocumentUpsert =
+                resolvedDao.upsertDocument;
+            resolvedAppState.onPersistDocumentDeleted =
+                resolvedDao.deleteDocument;
+            resolvedAppState.onPersistRestoreAll = ({
+              required profile,
+              required customers,
+              required loans,
+              required emisByLoan,
+              required ledger,
+              required documents,
+            }) =>
+                resolvedDao.replaceAllForRestore(
+                  profile: profile,
+                  customers: customers,
+                  loans: loans,
+                  emisByLoan: emisByLoan,
+                  ledger: ledger,
+                  documents: documents,
+                );
+          } else if (sharedPreferences != null) {
+            Future<void> persistWebSnapshot() async {
+              await sharedPreferences!.setString(
+                'loanwise_web_store_json',
+                resolvedAppState.store.exportBackupJson(),
+              );
+              await sharedPreferences!.setBool(
+                'loanwise_web_signed_in',
+                resolvedAppState.isSignedIn,
+              );
+            }
+
+            resolvedAppState.onPersistProfile = (profile) async {
+              await resolvedUserRepo.saveProfile(profile);
+              ref.invalidate(lenderProfileProvider);
+              await persistWebSnapshot();
+            };
+            resolvedAppState.onClearProfile = () async {
+              await resolvedUserRepo.clearProfile();
+              ref.invalidate(lenderProfileProvider);
+              await persistWebSnapshot();
+            };
+            resolvedAppState.onPersistCustomerUpsert =
+                (_) => persistWebSnapshot();
+            resolvedAppState.onPersistCustomerDeleted =
+                (_) => persistWebSnapshot();
+            resolvedAppState.onPersistLoanCreated =
+                (_, _, _) => persistWebSnapshot();
+            resolvedAppState.onPersistPaymentOutcome =
+                (_, _, _) => persistWebSnapshot();
+            resolvedAppState.onPersistDocumentUpsert =
+                (_) => persistWebSnapshot();
+            resolvedAppState.onPersistDocumentDeleted =
+                (_) => persistWebSnapshot();
+            resolvedAppState.onPersistRestoreAll = ({
+              required profile,
+              required customers,
+              required loans,
+              required emisByLoan,
+              required ledger,
+              required documents,
+            }) =>
+                persistWebSnapshot();
+          }
+          return resolvedAppState;
+        }),
+      ],
+      child: _LoanWiseRouterView(
+        appState: resolvedAppState,
+        userRepository: resolvedUserRepo,
+        loanWiseDao: resolvedDao,
+        settingsRepository: resolvedSettingsRepo,
+        sharedPreferences: sharedPreferences,
+        showSplash: showSplash,
+        hasInjectedAppState: appState != null,
+      ),
+    );
+  }
+}
+
+class _LoanWiseRouterView extends ConsumerStatefulWidget {
+  const _LoanWiseRouterView({
+    required this.appState,
+    required this.userRepository,
+    required this.loanWiseDao,
+    required this.settingsRepository,
+    required this.sharedPreferences,
+    required this.showSplash,
+    required this.hasInjectedAppState,
+  });
+
+  final AppState appState;
+  final UserRepository userRepository;
+  final LoanWiseDao? loanWiseDao;
+  final SettingsRepository settingsRepository;
+  final SharedPreferences? sharedPreferences;
+  final bool showSplash;
+  final bool hasInjectedAppState;
+
+  @override
+  ConsumerState<_LoanWiseRouterView> createState() =>
+      _LoanWiseRouterViewState();
+}
+
+class _LoanWiseRouterViewState extends ConsumerState<_LoanWiseRouterView> {
+  late final RouterSessionController _sessionController;
+  late final GoRouter _router;
+
+  @override
+  void initState() {
+    super.initState();
+    // Keep Riverpod appStateProvider wired immediately for persistence callbacks.
+    ref.read(appStateProvider);
+
+    _sessionController = RouterSessionController(
+      appState: widget.appState,
+      splashCompleted: !widget.showSplash,
+      profileLoaded: widget.hasInjectedAppState,
+    );
+    _router = createAppRouter(
+      appState: widget.appState,
+      sessionController: _sessionController,
+    );
+
+    if (!widget.hasInjectedAppState) {
+      _bootstrapFromStorage();
+    }
+  }
+
+  Future<void> _bootstrapFromStorage() async {
+    final res = await widget.userRepository.getProfile();
+    final dbSnapshot = widget.loanWiseDao != null
+        ? await widget.loanWiseDao!.loadAll()
+        : null;
+    if (!mounted) return;
+
+    LenderProfile? profile = res.dataOrNull ?? dbSnapshot?.profile;
+    if (widget.loanWiseDao == null && widget.sharedPreferences != null) {
+      final rawJson =
+          widget.sharedPreferences!.getString('loanwise_web_store_json');
+      final signedIn =
+          widget.sharedPreferences!.getBool('loanwise_web_signed_in') ?? false;
+      if (rawJson != null && rawJson.isNotEmpty) {
+        widget.appState.store.restoreFromBackupJson(rawJson);
+      }
+      if (signedIn && profile == null) {
+        profile = widget.appState.store.profile;
+      }
+    }
+
+    widget.appState.hydrateFromRepositories(
+      profile: profile,
+      themeMode: widget.settingsRepository.loadThemeMode(),
+      localeOverride: widget.settingsRepository.loadLocale(),
+      applyLocaleOverride: true,
+      hasSeenOnboarding: widget.settingsRepository.hasSeenOnboarding(),
+      customers: dbSnapshot?.customers,
+      loans: dbSnapshot?.loans,
+      emisByLoan: dbSnapshot?.emisByLoan,
+      ledger: dbSnapshot?.ledger,
+      documents: dbSnapshot?.documents,
+      maxIdSeq: dbSnapshot?.maxNumericId,
+    );
+    _sessionController.markProfileLoaded();
+  }
+
+  @override
+  void dispose() {
+    _router.dispose();
+    _sessionController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: widget.appState,
+      builder: (context, _) {
+        return MaterialApp.router(
+          title: 'LoanWise',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
+          themeMode: widget.appState.themeMode,
+          locale: widget.appState.localeOverride,
+          localizationsDelegates: loanWiseLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: _router,
+        );
+      },
+    );
+  }
+}
+
+===== .\lib\main.dart =====
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:loan_management_app/app.dart';
+import 'package:loan_management_app/data/db/app_database.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+export 'package:loan_management_app/app.dart' show LoanWiseApp;
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  AppDatabase? appDatabase;
+  if (!kIsWeb) {
+    AppDatabase.initializeFfiIfNeeded();
+    appDatabase = await AppDatabase.openDefault();
+  }
+  final sharedPreferences = await SharedPreferences.getInstance();
+
+  runApp(
+    LoanWiseApp(
+      appDatabase: appDatabase,
+      sharedPreferences: sharedPreferences,
+    ),
+  );
+}
+
+===== .\lib\data\dao\loanwise_dao.dart =====
+import 'dart:convert';
+import 'dart:math' as math;
+
+import 'package:loan_management_app/data/db/app_database.dart';
+import 'package:loan_management_app/domain/models/loan_models.dart';
+import 'package:loan_management_app/services/loan_agreement_pdf_service.dart';
+import 'package:sqflite/sqflite.dart';
+
+class LoanWiseDbSnapshot {
+  const LoanWiseDbSnapshot({
+    required this.profile,
+    required this.customers,
+    required this.loans,
+    required this.emisByLoan,
+    required this.ledger,
+    required this.documents,
+    required this.maxNumericId,
+  });
+
+  final LenderProfile? profile;
+  final List<Customer> customers;
+  final List<Loan> loans;
+  final Map<String, List<EmiScheduleItem>> emisByLoan;
+  final List<LedgerEntry> ledger;
+  final List<LoanDocument> documents;
+  final int maxNumericId;
+}
+
+class LoanWiseDao {
+  const LoanWiseDao(this._appDatabase);
+
+  final AppDatabase _appDatabase;
+
+  Database get _db => _appDatabase.database;
+
+  static int? tryParseNumericId(String id) {
+    final direct = int.tryParse(id.trim());
+    if (direct != null && direct > 0) return direct;
+    final dashIdx = id.lastIndexOf('-');
+    if (dashIdx != -1 && dashIdx + 1 < id.length) {
+      final parsed = int.tryParse(id.substring(dashIdx + 1).trim());
+      if (parsed != null && parsed > 0) return parsed;
+    }
+    return null;
+  }
+
+  static int requireNumericId(String id) {
+    final parsed = tryParseNumericId(id);
+    if (parsed != null) return parsed;
+    throw ArgumentError('Expected numeric-suffixed ID, got "$id"');
+  }
+
+  Future<LoanWiseDbSnapshot> loadAll() async {
+    final userRows = await _db.query('users', orderBy: 'id ASC', limit: 1);
+    LenderProfile? profile;
+    if (userRows.isNotEmpty) {
+      final row = userRows.first;
+      profile = LenderProfile(
+        id: row['id'] as int?,
+        name: row['name'] as String,
+        mobile: row['mobile'] as String,
+        email: row['email'] as String,
+        photoPath: row['photo_path'] as String?,
+        createdAt: DateTime.tryParse(row['created_at'] as String),
+        updatedAt: DateTime.tryParse(row['updated_at'] as String),
+      );
+    }
+
+    int maxId = 1000;
+
+    final customerRows = await _db.query('customers', orderBy: 'id ASC');
+    final customers = customerRows.map((row) {
+      final idNum = row['id'] as int;
+      maxId = math.max(maxId, idNum);
+      return Customer(
+        id: 'CUS-$idNum',
+        name: row['name'] as String,
+        email: row['email'] as String,
+        mobile: row['mobile'] as String,
+        location: row['location'] as String,
+        createdAt: DateTime.parse(row['created_at'] as String),
+        updatedAt: DateTime.parse(row['updated_at'] as String),
+        deletedAt: row['deleted_at'] != null
+            ? DateTime.parse(row['deleted_at'] as String)
+            : null,
+      );
+    }).toList();
+
+    final loanRows = await _db.query('loans', orderBy: 'id ASC');
+    final loans = loanRows.map((row) {
+      final idNum = row['id'] as int;
+      final custNum = row['customer_id'] as int;
+      maxId = math.max(maxId, idNum);
+      return Loan(
+        id: 'LN-$idNum',
+        customerId: 'CUS-$custNum',
+        principalPaise: row['principal_paise'] as int,
+        monthlyRatePercent: (row['monthly_rate_percent'] as num).toDouble(),
+        tenureMonths: row['tenure_months'] as int,
+        type: LoanType.values.byName(row['type'] as String),
+        startDate: DateTime.parse(row['start_date'] as String),
+        status: LoanStatus.values.byName(row['status'] as String),
+        totalPayablePaise: row['total_payable_paise'] as int,
+        totalInterestPaise: row['total_interest_paise'] as int,
+        monthlyEmiPaise: row['monthly_emi_paise'] as int,
+        createdAt: DateTime.parse(row['created_at'] as String),
+      );
+    }).toList();
+
+    final emiRows = await _db.query(
+      'emis',
+      orderBy: 'loan_id ASC, installment_no ASC',
+    );
+    final emisByLoan = <String, List<EmiScheduleItem>>{};
+    for (final row in emiRows) {
+      final idNum = row['id'] as int;
+      final loanNum = row['loan_id'] as int;
+      maxId = math.max(maxId, idNum);
+      final loanId = 'LN-$loanNum';
+      emisByLoan.putIfAbsent(loanId, () => []).add(
+            EmiScheduleItem(
+              id: 'EMI-$idNum',
+              loanId: loanId,
+              installmentNo: row['installment_no'] as int,
+              dueDate: DateTime.parse(row['due_date'] as String),
+              emiPaise: row['emi_paise'] as int,
+              principalPartPaise: row['principal_part_paise'] as int,
+              interestPartPaise: row['interest_part_paise'] as int,
+              remainingBalancePaise: row['remaining_balance_paise'] as int,
+              status: EmiStatus.values.byName(row['status'] as String),
+              paidDate: row['paid_date'] != null
+                  ? DateTime.parse(row['paid_date'] as String)
+                  : null,
+            ),
+          );
+    }
+
+    final ledgerRows = await _db.query('ledger', orderBy: 'id ASC');
+    final ledger = ledgerRows.map((row) {
+      final idNum = row['id'] as int;
+      maxId = math.max(maxId, idNum);
+      return LedgerEntry(
+        id: 'LDG-$idNum',
+        customerId: 'CUS-${row['customer_id'] as int}',
+        loanId: 'LN-${row['loan_id'] as int}',
+        kind: LedgerKind.values.byName(row['kind'] as String),
+        debitPaise: row['debit_paise'] as int,
+        creditPaise: row['credit_paise'] as int,
+        balanceAfterPaise: row['balance_after_paise'] as int,
+        createdAt: DateTime.parse(row['created_at'] as String),
+      );
+    }).toList();
+
+    final docRows = await _db.query('documents', orderBy: 'updated_at DESC');
+    final documents = docRows.map((row) {
+      final idNum = row['id'] as int;
+      maxId = math.max(maxId, idNum);
+      final docId = 'DOC-$idNum';
+      final snapshotMap =
+          jsonDecode(row['snapshot_json'] as String) as Map<String, dynamic>;
+      final snapshot = LoanDocumentSnapshot.fromJson(snapshotMap);
+      final languageCode = row['language_code'] as String;
+      final updatedAt = DateTime.parse(row['updated_at'] as String);
+      final emiInstallmentNo = row['emi_installment_no'] as int?;
+      final storedHtml = (row['html_content'] as String?) ?? '';
+      final html = storedHtml.isNotEmpty
+          ? storedHtml
+          : LoanAgreementPdfService.buildDocumentHtml(
+              documentId: docId,
+              snapshot: snapshot,
+              languageCode: languageCode,
+              generatedAt: updatedAt,
+              emiInstallmentNo: emiInstallmentNo,
+            );
+      final filePath = (row['file_path'] as String?) ?? '';
+      final storedRenderPath = (row['render_path'] as String?) ?? '';
+      return LoanDocument(
+        id: docId,
+        loanId: 'LN-${row['loan_id'] as int}',
+        customerMobile: row['customer_mobile'] as String,
+        languageCode: languageCode,
+        title: row['title'] as String,
+        snapshot: snapshot,
+        htmlContent: html,
+        pageCount: row['page_count'] as int,
+        renderPath: storedRenderPath.isNotEmpty
+            ? storedRenderPath
+            : (filePath.isNotEmpty ? filePath : 'html_a4'),
+        createdAt: DateTime.parse(row['created_at'] as String),
+        updatedAt: updatedAt,
+        emiInstallmentNo: emiInstallmentNo,
+        filePath: filePath,
+      );
+    }).toList();
+
+    return LoanWiseDbSnapshot(
+      profile: profile,
+      customers: customers,
+      loans: loans,
+      emisByLoan: emisByLoan,
+      ledger: ledger,
+      documents: documents,
+      maxNumericId: maxId,
+    );
+  }
+
+  Future<void> upsertCustomer(Customer customer) async {
+    final numericId = requireNumericId(customer.id);
+    await _db.transaction((txn) async {
+      final values = <String, Object?>{
+        'name': customer.name,
+        'email': customer.email,
+        'mobile': customer.mobile,
+        'location': customer.location,
+        'created_at': customer.createdAt.toIso8601String(),
+        'updated_at': customer.updatedAt.toIso8601String(),
+        'deleted_at': customer.deletedAt?.toIso8601String(),
+      };
+      final updated = await txn.update(
+        'customers',
+        values,
+        where: 'id = ?',
+        whereArgs: [numericId],
+      );
+      if (updated == 0) {
+        await txn.insert('customers', <String, Object?>{
+          'id': numericId,
+          ...values,
+        });
+      }
+    });
+  }
+
+  Future<void> softDeleteCustomer(Customer customer) async {
+    final numericId = requireNumericId(customer.id);
+    await _db.update(
+      'customers',
+      <String, Object?>{
+        'deleted_at': customer.deletedAt?.toIso8601String(),
+        'updated_at': customer.updatedAt.toIso8601String(),
+      },
+      where: 'id = ?',
+      whereArgs: [numericId],
+    );
+  }
+
+  Future<void> createLoanAtomic({
+    required Loan loan,
+    required List<EmiScheduleItem> emis,
+    required LedgerEntry disbursement,
+    void Function()? beforeCommitHook,
+  }) async {
+    final loanId = requireNumericId(loan.id);
+    final customerId = requireNumericId(loan.customerId);
+    await _db.transaction((txn) async {
+      final customerRows = await txn.query(
+        'customers',
+        columns: ['id'],
+        where: 'id = ? AND deleted_at IS NULL',
+        whereArgs: [customerId],
+        limit: 1,
+      );
+      if (customerRows.isEmpty) {
+        throw StateError('Customer $customerId does not exist or is deleted');
+      }
+
+      await txn.insert('loans', <String, Object?>{
+        'id': loanId,
+        'customer_id': customerId,
+        'principal_paise': loan.principalPaise,
+        'monthly_rate_percent': loan.monthlyRatePercent,
+        'tenure_months': loan.tenureMonths,
+        'type': loan.type.name,
+        'start_date': loan.startDate.toIso8601String(),
+        'status': loan.status.name,
+        'total_payable_paise': loan.totalPayablePaise,
+        'total_interest_paise': loan.totalInterestPaise,
+        'monthly_emi_paise': loan.monthlyEmiPaise,
+        'created_at': loan.createdAt.toIso8601String(),
+      });
+
+      for (final emi in emis) {
+        await txn.insert('emis', <String, Object?>{
+          'id': requireNumericId(emi.id),
+          'loan_id': loanId,
+          'installment_no': emi.installmentNo,
+          'due_date': emi.dueDate.toIso8601String(),
+          'emi_paise': emi.emiPaise,
+          'principal_part_paise': emi.principalPartPaise,
+          'interest_part_paise': emi.interestPartPaise,
+          'remaining_balance_paise': emi.remainingBalancePaise,
+          'status': emi.status.name,
+          'paid_date': emi.paidDate?.toIso8601String(),
+        });
+      }
+
+      await txn.insert('ledger', <String, Object?>{
+        'id': requireNumericId(disbursement.id),
+        'customer_id': customerId,
+        'loan_id': loanId,
+        'kind': disbursement.kind.name,
+        'debit_paise': disbursement.debitPaise,
+        'credit_paise': disbursement.creditPaise,
+        'balance_after_paise': disbursement.balanceAfterPaise,
+        'created_at': disbursement.createdAt.toIso8601String(),
+      });
+
+      beforeCommitHook?.call();
+    });
+  }
+
+  Future<void> recordEmiPaymentAtomic({
+    required Loan updatedLoan,
+    required List<EmiScheduleItem> paidEmis,
+    required List<LedgerEntry> ledgerEntries,
+    void Function()? beforeCommitHook,
+  }) async {
+    final loanId = requireNumericId(updatedLoan.id);
+    await _db.transaction((txn) async {
+      for (final emi in paidEmis) {
+        await txn.update(
+          'emis',
+          <String, Object?>{
+            'status': emi.status.name,
+            'paid_date': emi.paidDate?.toIso8601String(),
+          },
+          where: 'id = ?',
+          whereArgs: [requireNumericId(emi.id)],
+        );
+      }
+
+      for (final entry in ledgerEntries) {
+        await txn.insert('ledger', <String, Object?>{
+          'id': requireNumericId(entry.id),
+          'customer_id': requireNumericId(entry.customerId),
+          'loan_id': loanId,
+          'kind': entry.kind.name,
+          'debit_paise': entry.debitPaise,
+          'credit_paise': entry.creditPaise,
+          'balance_after_paise': entry.balanceAfterPaise,
+          'created_at': entry.createdAt.toIso8601String(),
+        });
+      }
+
+      await txn.update(
+        'loans',
+        <String, Object?>{'status': updatedLoan.status.name},
+        where: 'id = ?',
+        whereArgs: [loanId],
+      );
+
+      beforeCommitHook?.call();
+    });
+  }
+
+  Future<void> upsertDocument(LoanDocument document) async {
+    final docId = requireNumericId(document.id);
+    final loanId = requireNumericId(document.loanId);
+    final values = <String, Object?>{
+      'loan_id': loanId,
+      'customer_mobile': document.customerMobile,
+      'file_path': document.filePath,
+      'language_code': document.languageCode,
+      'title': document.title,
+      'snapshot_json': jsonEncode(document.snapshot.toJson()),
+      'page_count': document.pageCount,
+      'created_at': document.createdAt.toIso8601String(),
+      'updated_at': document.updatedAt.toIso8601String(),
+      'emi_installment_no': document.emiInstallmentNo,
+      'render_path': document.renderPath,
+      'html_content': document.htmlContent,
+    };
+
+    await _db.transaction((txn) async {
+      final updated = await txn.update(
+        'documents',
+        values,
+        where: 'id = ?',
+        whereArgs: [docId],
+      );
+      if (updated == 0) {
+        await txn.insert('documents', <String, Object?>{
+          'id': docId,
+          ...values,
+        });
+      }
+    });
+  }
+
+  Future<void> deleteDocument(String documentId) async {
+    final docId = requireNumericId(documentId);
+    await _db.delete(
+      'documents',
+      where: 'id = ?',
+      whereArgs: [docId],
+    );
+  }
+
+  Future<void> replaceAllForRestore({
+    required LenderProfile profile,
+    required List<Customer> customers,
+    required List<Loan> loans,
+    required Map<String, List<EmiScheduleItem>> emisByLoan,
+    required List<LedgerEntry> ledger,
+    required List<LoanDocument> documents,
+  }) async {
+    await _db.transaction((txn) async {
+      await txn.delete('documents');
+      await txn.delete('ledger');
+      await txn.delete('emis');
+      await txn.delete('loans');
+      await txn.delete('customers');
+      await txn.delete('users');
+
+      final nowIso = DateTime.now().toUtc().toIso8601String();
+      if (profile.name.trim().isNotEmpty ||
+          profile.mobile.trim().isNotEmpty ||
+          profile.email.trim().isNotEmpty) {
+        await txn.insert('users', <String, Object?>{
+          'id': profile.id ?? 1,
+          'name': profile.name,
+          'mobile': profile.mobile,
+          'email': profile.email,
+          'photo_path': profile.photoPath,
+          'created_at': (profile.createdAt ?? DateTime.now().toUtc())
+              .toIso8601String(),
+          'updated_at': nowIso,
+        });
+      }
+
+      int nextFallbackId = 1;
+      final usedCustomerIds = <int>{};
+      final customerIdMap = <String, int>{};
+      int allocId(String raw, Set<int> used) {
+        final parsed = tryParseNumericId(raw);
+        if (parsed != null && !used.contains(parsed)) {
+          used.add(parsed);
+          if (parsed >= nextFallbackId) nextFallbackId = parsed + 1;
+          return parsed;
+        }
+        while (used.contains(nextFallbackId)) {
+          nextFallbackId++;
+        }
+        final allocated = nextFallbackId++;
+        used.add(allocated);
+        return allocated;
+      }
+
+      for (final c in customers) {
+        final idNum = allocId(c.id, usedCustomerIds);
+        customerIdMap[c.id] = idNum;
+        await txn.insert('customers', <String, Object?>{
+          'id': idNum,
+          'name': c.name,
+          'email': c.email,
+          'mobile': c.mobile,
+          'location': c.location,
+          'created_at': c.createdAt.toIso8601String(),
+          'updated_at': c.updatedAt.toIso8601String(),
+          'deleted_at': c.deletedAt?.toIso8601String(),
+        });
+      }
+
+      final usedLoanIds = <int>{};
+      final loanIdMap = <String, int>{};
+      for (final l in loans) {
+        final idNum = allocId(l.id, usedLoanIds);
+        loanIdMap[l.id] = idNum;
+        final custNum = customerIdMap[l.customerId] ??
+            requireNumericId(l.customerId);
+        await txn.insert('loans', <String, Object?>{
+          'id': idNum,
+          'customer_id': custNum,
+          'principal_paise': l.principalPaise,
+          'monthly_rate_percent': l.monthlyRatePercent,
+          'tenure_months': l.tenureMonths,
+          'type': l.type.name,
+          'start_date': l.startDate.toIso8601String(),
+          'status': l.status.name,
+          'total_payable_paise': l.totalPayablePaise,
+          'total_interest_paise': l.totalInterestPaise,
+          'monthly_emi_paise': l.monthlyEmiPaise,
+          'created_at': l.createdAt.toIso8601String(),
+        });
+      }
+
+      final usedEmiIds = <int>{};
+      for (final entry in emisByLoan.entries) {
+        final mappedLoanId = loanIdMap[entry.key] ?? requireNumericId(entry.key);
+        for (final emi in entry.value) {
+          final idNum = allocId(emi.id, usedEmiIds);
+          await txn.insert('emis', <String, Object?>{
+            'id': idNum,
+            'loan_id': mappedLoanId,
+            'installment_no': emi.installmentNo,
+            'due_date': emi.dueDate.toIso8601String(),
+            'emi_paise': emi.emiPaise,
+            'principal_part_paise': emi.principalPartPaise,
+            'interest_part_paise': emi.interestPartPaise,
+            'remaining_balance_paise': emi.remainingBalancePaise,
+            'status': emi.status.name,
+            'paid_date': emi.paidDate?.toIso8601String(),
+          });
+        }
+      }
+
+      final usedLedgerIds = <int>{};
+      for (final item in ledger) {
+        final idNum = allocId(item.id, usedLedgerIds);
+        await txn.insert('ledger', <String, Object?>{
+          'id': idNum,
+          'customer_id': customerIdMap[item.customerId] ??
+              requireNumericId(item.customerId),
+          'loan_id': loanIdMap[item.loanId] ?? requireNumericId(item.loanId),
+          'kind': item.kind.name,
+          'debit_paise': item.debitPaise,
+          'credit_paise': item.creditPaise,
+          'balance_after_paise': item.balanceAfterPaise,
+          'created_at': item.createdAt.toIso8601String(),
+        });
+      }
+
+      final usedDocIds = <int>{};
+      for (final doc in documents) {
+        final idNum = allocId(doc.id, usedDocIds);
+        await txn.insert('documents', <String, Object?>{
+          'id': idNum,
+          'loan_id': loanIdMap[doc.loanId] ?? requireNumericId(doc.loanId),
+          'customer_mobile': doc.customerMobile,
+          'file_path': doc.filePath,
+          'language_code': doc.languageCode,
+          'title': doc.title,
+          'snapshot_json': jsonEncode(doc.snapshot.toJson()),
+          'page_count': doc.pageCount,
+          'created_at': doc.createdAt.toIso8601String(),
+          'updated_at': doc.updatedAt.toIso8601String(),
+          'emi_installment_no': doc.emiInstallmentNo,
+          'render_path': doc.renderPath,
+          'html_content': doc.htmlContent,
+        });
+      }
+    });
+  }
+}
+
+===== .\lib\data\dao\user_dao.dart =====
+import 'package:loan_management_app/data/db/app_database.dart';
+import 'package:loan_management_app/data/models/user_db_model.dart';
+
+class UserDao {
+  const UserDao(this._appDatabase);
+
+  final AppDatabase _appDatabase;
+
+  Future<UserDbModel?> getUser() async {
+    final rows = await _appDatabase.database.query(
+      'users',
+      orderBy: 'id ASC',
+      limit: 1,
+    );
+    if (rows.isEmpty) return null;
+    return UserDbModel.fromMap(rows.first);
+  }
+
+  Future<UserDbModel> upsertUser(UserDbModel model) async {
+    return _appDatabase.database.transaction((txn) async {
+      final existing = await txn.query(
+        'users',
+        orderBy: 'id ASC',
+        limit: 1,
+      );
+      if (existing.isEmpty) {
+        final newId = await txn.insert('users', model.toMap());
+        final inserted = await txn.query(
+          'users',
+          where: 'id = ?',
+          whereArgs: [newId],
+          limit: 1,
+        );
+        return UserDbModel.fromMap(inserted.first);
+      }
+
+      final existingId = existing.first['id'] as int;
+      final existingCreatedAt = existing.first['created_at'] as String;
+      await txn.update(
+        'users',
+        <String, Object?>{
+          'name': model.name,
+          'mobile': model.mobile,
+          'email': model.email,
+          'photo_path': model.photoPath,
+          'created_at': existingCreatedAt,
+          'updated_at': model.updatedAt,
+        },
+        where: 'id = ?',
+        whereArgs: [existingId],
+      );
+      final updated = await txn.query(
+        'users',
+        where: 'id = ?',
+        whereArgs: [existingId],
+        limit: 1,
+      );
+      return UserDbModel.fromMap(updated.first);
+    });
+  }
+
+  Future<void> clearUsers() async {
+    await _appDatabase.database.delete('users');
+  }
+}
+
+===== .\lib\data\db\app_database.dart =====
+import 'dart:io';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:loan_management_app/core/constants/app_constants.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+class AppDatabase {
+  AppDatabase._(this._db);
+
+  final Database _db;
+  static bool _ffiInitialized = false;
+
+  Database get database => _db;
+
+  static void initializeFfiIfNeeded() {
+    if (_ffiInitialized || kIsWeb) return;
+    if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
+      sqfliteFfiInit();
+      databaseFactory = databaseFactoryFfi;
+    }
+    _ffiInitialized = true;
+  }
+
+  static Future<AppDatabase> openDefault() async {
+    if (kIsWeb) {
+      throw UnsupportedError('SQLite openDefault is not supported on web.');
+    }
+    initializeFfiIfNeeded();
+    final supportDir = await getApplicationSupportDirectory();
+    if (!supportDir.existsSync()) {
+      await supportDir.create(recursive: true);
+    }
+    final dbPath = p.join(supportDir.path, AppConstants.databaseFileName);
+    return openAtPath(dbPath);
+  }
+
+  static Future<AppDatabase> openAtPath(
+    String dbPath, {
+    bool noIsolate = false,
+  }) async {
+    initializeFfiIfNeeded();
+    final factory = noIsolate ? databaseFactoryFfiNoIsolate : databaseFactory;
+    final db = await factory.openDatabase(
+      dbPath,
+      options: OpenDatabaseOptions(
+        version: AppConstants.databaseVersion,
+        onConfigure: _onConfigure,
+        onCreate: _onCreate,
+        onUpgrade: _onUpgrade,
+      ),
+    );
+    return AppDatabase._(db);
+  }
+
+  static Future<AppDatabase> openInMemory() async {
+    sqfliteFfiInit();
+    final db = await databaseFactoryFfiNoIsolate.openDatabase(
+      inMemoryDatabasePath,
+      options: OpenDatabaseOptions(
+        version: AppConstants.databaseVersion,
+        onConfigure: _onConfigure,
+        onCreate: _onCreate,
+        onUpgrade: _onUpgrade,
+      ),
+    );
+    return AppDatabase._(db);
+  }
+
+  static Future<void> _onConfigure(Database db) async {
+    await db.execute('PRAGMA foreign_keys = ON;');
+  }
+
+  static Future<void> _onCreate(Database db, int version) async {
+    await db.execute('''
+      CREATE TABLE users(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        mobile TEXT NOT NULL UNIQUE,
+        email TEXT NOT NULL,
+        photo_path TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+    ''');
+
+    await db.execute('''
+      CREATE TABLE customers(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL,
+        mobile TEXT NOT NULL,
+        location TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        deleted_at TEXT
+      );
+    ''');
+
+    await db.execute('''
+      CREATE UNIQUE INDEX ux_customers_mobile
+      ON customers(mobile)
+      WHERE deleted_at IS NULL;
+    ''');
+
+    await db.execute('''
+      CREATE TABLE loans(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        customer_id INTEGER NOT NULL REFERENCES customers(id),
+        principal_paise INTEGER NOT NULL,
+        monthly_rate_percent REAL NOT NULL,
+        tenure_months INTEGER NOT NULL,
+        type TEXT NOT NULL,
+        start_date TEXT NOT NULL,
+        status TEXT NOT NULL,
+        total_payable_paise INTEGER NOT NULL,
+        total_interest_paise INTEGER NOT NULL,
+        monthly_emi_paise INTEGER NOT NULL,
+        created_at TEXT NOT NULL
+      );
+    ''');
+
+    await db.execute('''
+      CREATE INDEX ix_loans_customer_status
+      ON loans(customer_id, status);
+    ''');
+
+    await db.execute('''
+      CREATE TABLE emis(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        loan_id INTEGER NOT NULL REFERENCES loans(id),
+        installment_no INTEGER NOT NULL,
+        due_date TEXT NOT NULL,
+        emi_paise INTEGER NOT NULL,
+        principal_part_paise INTEGER NOT NULL,
+        interest_part_paise INTEGER NOT NULL,
+        remaining_balance_paise INTEGER NOT NULL,
+        status TEXT NOT NULL,
+        paid_date TEXT
+      );
+    ''');
+
+    await db.execute('''
+      CREATE INDEX ix_emis_loan_due_status
+      ON emis(loan_id, due_date, status);
+    ''');
+
+    await db.execute('''
+      CREATE TABLE ledger(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        customer_id INTEGER NOT NULL REFERENCES customers(id),
+        loan_id INTEGER NOT NULL REFERENCES loans(id),
+        kind TEXT NOT NULL,
+        debit_paise INTEGER NOT NULL,
+        credit_paise INTEGER NOT NULL,
+        balance_after_paise INTEGER NOT NULL,
+        created_at TEXT NOT NULL
+      );
+    ''');
+
+    await db.execute('''
+      CREATE INDEX ix_ledger_customer_created
+      ON ledger(customer_id, created_at);
+    ''');
+
+    await db.execute('''
+      CREATE TABLE documents(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        loan_id INTEGER NOT NULL REFERENCES loans(id),
+        customer_mobile TEXT NOT NULL,
+        file_path TEXT NOT NULL,
+        language_code TEXT NOT NULL,
+        title TEXT NOT NULL,
+        snapshot_json TEXT NOT NULL,
+        page_count INTEGER NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        emi_installment_no INTEGER,
+        render_path TEXT NOT NULL DEFAULT '',
+        html_content TEXT NOT NULL DEFAULT ''
+      );
+    ''');
+
+    await db.execute('''
+      CREATE INDEX ix_documents_customer_mobile
+      ON documents(customer_mobile);
+    ''');
+  }
+
+  static Future<void> _onUpgrade(
+    Database db,
+    int oldVersion,
+    int newVersion,
+  ) async {
+    if (oldVersion < 2) {
+      await db.execute(
+        'ALTER TABLE documents ADD COLUMN emi_installment_no INTEGER;',
+      );
+      await db.execute(
+        "ALTER TABLE documents ADD COLUMN render_path TEXT NOT NULL DEFAULT '';",
+      );
+      await db.execute(
+        "ALTER TABLE documents ADD COLUMN html_content TEXT NOT NULL DEFAULT '';",
+      );
+    }
+  }
+
+  Future<void> close() async {
+    await _db.close();
+  }
+}
+
+===== .\lib\data\models\user_db_model.dart =====
+import 'package:loan_management_app/domain/entities/lender_profile.dart';
+
+class UserDbModel {
+  const UserDbModel({
+    this.id,
+    required this.name,
+    required this.mobile,
+    required this.email,
+    this.photoPath,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  final int? id;
+  final String name;
+  final String mobile;
+  final String email;
+  final String? photoPath;
+  final String createdAt;
+  final String updatedAt;
+
+  factory UserDbModel.fromMap(Map<String, Object?> map) {
+    return UserDbModel(
+      id: map['id'] as int?,
+      name: map['name'] as String,
+      mobile: map['mobile'] as String,
+      email: map['email'] as String,
+      photoPath: map['photo_path'] as String?,
+      createdAt: map['created_at'] as String,
+      updatedAt: map['updated_at'] as String,
+    );
+  }
+
+  Map<String, Object?> toMap() {
+    return <String, Object?>{
+      if (id != null) 'id': id,
+      'name': name,
+      'mobile': mobile,
+      'email': email,
+      'photo_path': photoPath,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
+    };
+  }
+
+  LenderProfile toEntity({int avatarIndex = 0}) {
+    return LenderProfile(
+      id: id,
+      name: name,
+      mobile: mobile,
+      email: email,
+      photoPath: photoPath,
+      avatarIndex: avatarIndex,
+      createdAt: DateTime.tryParse(createdAt),
+      updatedAt: DateTime.tryParse(updatedAt),
+    );
+  }
+
+  factory UserDbModel.fromEntity(LenderProfile entity) {
+    final nowIso = DateTime.now().toUtc().toIso8601String();
+    return UserDbModel(
+      id: entity.id,
+      name: entity.name.trim(),
+      mobile: entity.mobile.trim(),
+      email: entity.email.trim(),
+      photoPath: entity.photoPath,
+      createdAt: entity.createdAt?.toUtc().toIso8601String() ?? nowIso,
+      updatedAt: entity.updatedAt?.toUtc().toIso8601String() ?? nowIso,
+    );
+  }
+}
+
+===== .\lib\data\repositories\loanwise_store.dart =====
+import 'dart:convert';
+
+import 'package:loan_management_app/core/error/failures.dart';
+import 'package:loan_management_app/core/utils/date_utils.dart';
+import 'package:loan_management_app/core/utils/emi_calculator.dart';
+import 'package:loan_management_app/core/utils/indian_currency_formatter.dart';
+import 'package:loan_management_app/core/utils/validators.dart';
+import 'package:loan_management_app/domain/models/loan_models.dart';
+import 'package:loan_management_app/services/loan_agreement_pdf_service.dart';
+
+class LoanPaymentOutcome {
+  const LoanPaymentOutcome({
+    required this.loan,
+    required this.paidInstallments,
+    required this.loanJustCompleted,
+    this.generatedDocument,
+    this.emiReceiptDocument,
+    this.pdfFailure,
+    this.createdLedgerEntries = const [],
+  });
+
+  final Loan loan;
+  final List<EmiScheduleItem> paidInstallments;
+  final bool loanJustCompleted;
+  final LoanDocument? generatedDocument;
+  final LoanDocument? emiReceiptDocument;
+  final AppFailure? pdfFailure;
+  final List<LedgerEntry> createdLedgerEntries;
+}
+
+class LoanWiseStore {
+  LoanWiseStore._(
+    this._profile,
+    this._isSignedIn,
+  );
+
+  factory LoanWiseStore.empty({
+    LenderProfile? profile,
+    bool isSignedIn = false,
+  }) {
+    return LoanWiseStore._(
+      profile ??
+          const LenderProfile(
+            name: '',
+            mobile: '',
+            email: '',
+          ),
+      isSignedIn,
+    );
+  }
+
+  LenderProfile _profile;
+  bool _isSignedIn;
+  int _idSeq = 1000;
+
+  final List<Customer> _customers = [];
+  final List<Loan> _loans = [];
+  final Map<String, List<EmiScheduleItem>> _emisByLoan = {};
+  final List<LedgerEntry> _ledger = [];
+  final List<LoanDocument> _documents = [];
+
+  LenderProfile get profile => _profile;
+  bool get isSignedIn => _isSignedIn;
+
+  List<Customer> get activeCustomers {
+    final list = _customers.where((c) => !c.isDeleted).toList()
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return List.unmodifiable(list);
+  }
+
+  List<Customer> get allCustomersIncludingDeleted =>
+      List.unmodifiable(_customers);
+
+  List<Loan> get loans {
+    final list = List<Loan>.from(_loans)
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return List.unmodifiable(list);
+  }
+
+  List<LoanDocument> get documents {
+    final list = List<LoanDocument>.from(_documents)
+      ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    return List.unmodifiable(list);
+  }
+
+  List<LedgerEntry> get allLedgerEntries => List.unmodifiable(_ledger);
+
+  Map<String, List<EmiScheduleItem>> get allEmisByLoan => Map.unmodifiable({
+        for (final entry in _emisByLoan.entries)
+          entry.key: List<EmiScheduleItem>.unmodifiable(entry.value),
+      });
+
+  void hydrateFromSnapshot({
+    required List<Customer> customers,
+    required List<Loan> loans,
+    required Map<String, List<EmiScheduleItem>> emisByLoan,
+    required List<LedgerEntry> ledger,
+    required List<LoanDocument> documents,
+    required int maxIdSeq,
+  }) {
+    _customers
+      ..clear()
+      ..addAll(customers);
+    _loans
+      ..clear()
+      ..addAll(loans);
+    _emisByLoan
+      ..clear()
+      ..addAll({
+        for (final entry in emisByLoan.entries)
+          entry.key: List<EmiScheduleItem>.from(entry.value),
+      });
+    _ledger
+      ..clear()
+      ..addAll(ledger);
+    _documents
+      ..clear()
+      ..addAll(documents);
+    if (maxIdSeq > _idSeq) {
+      _idSeq = maxIdSeq;
+    }
+  }
+
+  LoanDocument? updateDocumentPaths({
+    required String documentId,
+    required String filePath,
+    String? renderPath,
+  }) {
+    final index = _documents.indexWhere((d) => d.id == documentId);
+    if (index == -1) return null;
+    final updated = _documents[index].copyWith(
+      filePath: filePath,
+      renderPath: renderPath ?? (filePath.isNotEmpty ? filePath : null),
+    );
+    _documents[index] = updated;
+    return updated;
+  }
+
+  String _nextId(String prefix) {
+    _idSeq++;
+    return '$prefix-$_idSeq';
+  }
+
+  Customer? findCustomerById(String id) {
+    for (final c in _customers) {
+      if (c.id == id && !c.isDeleted) return c;
+    }
+    return null;
+  }
+
+  Customer? findCustomerAnyById(String id) {
+    for (final c in _customers) {
+      if (c.id == id) return c;
+    }
+    return null;
+  }
+
+  Customer? findCustomerByMobile(String mobile) {
+    final clean = mobile.trim();
+    for (final c in _customers) {
+      if (c.mobile == clean && !c.isDeleted) return c;
+    }
+    return null;
+  }
+
+  Loan? findLoanById(String loanId) {
+    for (final l in _loans) {
+      if (l.id == loanId) return l;
+    }
+    return null;
+  }
+
+  LoanDocument? findDocumentById(String docId) {
+    for (final d in _documents) {
+      if (d.id == docId) return d;
+    }
+    return null;
+  }
+
+  List<Loan> loansForCustomer(String customerId) {
+    final list = _loans.where((l) => l.customerId == customerId).toList()
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return List.unmodifiable(list);
+  }
+
+  int activeLoansCountForCustomer(String customerId) {
+    return _loans
+        .where((l) => l.customerId == customerId && l.status == LoanStatus.active)
+        .length;
+  }
+
+  bool hasAnyLoans(String customerId) {
+    return _loans.any((l) => l.customerId == customerId);
+  }
+
+  List<EmiScheduleItem> emisForLoan(String loanId) {
+    return List.unmodifiable(_emisByLoan[loanId] ?? const []);
+  }
+
+  List<LedgerEntry> ledgerForLoan(String loanId) {
+    return List.unmodifiable(
+      _ledger.where((e) => e.loanId == loanId).toList(),
+    );
+  }
+
+  int currentLoanLedgerBalance(String loanId) {
+    final entries = _ledger.where((e) => e.loanId == loanId).toList();
+    if (entries.isEmpty) return 0;
+    return entries.last.balanceAfterPaise;
+  }
+
+  int currentCustomerLedgerBalance(String customerId) {
+    final entries = _ledger.where((e) => e.customerId == customerId).toList();
+    if (entries.isEmpty) return 0;
+    return entries.last.balanceAfterPaise;
+  }
+
+  void setSignedIn(LenderProfile profile) {
+    final now = DateTime.now().toUtc();
+    _profile = profile.copyWith(
+      createdAt: _profile.createdAt ?? now,
+      updatedAt: now,
+    );
+    _isSignedIn = true;
+  }
+
+  void updateProfile(LenderProfile updated) {
+    _profile = updated.copyWith(
+      createdAt: _profile.createdAt ?? DateTime.now().toUtc(),
+      updatedAt: DateTime.now().toUtc(),
+    );
+  }
+
+  void signOut() {
+    _isSignedIn = false;
+  }
+
+  T _runAtomic<T>(T Function() action) {
+    final prevSeq = _idSeq;
+    final prevCustomers = List<Customer>.from(_customers);
+    final prevLoans = List<Loan>.from(_loans);
+    final prevEmis = {
+      for (final entry in _emisByLoan.entries)
+        entry.key: List<EmiScheduleItem>.from(entry.value),
+    };
+    final prevLedger = List<LedgerEntry>.from(_ledger);
+    final prevDocs = List<LoanDocument>.from(_documents);
+
+    try {
+      return action();
+    } catch (_) {
+      _idSeq = prevSeq;
+      _customers
+        ..clear()
+        ..addAll(prevCustomers);
+      _loans
+        ..clear()
+        ..addAll(prevLoans);
+      _emisByLoan
+        ..clear()
+        ..addAll(prevEmis);
+      _ledger
+        ..clear()
+        ..addAll(prevLedger);
+      _documents
+        ..clear()
+        ..addAll(prevDocs);
+      rethrow;
+    }
+  }
+
+  Result<Customer> createCustomer({
+    required String name,
+    required String email,
+    required String mobile,
+    required String location,
+    DateTime? createdAt,
+  }) {
+    final cleanName = name.trim();
+    final cleanEmail = email.trim();
+    final cleanMobile = mobile.trim();
+    final cleanLocation = location.trim();
+
+    if (LoginValidators.validateName(cleanName) != null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.validation,
+          messageKey: 'errorNameRequired',
+        ),
+      );
+    }
+    if (LoginValidators.validateMobile(cleanMobile) != null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.validation,
+          messageKey: 'errorMobileInvalid',
+        ),
+      );
+    }
+    if (LoginValidators.validateEmail(cleanEmail) != null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.validation,
+          messageKey: 'errorEmailInvalid',
+        ),
+      );
+    }
+    if (LoanValidators.validateLocation(cleanLocation) != null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.validation,
+          messageKey: 'locationRequiredError',
+        ),
+      );
+    }
+    if (findCustomerByMobile(cleanMobile) != null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.duplicateMobile,
+          messageKey: 'duplicateMobileError',
+        ),
+      );
+    }
+
+    final now = createdAt ?? DateTime.now().toUtc();
+    final customer = Customer(
+      id: _nextId('CUS'),
+      name: cleanName,
+      email: cleanEmail,
+      mobile: cleanMobile,
+      location: cleanLocation,
+      createdAt: now,
+      updatedAt: now,
+    );
+    _customers.add(customer);
+    return Success(customer);
+  }
+
+  Result<Customer> updateCustomer({
+    required String customerId,
+    required String name,
+    required String email,
+    required String mobile,
+    required String location,
+  }) {
+    final index = _customers.indexWhere((c) => c.id == customerId && !c.isDeleted);
+    if (index == -1) {
+      return const Err(
+        AppFailure(
+          type: FailureType.notFound,
+          messageKey: 'noCustomersTitle',
+        ),
+      );
+    }
+    final existing = _customers[index];
+    final cleanName = name.trim();
+    final cleanEmail = email.trim();
+    final cleanMobile = mobile.trim();
+    final cleanLocation = location.trim();
+
+    if (LoginValidators.validateName(cleanName) != null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.validation,
+          messageKey: 'errorNameRequired',
+        ),
+      );
+    }
+    if (LoginValidators.validateMobile(cleanMobile) != null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.validation,
+          messageKey: 'errorMobileInvalid',
+        ),
+      );
+    }
+    if (LoginValidators.validateEmail(cleanEmail) != null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.validation,
+          messageKey: 'errorEmailInvalid',
+        ),
+      );
+    }
+    if (LoanValidators.validateLocation(cleanLocation) != null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.validation,
+          messageKey: 'locationRequiredError',
+        ),
+      );
+    }
+
+    if (cleanMobile != existing.mobile && hasAnyLoans(customerId)) {
+      return const Err(
+        AppFailure(
+          type: FailureType.validation,
+          messageKey: 'mobileLockedHelper',
+        ),
+      );
+    }
+
+    final duplicate = _customers.any(
+      (c) => c.id != customerId && !c.isDeleted && c.mobile == cleanMobile,
+    );
+    if (duplicate) {
+      return const Err(
+        AppFailure(
+          type: FailureType.duplicateMobile,
+          messageKey: 'duplicateMobileError',
+        ),
+      );
+    }
+
+    final updated = existing.copyWith(
+      name: cleanName,
+      email: cleanEmail,
+      mobile: cleanMobile,
+      location: cleanLocation,
+      updatedAt: DateTime.now().toUtc(),
+    );
+    _customers[index] = updated;
+    return Success(updated);
+  }
+
+  Result<Customer> deleteCustomer(String customerId) {
+    final index = _customers.indexWhere((c) => c.id == customerId && !c.isDeleted);
+    if (index == -1) {
+      return const Err(
+        AppFailure(
+          type: FailureType.notFound,
+          messageKey: 'noCustomersTitle',
+        ),
+      );
+    }
+    if (activeLoansCountForCustomer(customerId) > 0) {
+      return const Err(
+        AppFailure(
+          type: FailureType.activeLoan,
+          messageKey: 'activeLoanDeleteBlocked',
+        ),
+      );
+    }
+    final now = DateTime.now().toUtc();
+    final deleted = _customers[index].copyWith(
+      deletedAt: now,
+      updatedAt: now,
+    );
+    _customers[index] = deleted;
+    return Success(deleted);
+  }
+
+  Result<Loan> createLoan({
+    required String customerId,
+    required int principalPaise,
+    required double monthlyRatePercent,
+    required int tenureMonths,
+    required LoanType type,
+    required DateTime startDate,
+    DateTime? createdAt,
+    void Function()? beforeCommitHook,
+  }) {
+    if (principalPaise <= 0) {
+      return const Err(
+        AppFailure(
+          type: FailureType.validation,
+          messageKey: 'invalidPrincipalError',
+        ),
+      );
+    }
+    if (monthlyRatePercent < 0 || monthlyRatePercent > 100) {
+      return const Err(
+        AppFailure(
+          type: FailureType.validation,
+          messageKey: 'invalidRateError',
+        ),
+      );
+    }
+    if (tenureMonths < 1 || tenureMonths > 600) {
+      return const Err(
+        AppFailure(
+          type: FailureType.validation,
+          messageKey: 'invalidTenureError',
+        ),
+      );
+    }
+
+    try {
+      return _runAtomic<Result<Loan>>(() {
+        final customer = findCustomerById(customerId);
+        if (customer == null) {
+          return const Err(
+            AppFailure(
+              type: FailureType.notFound,
+              messageKey: 'selectCustomerError',
+            ),
+          );
+        }
+
+        final utcStart = LoanDateUtils.toUtcMidnight(startDate);
+        final calc = EmiCalculator.calculate(
+          principalPaise: principalPaise,
+          monthlyRatePercent: monthlyRatePercent,
+          tenureMonths: tenureMonths,
+          loanType: type,
+          startDate: utcStart,
+        );
+
+        final loanId = _nextId('LN');
+        final now = createdAt ?? DateTime.now().toUtc();
+
+        final loan = Loan(
+          id: loanId,
+          customerId: customerId,
+          principalPaise: principalPaise,
+          monthlyRatePercent: monthlyRatePercent,
+          tenureMonths: tenureMonths,
+          type: type,
+          startDate: utcStart,
+          status: LoanStatus.active,
+          totalPayablePaise: calc.totalPayablePaise,
+          totalInterestPaise: calc.totalInterestPaise,
+          monthlyEmiPaise: calc.monthlyEmiPaise,
+          createdAt: now,
+        );
+
+        final emiItems = calc.rows
+            .map(
+              (r) => EmiScheduleItem(
+                id: _nextId('EMI'),
+                loanId: loanId,
+                installmentNo: r.installmentNo,
+                dueDate: r.dueDate,
+                emiPaise: r.emiPaise,
+                principalPartPaise: r.principalPartPaise,
+                interestPartPaise: r.interestPartPaise,
+                remainingBalancePaise: r.remainingBalancePaise,
+                status: EmiStatus.pending,
+              ),
+            )
+            .toList();
+
+        final prevBalance = currentCustomerLedgerBalance(customerId);
+        final ledgerEntry = LedgerEntry(
+          id: _nextId('LDG'),
+          customerId: customerId,
+          loanId: loanId,
+          kind: LedgerKind.disbursement,
+          debitPaise: calc.totalPayablePaise,
+          creditPaise: 0,
+          balanceAfterPaise: prevBalance + calc.totalPayablePaise,
+          createdAt: now,
+        );
+
+        _loans.add(loan);
+        _emisByLoan[loanId] = emiItems;
+        _ledger.add(ledgerEntry);
+
+        if (beforeCommitHook != null) {
+          beforeCommitHook();
+        }
+
+        return Success(loan);
+      });
+    } catch (e) {
+      return Err(
+        AppFailure(
+          type: FailureType.database,
+          messageKey: 'database',
+          detail: e.toString(),
+        ),
+      );
+    }
+  }
+
+  Result<LoanPaymentOutcome> markEmiPaid({
+    required String loanId,
+    required String emiId,
+    required DateTime paidDate,
+    String languageCode = 'en',
+    void Function()? beforeCommitHook,
+  }) {
+    late Result<LoanPaymentOutcome> txResult;
+    try {
+      txResult = _runAtomic<Result<LoanPaymentOutcome>>(() {
+        final loanIndex = _loans.indexWhere((l) => l.id == loanId);
+        if (loanIndex == -1) {
+          return const Err(
+            AppFailure(
+              type: FailureType.notFound,
+              messageKey: 'noLoansTitle',
+            ),
+          );
+        }
+        final schedule = _emisByLoan[loanId];
+        if (schedule == null) {
+          return const Err(
+            AppFailure(
+              type: FailureType.notFound,
+              messageKey: 'noLoansTitle',
+            ),
+          );
+        }
+        final emiIndex = schedule.indexWhere((e) => e.id == emiId);
+        if (emiIndex == -1) {
+          return const Err(
+            AppFailure(
+              type: FailureType.notFound,
+              messageKey: 'noLoansTitle',
+            ),
+          );
+        }
+        final target = schedule[emiIndex];
+        if (target.isPaid) {
+          return const Err(
+            AppFailure(
+              type: FailureType.alreadyPaid,
+              messageKey: 'statusPaid',
+            ),
+          );
+        }
+
+        // Enforce strict in-order rule.
+        final hasEarlierPending = schedule.any(
+          (item) =>
+              item.installmentNo < target.installmentNo && !item.isPaid,
+        );
+        if (hasEarlierPending) {
+          return const Err(
+            AppFailure(
+              type: FailureType.outOfOrderEmi,
+              messageKey: 'outOfOrderEmiError',
+            ),
+          );
+        }
+
+        final utcPaid = LoanDateUtils.toUtcMidnight(paidDate);
+        final updatedItem = target.copyWith(
+          status: EmiStatus.paid,
+          paidDate: utcPaid,
+        );
+        schedule[emiIndex] = updatedItem;
+
+        final loan = _loans[loanIndex];
+        final prevBalance = currentCustomerLedgerBalance(loan.customerId);
+        final nextBalance =
+            (prevBalance - updatedItem.emiPaise).clamp(0, 1 << 62);
+        final ledgerEntry = LedgerEntry(
+          id: _nextId('LDG'),
+          customerId: loan.customerId,
+          loanId: loanId,
+          kind: LedgerKind.payment,
+          debitPaise: 0,
+          creditPaise: updatedItem.emiPaise,
+          balanceAfterPaise: nextBalance,
+          createdAt: DateTime.now().toUtc(),
+        );
+        _ledger.add(ledgerEntry);
+
+        final allPaid = schedule.every((e) => e.isPaid);
+        final updatedLoan = allPaid
+            ? loan.copyWith(status: LoanStatus.completed)
+            : loan;
+        _loans[loanIndex] = updatedLoan;
+
+        if (beforeCommitHook != null) {
+          beforeCommitHook();
+        }
+
+        return Success(
+          LoanPaymentOutcome(
+            loan: updatedLoan,
+            paidInstallments: [updatedItem],
+            loanJustCompleted: allPaid && loan.status == LoanStatus.active,
+            createdLedgerEntries: [ledgerEntry],
+          ),
+        );
+      });
+    } catch (e) {
+      return Err(
+        AppFailure(
+          type: FailureType.database,
+          messageKey: 'database',
+          detail: e.toString(),
+        ),
+      );
+    }
+
+    if (txResult is Success<LoanPaymentOutcome>) {
+      final outcome = txResult.data;
+      final paidItem = outcome.paidInstallments.first;
+      final emiDocResult = generateDocumentForEmi(
+        loanId: outcome.loan.id,
+        emiId: paidItem.id,
+        languageCode: languageCode,
+      );
+
+      LoanDocument? completeDoc;
+      AppFailure? failure = emiDocResult.failureOrNull;
+      if (outcome.loanJustCompleted) {
+        final completeResult = generateDocumentForLoan(
+          loanId: outcome.loan.id,
+          languageCode: languageCode,
+        );
+        completeDoc = completeResult.dataOrNull;
+        failure = completeResult.failureOrNull ?? failure;
+      }
+
+      return Success(
+        LoanPaymentOutcome(
+          loan: outcome.loan,
+          paidInstallments: outcome.paidInstallments,
+          loanJustCompleted: outcome.loanJustCompleted,
+          generatedDocument: completeDoc ?? emiDocResult.dataOrNull,
+          emiReceiptDocument: emiDocResult.dataOrNull,
+          pdfFailure: failure,
+          createdLedgerEntries: outcome.createdLedgerEntries,
+        ),
+      );
+    }
+    return txResult;
+  }
+
+  Result<LoanPaymentOutcome> payAllPendingEmis({
+    required String loanId,
+    required DateTime paidDate,
+    String languageCode = 'en',
+    void Function()? beforeCommitHook,
+    bool simulatePdfFailure = false,
+  }) {
+    late Result<LoanPaymentOutcome> txResult;
+    try {
+      txResult = _runAtomic<Result<LoanPaymentOutcome>>(() {
+        final loanIndex = _loans.indexWhere((l) => l.id == loanId);
+        if (loanIndex == -1) {
+          return const Err(
+            AppFailure(
+              type: FailureType.notFound,
+              messageKey: 'noLoansTitle',
+            ),
+          );
+        }
+        final schedule = _emisByLoan[loanId];
+        if (schedule == null) {
+          return const Err(
+            AppFailure(
+              type: FailureType.notFound,
+              messageKey: 'noLoansTitle',
+            ),
+          );
+        }
+        final loan = _loans[loanIndex];
+        final utcPaid = LoanDateUtils.toUtcMidnight(paidDate);
+        final paidList = <EmiScheduleItem>[];
+
+        final createdLedger = <LedgerEntry>[];
+        int runningBalance = currentCustomerLedgerBalance(loan.customerId);
+        for (int i = 0; i < schedule.length; i++) {
+          final item = schedule[i];
+          if (!item.isPaid) {
+            final updated = item.copyWith(
+              status: EmiStatus.paid,
+              paidDate: utcPaid,
+            );
+            schedule[i] = updated;
+            paidList.add(updated);
+            runningBalance =
+                (runningBalance - updated.emiPaise).clamp(0, 1 << 62);
+            final entry = LedgerEntry(
+              id: _nextId('LDG'),
+              customerId: loan.customerId,
+              loanId: loanId,
+              kind: LedgerKind.payment,
+              debitPaise: 0,
+              creditPaise: updated.emiPaise,
+              balanceAfterPaise: runningBalance,
+              createdAt: DateTime.now().toUtc(),
+            );
+            _ledger.add(entry);
+            createdLedger.add(entry);
+          }
+        }
+
+        final completedLoan = loan.copyWith(status: LoanStatus.completed);
+        _loans[loanIndex] = completedLoan;
+
+        if (beforeCommitHook != null) {
+          beforeCommitHook();
+        }
+
+        return Success(
+          LoanPaymentOutcome(
+            loan: completedLoan,
+            paidInstallments: paidList,
+            loanJustCompleted: true,
+            createdLedgerEntries: createdLedger,
+          ),
+        );
+      });
+    } catch (e) {
+      return Err(
+        AppFailure(
+          type: FailureType.database,
+          messageKey: 'database',
+          detail: e.toString(),
+        ),
+      );
+    }
+
+    if (txResult is Err<LoanPaymentOutcome>) {
+      return txResult;
+    }
+
+    final outcome = (txResult as Success<LoanPaymentOutcome>).data;
+    final docResult = generateDocumentForLoan(
+      loanId: loanId,
+      languageCode: languageCode,
+      simulateFailure: simulatePdfFailure,
+    );
+
+    return Success(
+      LoanPaymentOutcome(
+        loan: outcome.loan,
+        paidInstallments: outcome.paidInstallments,
+        loanJustCompleted: true,
+        generatedDocument: docResult.dataOrNull,
+        pdfFailure: docResult.failureOrNull,
+        createdLedgerEntries: outcome.createdLedgerEntries,
+      ),
+    );
+  }
+
+  Result<LoanDocument> generateDocumentForLoan({
+    required String loanId,
+    String languageCode = 'en',
+    DateTime? generatedAt,
+    bool simulateFailure = false,
+  }) {
+    if (simulateFailure) {
+      return const Err(
+        AppFailure(
+          type: FailureType.pdf,
+          messageKey: 'pdf',
+          detail: 'Simulated HTML-to-PDF conversion failure.',
+        ),
+      );
+    }
+    final loan = findLoanById(loanId);
+    if (loan == null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.notFound,
+          messageKey: 'noLoansTitle',
+        ),
+      );
+    }
+    final customer = findCustomerAnyById(loan.customerId);
+    if (customer == null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.notFound,
+          messageKey: 'noCustomersTitle',
+        ),
+      );
+    }
+
+    final schedule = emisForLoan(loanId);
+    final localizedStrings =
+        LoanAgreementPdfService.stringsForLanguage(languageCode);
+    final statusText = loan.status == LoanStatus.completed
+        ? localizedStrings.paid
+        : localizedStrings.pending;
+
+    final snapshot = LoanDocumentSnapshot(
+      lenderName: _profile.name,
+      lenderMobile: _profile.mobile,
+      lenderEmail: _profile.email,
+      borrowerName: customer.name,
+      borrowerMobile: customer.mobile,
+      borrowerEmail: '',
+      borrowerLocation: customer.location,
+      loanId: loan.id,
+      principalPaise: loan.principalPaise,
+      monthlyRatePercent: loan.monthlyRatePercent,
+      tenureMonths: loan.tenureMonths,
+      loanType: loan.type,
+      startDate: loan.startDate,
+      monthlyEmiPaise: loan.monthlyEmiPaise,
+      totalInterestPaise: loan.totalInterestPaise,
+      totalPayablePaise: loan.totalPayablePaise,
+      statusText: statusText,
+      schedule: List<EmiScheduleItem>.from(schedule),
+    );
+
+    final now = generatedAt ?? DateTime.now().toUtc();
+    final docId = _nextId('DOC');
+    final html = LoanAgreementPdfService.buildDocumentHtml(
+      documentId: docId,
+      snapshot: snapshot,
+      languageCode: languageCode,
+      generatedAt: now,
+    );
+    final pageCount =
+        LoanAgreementPdfService.paginateInstallments(snapshot.schedule).length;
+
+    final doc = LoanDocument(
+      id: docId,
+      loanId: loan.id,
+      customerMobile: customer.mobile,
+      languageCode: languageCode,
+      title: '${localizedStrings.headline} - ${customer.name} (${loan.id})',
+      snapshot: snapshot,
+      htmlContent: html,
+      pageCount: pageCount,
+      renderPath: 'html_a4',
+      createdAt: now,
+      updatedAt: now,
+    );
+
+    // Replace existing complete loan document if one already exists for this loan.
+    final existingIdx = _documents.indexWhere(
+      (d) => d.loanId == loan.id && d.emiInstallmentNo == null,
+    );
+    if (existingIdx != -1) {
+      final replaced = doc.copyWith(
+        id: _documents[existingIdx].id,
+        createdAt: _documents[existingIdx].createdAt,
+      );
+      _documents[existingIdx] = replaced;
+      return Success(replaced);
+    }
+
+    _documents.add(doc);
+    return Success(doc);
+  }
+
+  LoanDocument? findDocumentForLoan(String loanId) {
+    for (final doc in _documents) {
+      if (doc.loanId == loanId && doc.emiInstallmentNo == null) {
+        return doc;
+      }
+    }
+    return null;
+  }
+
+  LoanDocument? findDocumentForEmi(String loanId, int installmentNo) {
+    for (final doc in _documents) {
+      if (doc.loanId == loanId && doc.emiInstallmentNo == installmentNo) {
+        return doc;
+      }
+    }
+    return null;
+  }
+
+  Result<LoanDocument> generateDocumentForEmi({
+    required String loanId,
+    required String emiId,
+    String languageCode = 'en',
+    DateTime? generatedAt,
+    bool simulateFailure = false,
+  }) {
+    if (simulateFailure) {
+      return const Err(
+        AppFailure(
+          type: FailureType.pdf,
+          messageKey: 'pdf',
+          detail: 'Simulated HTML-to-PDF conversion failure.',
+        ),
+      );
+    }
+    final loan = findLoanById(loanId);
+    if (loan == null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.notFound,
+          messageKey: 'noLoansTitle',
+        ),
+      );
+    }
+    final customer = findCustomerAnyById(loan.customerId);
+    if (customer == null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.notFound,
+          messageKey: 'noCustomersTitle',
+        ),
+      );
+    }
+
+    final schedule = emisForLoan(loanId);
+    EmiScheduleItem? targetEmi;
+    for (final item in schedule) {
+      if (item.id == emiId) {
+        targetEmi = item;
+        break;
+      }
+    }
+    if (targetEmi == null) {
+      return const Err(
+        AppFailure(
+          type: FailureType.notFound,
+          messageKey: 'noLoansTitle',
+        ),
+      );
+    }
+
+    final includedSchedule = schedule
+        .where((item) => item.installmentNo <= targetEmi!.installmentNo)
+        .toList()
+      ..sort((a, b) => a.installmentNo.compareTo(b.installmentNo));
+
+    final localizedStrings =
+        LoanAgreementPdfService.stringsForLanguage(languageCode);
+    final statusText = targetEmi.isPaid
+        ? '${localizedStrings.paid} · EMI #${targetEmi.installmentNo}'
+        : '${localizedStrings.pending} · EMI #${targetEmi.installmentNo}';
+
+    final snapshot = LoanDocumentSnapshot(
+      lenderName: _profile.name,
+      lenderMobile: _profile.mobile,
+      lenderEmail: _profile.email,
+      borrowerName: customer.name,
+      borrowerMobile: customer.mobile,
+      borrowerEmail: '',
+      borrowerLocation: customer.location,
+      loanId: loan.id,
+      principalPaise: loan.principalPaise,
+      monthlyRatePercent: loan.monthlyRatePercent,
+      tenureMonths: loan.tenureMonths,
+      loanType: loan.type,
+      startDate: loan.startDate,
+      monthlyEmiPaise: loan.monthlyEmiPaise,
+      totalInterestPaise: loan.totalInterestPaise,
+      totalPayablePaise: loan.totalPayablePaise,
+      statusText: statusText,
+      schedule: includedSchedule,
+    );
+
+    final now = generatedAt ?? DateTime.now().toUtc();
+    final docId = _nextId('DOC');
+    final html = LoanAgreementPdfService.buildDocumentHtml(
+      documentId: docId,
+      snapshot: snapshot,
+      languageCode: languageCode,
+      generatedAt: now,
+      emiInstallmentNo: targetEmi.installmentNo,
+    );
+    final pageCount =
+        LoanAgreementPdfService.paginateInstallments(snapshot.schedule).length;
+
+    final doc = LoanDocument(
+      id: docId,
+      loanId: loan.id,
+      customerMobile: customer.mobile,
+      languageCode: languageCode,
+      title:
+          '${localizedStrings.headline} - EMI #${targetEmi.installmentNo} (${customer.name} · ${loan.id})',
+      snapshot: snapshot,
+      htmlContent: html,
+      pageCount: pageCount,
+      renderPath: 'html_a4',
+      createdAt: now,
+      updatedAt: now,
+      emiInstallmentNo: targetEmi.installmentNo,
+    );
+
+    final existingIdx = _documents.indexWhere(
+      (d) =>
+          d.loanId == loan.id &&
+          d.emiInstallmentNo == targetEmi!.installmentNo,
+    );
+    if (existingIdx != -1) {
+      final replaced = doc.copyWith(
+        id: _documents[existingIdx].id,
+        createdAt: _documents[existingIdx].createdAt,
+      );
+      _documents[existingIdx] = replaced;
+      return Success(replaced);
+    }
+
+    _documents.add(doc);
+    return Success(doc);
+  }
+
+  Result<LoanDocument> regenerateDocumentSnapshot({
+    required String documentId,
+    required LoanDocumentSnapshot updatedSnapshot,
+    required String languageCode,
+    DateTime? updatedAt,
+  }) {
+    final index = _documents.indexWhere((d) => d.id == documentId);
+    if (index == -1) {
+      return const Err(
+        AppFailure(
+          type: FailureType.notFound,
+          messageKey: 'noDocumentsTitle',
+        ),
+      );
+    }
+
+    final existing = _documents[index];
+    final localizedStrings =
+        LoanAgreementPdfService.stringsForLanguage(languageCode);
+    final now = updatedAt ?? DateTime.now().toUtc();
+    final html = LoanAgreementPdfService.buildDocumentHtml(
+      documentId: existing.id,
+      snapshot: updatedSnapshot,
+      languageCode: languageCode,
+      generatedAt: now,
+      emiInstallmentNo: existing.emiInstallmentNo,
+    );
+    final pageCount = LoanAgreementPdfService.paginateInstallments(
+      updatedSnapshot.schedule,
+    ).length;
+
+    final regeneratedTitle = existing.emiInstallmentNo == null
+        ? '${localizedStrings.headline} - ${updatedSnapshot.borrowerName} (${updatedSnapshot.loanId})'
+        : '${localizedStrings.headline} - EMI #${existing.emiInstallmentNo} (${updatedSnapshot.borrowerName} · ${updatedSnapshot.loanId})';
+
+    final regenerated = existing.copyWith(
+      customerMobile: updatedSnapshot.borrowerMobile,
+      languageCode: languageCode,
+      title: regeneratedTitle,
+      snapshot: updatedSnapshot,
+      htmlContent: html,
+      pageCount: pageCount,
+      renderPath: 'html_a4',
+      updatedAt: now,
+    );
+
+    _documents[index] = regenerated;
+    return Success(regenerated);
+  }
+
+  Result<void> deleteDocument(String documentId) {
+    final index = _documents.indexWhere((d) => d.id == documentId);
+    if (index == -1) {
+      return const Err(
+        AppFailure(
+          type: FailureType.notFound,
+          messageKey: 'noDocumentsTitle',
+        ),
+      );
+    }
+    _documents.removeAt(index);
+    return const Success(null);
+  }
+
+  DashboardSummaryData computeDashboardSummary([DateTime? referenceNow]) {
+    final now = LoanDateUtils.toUtcMidnight(referenceNow ?? DateTime.now().toUtc());
+
+    int totalLentPaise = 0;
+    int activeLoansCount = 0;
+    for (final loan in _loans) {
+      totalLentPaise += loan.principalPaise;
+      if (loan.status == LoanStatus.active) {
+        activeLoansCount++;
+      }
+    }
+
+    int emisDueThisMonth = 0;
+    int collectedThisMonthPaise = 0;
+    int pendingThisMonthPaise = 0;
+    final overdueItems = <OverdueEmiItem>[];
+
+    for (final loan in _loans) {
+      final customer = findCustomerAnyById(loan.customerId);
+      final schedule = _emisByLoan[loan.id] ?? const <EmiScheduleItem>[];
+      for (final emi in schedule) {
+        if (LoanDateUtils.isSameUtcMonth(emi.dueDate, now)) {
+          if (emi.isPaid) {
+            collectedThisMonthPaise += emi.emiPaise;
+          } else {
+            emisDueThisMonth++;
+            pendingThisMonthPaise += emi.emiPaise;
+          }
+        } else if (emi.isPaid &&
+            emi.paidDate != null &&
+            LoanDateUtils.isSameUtcMonth(emi.paidDate!, now)) {
+          collectedThisMonthPaise += emi.emiPaise;
+        }
+
+        if (emi.isOverdueAt(now)) {
+          overdueItems.add(
+            OverdueEmiItem(
+              id: emi.id,
+              loanId: loan.id,
+              customerName: customer?.name ?? loan.customerId,
+              mobile: customer?.mobile ?? '',
+              emiAmount: emi.emiPaise / 100.0,
+              dueDate: LoanDateUtils.formatShortDate(emi.dueDate),
+            ),
+          );
+        }
+      }
+    }
+
+    final recentLoans = loans.take(5).map((loan) {
+      final customer = findCustomerAnyById(loan.customerId);
+      final schedule = _emisByLoan[loan.id] ?? const <EmiScheduleItem>[];
+      final nextPending = schedule.where((e) => !e.isPaid).toList();
+      final nextDate = nextPending.isNotEmpty
+          ? nextPending.first.dueDate
+          : (schedule.isNotEmpty ? schedule.last.dueDate : loan.startDate);
+      return LoanItem(
+        id: loan.id,
+        customerId: loan.customerId,
+        customerName: customer?.name ?? loan.customerId,
+        mobile: customer?.mobile ?? '',
+        principal: loan.principalPaise / 100.0,
+        status: loan.status,
+        nextEmiDate: LoanDateUtils.formatShortDate(nextDate),
+      );
+    }).toList();
+
+    final collectedRatio = (collectedThisMonthPaise + pendingThisMonthPaise) > 0
+        ? ((collectedThisMonthPaise * 100) /
+                (collectedThisMonthPaise + pendingThisMonthPaise))
+            .round()
+        : 0;
+
+    return DashboardSummaryData(
+      totalLent: totalLentPaise / 100.0,
+      monthlyGrowthPercent: collectedRatio,
+      activeLoansCount: activeLoansCount,
+      customersCount: activeCustomers.length,
+      emisDueThisMonth: emisDueThisMonth,
+      collectedThisMonth: collectedThisMonthPaise / 100.0,
+      pendingThisMonth: pendingThisMonthPaise / 100.0,
+      recentLoans: recentLoans,
+      overdueEmis: overdueItems,
+    );
+  }
+
+  String exportBackupJson() {
+    final payload = {
+      'format': 'LMBK_JSON',
+      'version': 1,
+      'exportedAt': DateTime.now().toUtc().toIso8601String(),
+      'profile': _profile.toJson(),
+      'customers': _customers.map((c) => c.toJson()).toList(),
+      'loans': _loans.map((l) => l.toJson()).toList(),
+      'emis': {
+        for (final entry in _emisByLoan.entries)
+          entry.key: entry.value.map((e) => e.toJson()).toList(),
+      },
+      'ledger': _ledger.map((e) => e.toJson()).toList(),
+      'documents': _documents.map((d) => d.toJson()).toList(),
+    };
+    return const JsonEncoder.withIndent('  ').convert(payload);
+  }
+
+  Result<void> restoreFromBackupJson(String rawJson) {
+    try {
+      final decoded = jsonDecode(rawJson);
+      if (decoded is! Map<String, dynamic> ||
+          decoded['format'] != 'LMBK_JSON' ||
+          decoded['customers'] is! List ||
+          decoded['loans'] is! List ||
+          decoded['emis'] is! Map) {
+        return const Err(
+          AppFailure(
+            type: FailureType.validation,
+            messageKey: 'restoreInvalidError',
+          ),
+        );
+      }
+
+      _runAtomic(() {
+        if (decoded['profile'] is Map<String, dynamic>) {
+          _profile =
+              LenderProfile.fromJson(decoded['profile'] as Map<String, dynamic>);
+        }
+        _customers
+          ..clear()
+          ..addAll(
+            (decoded['customers'] as List<dynamic>).map(
+              (c) => Customer.fromJson(c as Map<String, dynamic>),
+            ),
+          );
+        _loans
+          ..clear()
+          ..addAll(
+            (decoded['loans'] as List<dynamic>).map(
+              (l) => Loan.fromJson(l as Map<String, dynamic>),
+            ),
+          );
+        _emisByLoan.clear();
+        final emisMap = decoded['emis'] as Map<String, dynamic>;
+        for (final entry in emisMap.entries) {
+          _emisByLoan[entry.key] = (entry.value as List<dynamic>)
+              .map((e) => EmiScheduleItem.fromJson(e as Map<String, dynamic>))
+              .toList();
+        }
+        _ledger
+          ..clear()
+          ..addAll(
+            ((decoded['ledger'] as List<dynamic>?) ?? const []).map(
+              (e) => LedgerEntry.fromJson(e as Map<String, dynamic>),
+            ),
+          );
+        _documents
+          ..clear()
+          ..addAll(
+            ((decoded['documents'] as List<dynamic>?) ?? const []).map(
+              (d) => LoanDocument.fromJson(d as Map<String, dynamic>),
+            ),
+          );
+      });
+      return const Success(null);
+    } catch (_) {
+      return const Err(
+        AppFailure(
+          type: FailureType.validation,
+          messageKey: 'restoreInvalidError',
+        ),
+      );
+    }
+  }
+
+  String localizedFailureMessage(
+    AppFailure failure, {
+    required String Function(String key) resolveKey,
+  }) {
+    return resolveKey(failure.messageKey);
+  }
+
+  String formatMoneyPaise(int paise) => IndianCurrencyFormatter.formatPaise(paise);
+}
+
+===== .\lib\data\repositories\settings_repository.dart =====
+import 'package:loan_management_app/core/constants/app_constants.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+abstract class SettingsRepository {
+  ThemeMode loadThemeMode();
+  Future<void> saveThemeMode(ThemeMode mode);
+
+  /// Returns `null` when set to System default.
+  Locale? loadLocale();
+  Future<void> saveLocale(Locale? locale);
+
+  bool hasSeenOnboarding();
+  Future<void> saveOnboardingSeen(bool seen);
+}
+
+class SharedPreferencesSettingsRepository implements SettingsRepository {
+  const SharedPreferencesSettingsRepository(this._prefs);
+
+  final SharedPreferences _prefs;
+
+  @override
+  ThemeMode loadThemeMode() {
+    final raw = _prefs.getString(AppConstants.prefsThemeModeKey);
+    return switch (raw) {
+      'dark' => ThemeMode.dark,
+      'system' => ThemeMode.system,
+      _ => ThemeMode.light,
+    };
+  }
+
+  @override
+  Future<void> saveThemeMode(ThemeMode mode) async {
+    await _prefs.setString(AppConstants.prefsThemeModeKey, mode.name);
+  }
+
+  @override
+  Locale? loadLocale() {
+    final code = _prefs.getString(AppConstants.prefsLocaleCodeKey);
+    if (code == null || code.trim().isEmpty || code == 'system') {
+      return null;
+    }
+    return Locale(code);
+  }
+
+  @override
+  Future<void> saveLocale(Locale? locale) async {
+    if (locale == null) {
+      await _prefs.remove(AppConstants.prefsLocaleCodeKey);
+    } else {
+      await _prefs.setString(
+        AppConstants.prefsLocaleCodeKey,
+        locale.languageCode,
+      );
+    }
+  }
+
+  @override
+  bool hasSeenOnboarding() {
+    return _prefs.getBool(AppConstants.prefsOnboardingSeenKey) ?? false;
+  }
+
+  @override
+  Future<void> saveOnboardingSeen(bool seen) async {
+    await _prefs.setBool(AppConstants.prefsOnboardingSeenKey, seen);
+  }
+}
+
+class InMemorySettingsRepository implements SettingsRepository {
+  InMemorySettingsRepository({
+    ThemeMode initialThemeMode = ThemeMode.light,
+    Locale? initialLocale,
+    bool initialOnboardingSeen = false,
+  })  : _themeMode = initialThemeMode,
+        _locale = initialLocale,
+        _onboardingSeen = initialOnboardingSeen;
+
+  ThemeMode _themeMode;
+  Locale? _locale;
+  bool _onboardingSeen;
+
+  @override
+  ThemeMode loadThemeMode() => _themeMode;
+
+  @override
+  Future<void> saveThemeMode(ThemeMode mode) async {
+    _themeMode = mode;
+  }
+
+  @override
+  Locale? loadLocale() => _locale;
+
+  @override
+  Future<void> saveLocale(Locale? locale) async {
+    _locale = locale;
+  }
+
+  @override
+  bool hasSeenOnboarding() => _onboardingSeen;
+
+  @override
+  Future<void> saveOnboardingSeen(bool seen) async {
+    _onboardingSeen = seen;
+  }
+}
+
+===== .\lib\data\repositories\user_repository.dart =====
+import 'package:loan_management_app/core/error/exception_handler.dart';
+import 'package:loan_management_app/core/error/failures.dart';
+import 'package:loan_management_app/data/dao/user_dao.dart';
+import 'package:loan_management_app/data/models/user_db_model.dart';
+import 'package:loan_management_app/domain/entities/lender_profile.dart';
+
+abstract class UserRepository {
+  Future<Result<LenderProfile?>> getProfile();
+  Future<Result<LenderProfile>> saveProfile(LenderProfile profile);
+  Future<Result<void>> clearProfile();
+}
+
+class SqliteUserRepository implements UserRepository {
+  const SqliteUserRepository(this._userDao);
+
+  final UserDao _userDao;
+
+  @override
+  Future<Result<LenderProfile?>> getProfile() {
+    return ExceptionHandler.guard(() async {
+      final row = await _userDao.getUser();
+      return row?.toEntity();
+    });
+  }
+
+  @override
+  Future<Result<LenderProfile>> saveProfile(LenderProfile profile) {
+    return ExceptionHandler.guard(() async {
+      final now = DateTime.now().toUtc();
+      final model = UserDbModel.fromEntity(
+        profile.copyWith(
+          createdAt: profile.createdAt ?? now,
+          updatedAt: now,
+        ),
+      );
+      final saved = await _userDao.upsertUser(model);
+      return saved.toEntity(avatarIndex: profile.avatarIndex);
+    });
+  }
+
+  @override
+  Future<Result<void>> clearProfile() {
+    return ExceptionHandler.guard(() async {
+      await _userDao.clearUsers();
+    });
+  }
+}
+
+class InMemoryUserRepository implements UserRepository {
+  InMemoryUserRepository({LenderProfile? initialProfile})
+      : _profile = initialProfile;
+
+  LenderProfile? _profile;
+
+  @override
+  Future<Result<LenderProfile?>> getProfile() async {
+    return Success<LenderProfile?>(_profile);
+  }
+
+  @override
+  Future<Result<LenderProfile>> saveProfile(LenderProfile profile) async {
+    final now = DateTime.now().toUtc();
+    _profile = profile.copyWith(
+      id: _profile?.id ?? 1,
+      createdAt: _profile?.createdAt ?? profile.createdAt ?? now,
+      updatedAt: now,
+    );
+    return Success<LenderProfile>(_profile!);
+  }
+
+  @override
+  Future<Result<void>> clearProfile() async {
+    _profile = null;
+    return const Success<void>(null);
+  }
+}
+
+===== .\lib\presentation\screens\backup\backup_restore_screen.dart =====
+import 'package:flutter/services.dart';
+import 'package:loan_management_app/core/error/failures.dart';
+import 'package:loan_management_app/core/theme/app_theme.dart';
+import 'package:loan_management_app/l10n/app_localizations.dart';
+import 'package:loan_management_app/l10n/l10n_failure_resolver.dart';
+import 'package:loan_management_app/presentation/widgets/common/fintech_ui.dart';
+import 'package:loan_management_app/state/app_state.dart';
+import 'package:material_ui/material_ui.dart';
+
+class BackupRestoreScreen extends StatefulWidget {
+  const BackupRestoreScreen({
+    super.key,
+    required this.appState,
+  });
+
+  final AppState appState;
+
+  @override
+  State<BackupRestoreScreen> createState() => _BackupRestoreScreenState();
+}
+
+class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
+  final TextEditingController _jsonController = TextEditingController();
+  String? _errorText;
+
+  @override
+  void dispose() {
+    _jsonController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _exportBackup() async {
+    final l10n = AppLocalizations.of(context);
+    final json = widget.appState.store.exportBackupJson();
+    _jsonController.text = json;
+    await Clipboard.setData(ClipboardData(text: json));
+    if (!mounted) return;
+    setState(() => _errorText = null);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text(l10n.backupGeneratedMessage),
+        ),
+      );
+  }
+
+  void _restoreBackup() {
+    final l10n = AppLocalizations.of(context);
+    final res = widget.appState.restoreBackupJson(_jsonController.text.trim());
+    switch (res) {
+      case Err<void>(:final failure):
+        setState(() => _errorText = resolveFailureMessage(l10n, failure));
+      case Success<void>():
+        setState(() => _errorText = null);
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              behavior: SnackBarBehavior.floating,
+              content: Text(l10n.restoreSuccessMessage),
+            ),
+          );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.lwColors;
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+
+    return Scaffold(
+      backgroundColor: colors.background,
+      appBar: AppBar(
+        title: Text(l10n.backupTitle),
+      ),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+          children: [
+            FintechHeroBanner(
+              child: Row(
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.18),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Icon(
+                      Icons.shield_outlined,
+                      color: Colors.white,
+                      size: 26,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      l10n.backupSubtitle,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: Colors.white.withValues(alpha: 0.92),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            FintechSurfaceCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  FintechSectionHeader(
+                    title: l10n.drawerBackupRestore,
+                    icon: Icons.backup_outlined,
+                  ),
+                  const SizedBox(height: 14),
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: colors.primary.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(AppRadius.field),
+                      border: Border.all(
+                        color: colors.primary.withValues(alpha: 0.22),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.cloud_done_outlined, color: colors.primary),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            l10n.driveComingSoonNote,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: colors.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton.icon(
+                    key: const ValueKey('export_backup_button'),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(50),
+                      backgroundColor: colors.primary,
+                    ),
+                    onPressed: _exportBackup,
+                    icon: const Icon(Icons.download_rounded),
+                    label: Text(l10n.exportBackupButton),
+                  ),
+                  const SizedBox(height: 16),
+                  TextField(
+                    key: const ValueKey('backup_json_field'),
+                    controller: _jsonController,
+                    maxLines: 6,
+                    decoration: InputDecoration(
+                      hintText: l10n.pasteBackupHint,
+                    ),
+                  ),
+                  if (_errorText != null) ...[
+                    const SizedBox(height: 10),
+                    FintechErrorBanner(message: _errorText!),
+                  ],
+                  const SizedBox(height: 14),
+                  OutlinedButton.icon(
+                    key: const ValueKey('restore_backup_button'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(50),
+                    ),
+                    onPressed: _restoreBackup,
+                    icon: const Icon(Icons.restore_rounded),
+                    label: Text(l10n.restoreBackupButton),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+===== .\lib\state\app_state.dart =====
+import 'package:material_ui/material_ui.dart';
+import 'package:loan_management_app/core/error/failures.dart';
+import 'package:loan_management_app/data/repositories/loanwise_store.dart';
+import 'package:loan_management_app/domain/models/loan_models.dart';
+import 'package:loan_management_app/services/loan_agreement_pdf_service.dart';
+
+class AppState extends ChangeNotifier {
+  AppState({
+    ThemeMode initialThemeMode = ThemeMode.light,
+    Locale? initialLocale = const Locale('en'),
+    LenderProfile? initialProfile,
+    bool initialSignedIn = false,
+    bool initialHasSeenOnboarding = false,
+    DashboardSummaryData? initialDashboardData,
+    LoanWiseStore? store,
+  })  : _themeMode = initialThemeMode,
+        _localeOverride = initialLocale,
+        _hasSeenOnboarding = initialHasSeenOnboarding,
+        _dashboardOverride = initialDashboardData,
+        _store = store ??
+            LoanWiseStore.empty(
+              profile: initialProfile,
+              isSignedIn: initialSignedIn,
+            );
+
+  final LoanWiseStore _store;
+  ThemeMode _themeMode;
+  Locale? _localeOverride;
+  bool _hasSeenOnboarding;
+  int _selectedTabIndex = 0;
+  DashboardSummaryData? _dashboardOverride;
+  Future<void> _persistenceChain = Future<void>.value();
+
+  Future<void> Function(LenderProfile profile)? onPersistProfile;
+  Future<void> Function()? onClearProfile;
+  Future<void> Function(ThemeMode mode)? onPersistThemeMode;
+  Future<void> Function(Locale? locale)? onPersistLocale;
+  Future<void> Function(bool seen)? onPersistOnboardingSeen;
+  Future<void> Function(Customer customer)? onPersistCustomerUpsert;
+  Future<void> Function(Customer customer)? onPersistCustomerDeleted;
+  Future<void> Function(
+    Loan loan,
+    List<EmiScheduleItem> emis,
+    LedgerEntry disbursement,
+  )? onPersistLoanCreated;
+  Future<void> Function(
+    Loan updatedLoan,
+    List<EmiScheduleItem> paidEmis,
+    List<LedgerEntry> ledgerEntries,
+  )? onPersistPaymentOutcome;
+  Future<void> Function(LoanDocument document)? onPersistDocumentUpsert;
+  Future<void> Function(String documentId)? onPersistDocumentDeleted;
+  Future<void> Function({
+    required LenderProfile profile,
+    required List<Customer> customers,
+    required List<Loan> loans,
+    required Map<String, List<EmiScheduleItem>> emisByLoan,
+    required List<LedgerEntry> ledger,
+    required List<LoanDocument> documents,
+  })? onPersistRestoreAll;
+
+  LoanWiseStore get store => _store;
+  ThemeMode get themeMode => _themeMode;
+  Locale? get localeOverride => _localeOverride;
+  Locale get locale => _localeOverride ?? const Locale('en');
+  bool get hasSeenOnboarding => _hasSeenOnboarding;
+  LenderProfile get profile => _store.profile;
+  bool get isSignedIn => _store.isSignedIn;
+  int get selectedTabIndex => _selectedTabIndex;
+
+  DashboardSummaryData get dashboardData =>
+      _dashboardOverride ?? _store.computeDashboardSummary();
+
+  List<Customer> get customers => _store.activeCustomers;
+  List<Loan> get loans => _store.loans;
+  List<LoanDocument> get documents => _store.documents;
+
+  Future<void> flushPersistence() => _persistenceChain;
+
+  void _enqueuePersistence(Future<void> Function() task) {
+    _persistenceChain = _persistenceChain.then((_) async {
+      try {
+        await task();
+      } catch (e) {
+        debugPrint('LoanWise persistence error: $e');
+      }
+    });
+  }
+
+  void _persistDocumentAndPdfFile(LoanDocument document) {
+    final upsertCb = onPersistDocumentUpsert;
+    if (upsertCb == null) return;
+    _enqueuePersistence(() async {
+      await upsertCb(document);
+      try {
+        final savedPath =
+            await LoanAgreementPdfService.generateAndSavePdfFile(document);
+        final updated = _store.updateDocumentPaths(
+          documentId: document.id,
+          filePath: savedPath,
+          renderPath: savedPath,
+        );
+        if (updated != null) {
+          await upsertCb(updated);
+          notifyListeners();
+        }
+      } catch (e) {
+        debugPrint('PDF generation error: $e');
+      }
+    });
+  }
+
+  void hydrateFromRepositories({
+    LenderProfile? profile,
+    ThemeMode? themeMode,
+    Locale? localeOverride,
+    bool applyLocaleOverride = false,
+    bool? hasSeenOnboarding,
+    List<Customer>? customers,
+    List<Loan>? loans,
+    Map<String, List<EmiScheduleItem>>? emisByLoan,
+    List<LedgerEntry>? ledger,
+    List<LoanDocument>? documents,
+    int? maxIdSeq,
+  }) {
+    var changed = false;
+    if (profile != null) {
+      _store.setSignedIn(profile);
+      changed = true;
+    }
+    if (hasSeenOnboarding != null && _hasSeenOnboarding != hasSeenOnboarding) {
+      _hasSeenOnboarding = hasSeenOnboarding;
+      changed = true;
+    }
+    if (customers != null &&
+        loans != null &&
+        emisByLoan != null &&
+        ledger != null &&
+        documents != null) {
+      _store.hydrateFromSnapshot(
+        customers: customers,
+        loans: loans,
+        emisByLoan: emisByLoan,
+        ledger: ledger,
+        documents: documents,
+        maxIdSeq: maxIdSeq ?? 1000,
+      );
+      _dashboardOverride = null;
+      changed = true;
+    }
+    if (themeMode != null && _themeMode != themeMode) {
+      _themeMode = themeMode;
+      changed = true;
+    }
+    if (applyLocaleOverride && _localeOverride != localeOverride) {
+      _localeOverride = localeOverride;
+      changed = true;
+    }
+    if (changed) {
+      notifyListeners();
+    }
+  }
+
+  void completeOnboarding() {
+    if (_hasSeenOnboarding) return;
+    _hasSeenOnboarding = true;
+    notifyListeners();
+    final cb = onPersistOnboardingSeen;
+    if (cb != null) {
+      _enqueuePersistence(() => cb(true));
+    }
+  }
+
+  void setThemeMode(ThemeMode mode) {
+    if (_themeMode == mode) return;
+    _themeMode = mode;
+    notifyListeners();
+    final cb = onPersistThemeMode;
+    if (cb != null) {
+      _enqueuePersistence(() => cb(mode));
+    }
+  }
+
+  void setLocale(Locale? newLocale) {
+    if (_localeOverride == newLocale) return;
+    _localeOverride = newLocale;
+    notifyListeners();
+    final cb = onPersistLocale;
+    if (cb != null) {
+      _enqueuePersistence(() => cb(newLocale));
+    }
+  }
+
+  void setTabIndex(int index) {
+    if (_selectedTabIndex == index || index < 0 || index > 3) return;
+    _selectedTabIndex = index;
+    notifyListeners();
+  }
+
+  void signIn(LenderProfile profile) {
+    _store.setSignedIn(profile);
+    _selectedTabIndex = 0;
+    notifyListeners();
+    final cb = onPersistProfile;
+    if (cb != null) {
+      _enqueuePersistence(() => cb(_store.profile));
+    }
+  }
+
+  void updateProfile(LenderProfile profile) {
+    _store.updateProfile(profile);
+    notifyListeners();
+    final cb = onPersistProfile;
+    if (cb != null) {
+      _enqueuePersistence(() => cb(_store.profile));
+    }
+  }
+
+  void signOut() {
+    _store.signOut();
+    _selectedTabIndex = 0;
+    notifyListeners();
+    final cb = onClearProfile;
+    if (cb != null) {
+      _enqueuePersistence(() => cb());
+    }
+  }
+
+  void setDashboardData(DashboardSummaryData data) {
+    _dashboardOverride = data;
+    notifyListeners();
+  }
+
+  Result<Customer> createCustomer({
+    required String name,
+    required String email,
+    required String mobile,
+    required String location,
+  }) {
+    final res = _store.createCustomer(
+      name: name,
+      email: email,
+      mobile: mobile,
+      location: location,
+    );
+    if (res is Success<Customer>) {
+      _dashboardOverride = null;
+      notifyListeners();
+      final cb = onPersistCustomerUpsert;
+      if (cb != null) {
+        _enqueuePersistence(() => cb(res.data));
+      }
+    }
+    return res;
+  }
+
+  Result<Customer> updateCustomer({
+    required String customerId,
+    required String name,
+    required String email,
+    required String mobile,
+    required String location,
+  }) {
+    final res = _store.updateCustomer(
+      customerId: customerId,
+      name: name,
+      email: email,
+      mobile: mobile,
+      location: location,
+    );
+    if (res is Success<Customer>) {
+      _dashboardOverride = null;
+      notifyListeners();
+      final cb = onPersistCustomerUpsert;
+      if (cb != null) {
+        _enqueuePersistence(() => cb(res.data));
+      }
+    }
+    return res;
+  }
+
+  Result<Customer> deleteCustomer(String customerId) {
+    final res = _store.deleteCustomer(customerId);
+    if (res is Success<Customer>) {
+      _dashboardOverride = null;
+      notifyListeners();
+      final cb = onPersistCustomerDeleted;
+      if (cb != null) {
+        _enqueuePersistence(() => cb(res.data));
+      }
+    }
+    return res;
+  }
+
+  Result<Loan> createLoan({
+    required String customerId,
+    required int principalPaise,
+    required double monthlyRatePercent,
+    required int tenureMonths,
+    required LoanType type,
+    required DateTime startDate,
+  }) {
+    final res = _store.createLoan(
+      customerId: customerId,
+      principalPaise: principalPaise,
+      monthlyRatePercent: monthlyRatePercent,
+      tenureMonths: tenureMonths,
+      type: type,
+      startDate: startDate,
+    );
+    if (res is Success<Loan>) {
+      _dashboardOverride = null;
+      notifyListeners();
+      final cb = onPersistLoanCreated;
+      if (cb != null) {
+        final loan = res.data;
+        final emis = _store.emisForLoan(loan.id);
+        final ledger = _store.ledgerForLoan(loan.id);
+        if (ledger.isNotEmpty) {
+          _enqueuePersistence(() => cb(loan, emis, ledger.last));
+        }
+      }
+    }
+    return res;
+  }
+
+  Result<LoanPaymentOutcome> markEmiPaid({
+    required String loanId,
+    required String emiId,
+    required DateTime paidDate,
+  }) {
+    final res = _store.markEmiPaid(
+      loanId: loanId,
+      emiId: emiId,
+      paidDate: paidDate,
+      languageCode: locale.languageCode,
+    );
+    if (res is Success<LoanPaymentOutcome>) {
+      _dashboardOverride = null;
+      notifyListeners();
+      final outcome = res.data;
+      final payCb = onPersistPaymentOutcome;
+      if (payCb != null) {
+        _enqueuePersistence(
+          () => payCb(
+            outcome.loan,
+            outcome.paidInstallments,
+            outcome.createdLedgerEntries,
+          ),
+        );
+      }
+      if (outcome.emiReceiptDocument != null) {
+        _persistDocumentAndPdfFile(outcome.emiReceiptDocument!);
+      }
+      if (outcome.loanJustCompleted && outcome.generatedDocument != null) {
+        _persistDocumentAndPdfFile(outcome.generatedDocument!);
+      }
+    }
+    return res;
+  }
+
+  Result<LoanPaymentOutcome> payAllPendingEmis({
+    required String loanId,
+    required DateTime paidDate,
+    bool simulatePdfFailure = false,
+  }) {
+    final res = _store.payAllPendingEmis(
+      loanId: loanId,
+      paidDate: paidDate,
+      languageCode: locale.languageCode,
+      simulatePdfFailure: simulatePdfFailure,
+    );
+    if (res is Success<LoanPaymentOutcome>) {
+      _dashboardOverride = null;
+      notifyListeners();
+      final outcome = res.data;
+      final payCb = onPersistPaymentOutcome;
+      if (payCb != null) {
+        _enqueuePersistence(
+          () => payCb(
+            outcome.loan,
+            outcome.paidInstallments,
+            outcome.createdLedgerEntries,
+          ),
+        );
+      }
+      if (outcome.generatedDocument != null) {
+        _persistDocumentAndPdfFile(outcome.generatedDocument!);
+      }
+    }
+    return res;
+  }
+
+  Result<LoanDocument> retryGeneratePdf(String loanId) =>
+      generateCompleteLoanPdf(loanId);
+
+  Result<LoanDocument> generateCompleteLoanPdf(String loanId) {
+    final res = _store.generateDocumentForLoan(
+      loanId: loanId,
+      languageCode: locale.languageCode,
+    );
+    if (res is Success<LoanDocument>) {
+      notifyListeners();
+      _persistDocumentAndPdfFile(res.data);
+    }
+    return res;
+  }
+
+  Result<LoanDocument> generateEmiPdf({
+    required String loanId,
+    required String emiId,
+  }) {
+    final res = _store.generateDocumentForEmi(
+      loanId: loanId,
+      emiId: emiId,
+      languageCode: locale.languageCode,
+    );
+    if (res is Success<LoanDocument>) {
+      notifyListeners();
+      _persistDocumentAndPdfFile(res.data);
+    }
+    return res;
+  }
+
+  Result<LoanDocument> regenerateDocumentSnapshot({
+    required String documentId,
+    required LoanDocumentSnapshot updatedSnapshot,
+    required String languageCode,
+  }) {
+    final res = _store.regenerateDocumentSnapshot(
+      documentId: documentId,
+      updatedSnapshot: updatedSnapshot,
+      languageCode: languageCode,
+    );
+    if (res is Success<LoanDocument>) {
+      notifyListeners();
+      _persistDocumentAndPdfFile(res.data);
+    }
+    return res;
+  }
+
+  Result<void> deleteDocument(String documentId) {
+    final existing = _store.findDocumentById(documentId);
+    final res = _store.deleteDocument(documentId);
+    if (res.isSuccess) {
+      notifyListeners();
+      final cb = onPersistDocumentDeleted;
+      if (cb != null) {
+        _enqueuePersistence(() async {
+          await cb(documentId);
+          await LoanAgreementPdfService.deletePdfFileIfExists(existing?.filePath);
+        });
+      }
+    }
+    return res;
+  }
+
+  Result<void> restoreBackupJson(String json) {
+    final res = _store.restoreFromBackupJson(json);
+    if (res.isSuccess) {
+      _dashboardOverride = null;
+      notifyListeners();
+      final cb = onPersistRestoreAll;
+      if (cb != null) {
+        _enqueuePersistence(
+          () => cb(
+            profile: _store.profile,
+            customers: _store.allCustomersIncludingDeleted,
+            loans: _store.loans,
+            emisByLoan: _store.allEmisByLoan,
+            ledger: _store.allLedgerEntries,
+            documents: _store.documents,
+          ),
+        );
+      }
+    }
+    return res;
+  }
+}
+
+===== .\android\app\build.gradle.kts =====
+plugins {
+    id("com.android.application")
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id("dev.flutter.flutter-gradle-plugin")
+}
+
+android {
+    namespace = "com.loanmanager"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        applicationId = "com.loanmanager"
+        // You can update the following values to match your application needs.
+        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
+        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
+        // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
+        // flag during build.
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+flutter {
+    source = "../.."
+}
+

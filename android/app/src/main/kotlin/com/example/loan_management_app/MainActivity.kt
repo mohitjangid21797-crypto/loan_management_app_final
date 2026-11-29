@@ -1,4 +1,4 @@
-package com.example.loan_management_app
+package com.loanmanager
 
 import io.flutter.embedding.android.FlutterActivity
 
